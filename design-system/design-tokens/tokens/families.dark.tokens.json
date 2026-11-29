@@ -1,0 +1,104 @@
+{
+  "$description": "The dark value of each drink family. Its description is in families.tokens.json.",
+  "drink": {
+    "$type": "color",
+    "wine": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8706, 0.3961, 0.5059],
+        "hex": "#de6581"
+      }
+    },
+    "rose": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9882, 0.6275, 0.6588],
+        "hex": "#fca0a8"
+      }
+    },
+    "sparkling": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9529, 0.4588, 0.8275],
+        "hex": "#f375d3"
+      }
+    },
+    "liqueur-bitter": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7843, 0.5647, 0.9686],
+        "hex": "#c890f7"
+      }
+    },
+    "asian": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7137, 0.7373, 0.9961],
+        "hex": "#b6bcfe"
+      }
+    },
+    "clear-spirits": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1294, 0.5098, 0.8353],
+        "hex": "#2182d5"
+      }
+    },
+    "cocktail": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4431, 0.8078, 0.8588],
+        "hex": "#71cedb"
+      }
+    },
+    "agave": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.349, 0.7176, 0.6078],
+        "hex": "#59b79b"
+      }
+    },
+    "beer": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4039, 0.5725, 0.302],
+        "hex": "#67924d"
+      }
+    },
+    "cider-perry": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7137, 0.6627, 0.3647],
+        "hex": "#b6a95d"
+      }
+    },
+    "whisky": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9882, 0.6941, 0.3529],
+        "hex": "#fcb15a"
+      }
+    },
+    "rum": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8824, 0.3922, 0.2863],
+        "hex": "#e16449"
+      }
+    },
+    "cognac-armagnac": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6118, 0.4588, 0.3529],
+        "hex": "#9c755a"
+      }
+    },
+    "alcohol-free": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7569, 0.7412, 0.7176],
+        "hex": "#c1bdb7"
+      }
+    }
+  }
+}

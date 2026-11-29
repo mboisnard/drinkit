@@ -79,10 +79,16 @@ and speed, not a limit of the CSP.
 build of MapLibre whose worker the app serves too, so it opens no directive. MapLibre joins the dependencies with the
 map.
 
-**Open until their spike.** Three choices wait for a timeboxed trial, and this ADR records each outcome:
+**The token tool.** Terrazzo builds the tokens, as its spike showed on Terrazzo 2.10: a DTCG resolver whose `theme`
+modifier gives the dark values, and its Tailwind plugin for the `@theme static` of the utilities. A plugin of the
+package writes the rest from the same resolved tokens: the semantic variables in `:root` and in `.dark`, the class the
+color mode of Nuxt UI sets, the hex of the emails and `tokens.json`. Terrazzo's Tailwind plugin can only repeat every
+token in each theme, and its `a11y/min-contrast` rule reads only the default value of a token, so a test of the package
+checks each contrast pair in light and in dark instead. Its token listing format, made for documentation tools, carries
+neither the usage nor the contrast pairs that agents read in `tokens.json`.
 
-- The token tool: Terrazzo first, for its Tailwind `@theme` output and its contrast rule, Style Dictionary 5 if it falls
-  short.
+**Open until their spike.** Two choices wait for a timeboxed trial, and this ADR records each outcome:
+
 - The color mode: a test proves that its script carries the nonce and raises no CSP violation, in light and in dark.
 - Storybook: `@nuxtjs/storybook`, or `@storybook/vue3-vite` if the module lags behind Storybook.
 
@@ -109,6 +115,8 @@ map.
 - **A `Dk*` wrapper for every Nuxt UI component.** Rejected because each wrapper doubles an API to document and upgrade,
   and hides the Nuxt UI documentation from agents. It offered one place to import from, and a way to replace the library
   later.
+- **Style Dictionary 5 for the tokens.** Not tried, because Terrazzo met each need of the spike. It offered the larger
+  community of the two, and stays the fallback if Terrazzo stops following the DTCG format.
 - **Geist from Google Fonts.** Rejected because each visit would send the visitor's address to Google. It offered
   nothing to install.
 - **`prefers-color-scheme` alone.** Kept only as the fallback, because the user could not pick a mode other than the

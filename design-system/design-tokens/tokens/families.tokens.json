@@ -1,0 +1,131 @@
+{
+  "$description": "The data tokens: one color per drink family, declared here with its light value. families.dark.tokens.json gives its dark value.",
+  "drink": {
+    "$type": "color",
+    "$description": "The color of a drink family: a datum, never a theme.",
+    "$extensions": {
+      "com.drinkit": {
+        "useFor": "The tile, the liquid of the drink icon, the map marker or the chart series of that family.",
+        "doNotUseFor": "A button, a text, a border or any chrome: a family color always means a family.",
+        "pairWith": [
+          "ui.bg",
+          "ui.bg-muted",
+          "ui.bg-elevated"
+        ],
+        "contrast": "non-text"
+      }
+    },
+    "wine": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6235, 0.0902, 0.2745],
+        "hex": "#9f1746"
+      },
+      "$description": "Wine"
+    },
+    "rose": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8314, 0.4275, 0.4745],
+        "hex": "#d46d79"
+      },
+      "$description": "Rosé"
+    },
+    "sparkling": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7216, 0.1647, 0.6078],
+        "hex": "#b82a9b"
+      },
+      "$description": "Sparkling wine"
+    },
+    "liqueur-bitter": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5647, 0.3216, 0.7529],
+        "hex": "#9052c0"
+      },
+      "$description": "Liqueurs and bitters"
+    },
+    "asian": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4902, 0.502, 0.8745],
+        "hex": "#7d80df"
+      },
+      "$description": "Asian spirits"
+    },
+    "clear-spirits": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0039, 0.2667, 0.4706],
+        "hex": "#014478"
+      },
+      "$description": "Clear spirits"
+    },
+    "cocktail": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1216, 0.5922, 0.6471],
+        "hex": "#1f97a5"
+      },
+      "$description": "Cocktails"
+    },
+    "agave": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0275, 0.4824, 0.3843],
+        "hex": "#077b62"
+      },
+      "$description": "Agave spirits"
+    },
+    "beer": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1647, 0.3294, 0.0157],
+        "hex": "#2a5404"
+      },
+      "$description": "Beer"
+    },
+    "cider-perry": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4941, 0.4353, 0.0314],
+        "hex": "#7e6f08"
+      },
+      "$description": "Cider and perry"
+    },
+    "whisky": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7569, 0.4784, 0.0745],
+        "hex": "#c17a13"
+      },
+      "$description": "Whisky"
+    },
+    "rum": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6078, 0.1255, 0],
+        "hex": "#9b2000"
+      },
+      "$description": "Rum"
+    },
+    "cognac-armagnac": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.3725, 0.2157, 0.1059],
+        "hex": "#5f371b"
+      },
+      "$description": "Cognac and armagnac"
+    },
+    "alcohol-free": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5373, 0.5255, 0.502],
+        "hex": "#898680"
+      },
+      "$description": "Alcohol-free"
+    }
+  }
+}

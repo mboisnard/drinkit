@@ -1,0 +1,19 @@
+{
+  "version": "2025.10",
+  "name": "DrinkIt",
+  "description": "The tokens of DrinkIt: the primitives, then the semantic and data tokens in light, then their dark values when the theme is dark.",
+  "sets": {
+    "primitives": { "sources": [{ "$ref": "primitives.tokens.json" }] },
+    "semantic": { "sources": [{ "$ref": "semantic.tokens.json" }, { "$ref": "families.tokens.json" }] }
+  },
+  "modifiers": {
+    "theme": {
+      "default": "light",
+      "contexts": {
+        "light": [],
+        "dark": [{ "$ref": "semantic.dark.tokens.json" }, { "$ref": "families.dark.tokens.json" }]
+      }
+    }
+  },
+  "resolutionOrder": [{ "$ref": "#/sets/primitives" }, { "$ref": "#/sets/semantic" }, { "$ref": "#/modifiers/theme" }]
+}
