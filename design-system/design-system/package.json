@@ -1,0 +1,7 @@
+{
+  "name": "@drinkit/design-system",
+  "description": "The Nuxt layer of the DrinkIt design system: the Nuxt UI theme, the drink icons and the Dk components of the domain.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module"
+}

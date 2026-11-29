@@ -68,6 +68,7 @@ frontend: &frontend
   - 'code-analysis/eslint/**'
   - 'code-analysis/stylelint/**'
   - 'drinkit/*-api-contract/contract/**' # each app generates its client from it at each build
+  - 'design-system/**'
   - 'drinkit/*-frontend/**'
   - 'tech-starters/frontend/**'
   - 'translations/**' # the catalog each app and starter loads its keys from
