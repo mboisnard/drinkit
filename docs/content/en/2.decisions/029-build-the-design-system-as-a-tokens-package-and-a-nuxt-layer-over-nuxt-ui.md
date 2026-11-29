@@ -1,0 +1,123 @@
+---
+title: "029. Build the design system as a tokens package and a Nuxt layer over Nuxt UI"
+description: "The design system lives in design-system/ as @drinkit/design-tokens and the Nuxt layer @drinkit/design-system, themes Nuxt UI rather than wrapping it, and sets the look, the fonts, the color modes, the texts and the CSP rule its features follow, since it speaks the words of the domain that a tech starter must not know."
+navigation:
+  title: "029 · Design system"
+status: accepted
+date: 2026-11-29
+explainedIn:
+  title: Frontend architecture
+  to: /en/engineering/architecture/frontend-architecture
+---
+
+The design system of DrinkIt is two packages of the pnpm workspace under `design-system/`: `@drinkit/design-tokens`,
+the tokens every surface reads, and `@drinkit/design-system`, a Nuxt layer that themes Nuxt UI and adds only the
+components of the domain. It is no [tech starter](../1.engineering/2.architecture/6.tech-starters.md), because it speaks
+the words of the domain, such as the drink families and the drinking statuses.
+
+## Context
+
+The Nuxt app runs Nuxt UI 4 and Tailwind 4 with no theme of its own: one provisional primary color in its CSS, and one
+component in plain HTML. The documentation site has its own colors and fonts, and the emails will have theirs, so three
+surfaces drift apart with nothing to share.
+
+The components the app needs show a drink: its family, its drinking window, its price, its taste. Those words belong to
+the domain, which [ADR 023](./023-render-the-frontend-with-nuxt-on-tech-starters-in-a-pnpm-workspace.md) keeps out of
+the frontend tech starters. Nuxt UI already gives the primitives, such as a button, a modal or a form field, with their
+keyboard behavior and an MCP server that agents query, and takes a theme at four levels, from the Tailwind theme down to
+the `ui` prop of one instance.
+
+The Content Security Policy of every page runs a script only when it carries the nonce of the response, and keeps every
+fetch on the app's origin. Features of the design system ask for more: a script that applies the color mode before the
+page paints, fonts, map tiles. One maintainer keeps the design system, so each of its rules has to be checked by a lint,
+a test or a review rather than remembered.
+
+## Decision
+
+**Two packages.** `design-system/` at the root holds them, released together under one version.
+
+- `@drinkit/design-tokens` holds the tokens in the DTCG format, in three tiers: primitives, the semantic tokens
+  components use, and data tokens that color a datum such as a drink family. It builds them to a Tailwind
+  `@theme static` for the apps and the site, to hex values for the MJML emails the backend sends, and to a `tokens.json` that
+  coding agents read. It knows no framework.
+- `@drinkit/design-system` is a Nuxt layer: the Nuxt UI theme built on those tokens, the drink icons, the `Dk*`
+  components of the domain and their stories. An app extends it as it extends a starter.
+
+**Nuxt UI is themed, never wrapped.** A style goes to the first level that can hold it: the `@theme static` of the
+tokens, then the `ui` key of `app.config.ts`, then `UTheme` around a part of a page, then the `ui` prop of one instance.
+A `Dk*` component exists only when it adds a datum, a scale or a state of the domain, such as a drinking window. No
+`DkButton` wraps `UButton`, and no `Dk*` name repeats one of Nuxt UI.
+
+**The look.** The direction named Cognac 2: a deep cognac accent on warm oak neutrals, Geist for the text and Geist Mono
+for codes and vintages, and a dark theme designed for itself rather than inverted. Mobile is quick, desktop airy by
+default and dense on request. A rating always shows out of 5, so that mine and the community's compare on one scale, a
+critic's score out of 100 only as a quoted source. The 14 drink families, Rosé among them, are data tokens that color a
+tile, an icon, a map marker or a chart, never a button or a text, so that a color always means a family.
+
+**Fonts.** The app serves Geist and Geist Mono from an npm package, never from Google Fonts, so no visitor's address
+reaches a third party.
+
+**Color modes.** Light, dark or auto, chosen in the settings, through the color mode of Nuxt UI, whose inline script
+carries the nonce of the response: the CSP gets no hash and no `'unsafe-inline'`. If that script cannot carry the nonce,
+the app follows `prefers-color-scheme` alone, with no choice in the settings.
+
+**Texts.** A `Dk*` component translates nothing: each visible text and each `aria-label` comes as a prop or a slot, and
+a status as a key. The labels live in the app's catalog,
+[ADR 026](./026-translate-from-one-icu-catalog-the-frontend-and-the-backend-share.md), and composables of the app hand them
+to the components.
+
+**The CSP rule.** `script-src` stays `'self'`, the nonce and `'strict-dynamic'`, never `'unsafe-inline'`,
+`'unsafe-eval'` or a bare `https:`, so that an injected script never runs. Another directive, such as `connect-src`,
+`img-src`, `font-src` or `worker-src`, opens to one named origin when a feature needs it, on a line of the
+[policy of the security starter](https://github.com/mboisnard/drinkit/blob/master/tech-starters/frontend/security-starter/nuxt.config.ts)
+commented with its reason, and the pull request that adds it goes through the [`security-reviewer`
+agent](https://github.com/mboisnard/drinkit/blob/master/.claude/agents/security-reviewer.md). A library that Vite
+bundles comes from `'self'` and changes nothing. Serving the fonts and the map tiles from the app is a choice of privacy
+and speed, not a limit of the CSP.
+
+**The map.** The region map draws with MapLibre GL from vector tiles that the app serves as PMTiles, through the CSP
+build of MapLibre whose worker the app serves too, so it opens no directive. MapLibre joins the dependencies with the
+map.
+
+**Open until their spike.** Three choices wait for a timeboxed trial, and this ADR records each outcome:
+
+- The token tool: Terrazzo first, for its Tailwind `@theme` output and its contrast rule, Style Dictionary 5 if it falls
+  short.
+- The color mode: a test proves that its script carries the nonce and raises no CSP violation, in light and in dark.
+- Storybook: `@nuxtjs/storybook`, or `@storybook/vue3-vite` if the module lags behind Storybook.
+
+## Consequences
+
+- The app, the site and the emails read one source of tokens, and a color changes in one file.
+- An agent reads `tokens.json` and the props of a component instead of writing a token name from memory, and asks the
+  Nuxt UI MCP server for the rest.
+- The documentation, the accessibility and the upgrades of Nuxt UI reach every primitive as they are, since nothing
+  wraps them. Its breaking changes reach the pages too.
+- Two packages to keep in step, and a token change can break the app, the site and the emails at once.
+- A page passes every text of a component as a prop, which makes its template longer, and the component renders in a
+  story with no catalog.
+- The color mode relies on Nuxt UI keeping the nonce on its script across upgrades, which the test of the spike watches.
+- Each origin a feature adds to the CSP costs a review, and the policy grows one commented line at a time.
+- Fonts and map tiles served by the app weigh on its build and its server.
+
+## Alternatives
+
+- **A frontend tech starter, `design-system-starter`.** Rejected because a starter knows no business word, and these
+  components show drink families and statuses. It offered the conventions of ADR 023 as they are.
+- **One package for the tokens and the layer.** Rejected because the emails, written by the backend, need the tokens
+  without Nuxt. It offered one folder and one build.
+- **A `Dk*` wrapper for every Nuxt UI component.** Rejected because each wrapper doubles an API to document and upgrade,
+  and hides the Nuxt UI documentation from agents. It offered one place to import from, and a way to replace the library
+  later.
+- **Geist from Google Fonts.** Rejected because each visit would send the visitor's address to Google. It offered
+  nothing to install.
+- **`prefers-color-scheme` alone.** Kept only as the fallback, because the user could not pick a mode other than the
+  system's. It offered no script near the CSP.
+- **A CSP that never opens, every service served by the app.** Rejected because it rules out a service that only its
+  vendor serves, such as a payment form. It offered a policy no feature can loosen.
+
+## Sources
+
+- [Design Tokens Format Module](https://tr.designtokens.org/format/), W3C Design Tokens Community Group
+- [Design system](https://ui.nuxt.com/docs/getting-started/theme/design-system), Nuxt UI
+- [Mitigate cross-site scripting with a strict CSP](https://web.dev/articles/strict-csp), web.dev

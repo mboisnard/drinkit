@@ -1,6 +1,7 @@
 packages:
   - code-analysis/eslint
   - code-analysis/stylelint
+  - design-system/*
   - drinkit/*-frontend
   - tech-starters/frontend/*
   - docs

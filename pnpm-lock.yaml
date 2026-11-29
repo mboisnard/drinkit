@@ -428,6 +428,10 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
+  design-system/design-system: {}
+
+  design-system/design-tokens: {}
+
   docs:
     dependencies:
       '@barzhsieh/nuxt-content-mermaid':

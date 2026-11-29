@@ -1,0 +1,7 @@
+{
+  "name": "@drinkit/design-tokens",
+  "description": "The design tokens of DrinkIt in DTCG, built to the Tailwind theme of the apps, to hex values for the emails and to a JSON file for coding agents.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module"
+}
