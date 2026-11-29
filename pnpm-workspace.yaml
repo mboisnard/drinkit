@@ -38,6 +38,9 @@ catalog:
   '@nuxtjs/i18n': 10.6.0
   '@playwright/test': 1.65.1
   '@stylistic/stylelint-config': 6.1.0
+  '@terrazzo/cli': 2.10.0
+  '@terrazzo/plugin-css': 2.10.0
+  '@terrazzo/plugin-tailwind': 2.10.0
   '@testing-library/vue': 8.1.0
   '@types/estree': 1.0.10
   '@types/node': 26.6.6

@@ -1,0 +1,104 @@
+import { defineConfig } from '@terrazzo/cli';
+import css from '@terrazzo/plugin-css';
+import tailwind from '@terrazzo/plugin-tailwind';
+
+type Plugin = NonNullable<Parameters<typeof defineConfig>[0]['plugins']>[number];
+type BuildOptions = Parameters<NonNullable<Plugin['build']>>[0];
+type Token = BuildOptions['tokens'][string];
+type Theme = typeof THEMES[number];
+
+const THEMES = ['light', 'dark'] as const;
+const EXTENSION = 'com.drinkit';
+// What Tailwind turns into utilities. Every other token is a plain variable of :root and .dark, as Tailwind advises
+const TAILWIND_THEME = { color: 'color.**', radius: 'radius.*', ease: 'ease.*', shadow: 'shadow.*' };
+
+function hexOf(components: number[]): string {
+  return `#${components.map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('')}`;
+}
+
+function metadataOf(token: Token): object {
+  return {
+    description: token.$description ?? token.group.$description,
+    ...(token.group.$extensions?.[EXTENSION] as object | undefined),
+    ...(token.$extensions?.[EXTENSION] as object | undefined),
+  };
+}
+
+/** Writes the semantic variables, the email hex and the tokens.json of the agents from the same resolved tokens */
+function drinkitExports(): Plugin {
+  return {
+    name: 'drinkit-exports',
+    build({ resolver, getTransforms, outputFile, context: { logger } }) {
+      const sets = Object.fromEntries(THEMES.map((theme) => [theme, resolver.apply({ theme })])) as Record<Theme, BuildOptions['tokens']>;
+
+      function hexIn(theme: Theme, token: Token): string | undefined {
+        if (token.$type !== 'color') {
+          return undefined;
+        }
+
+        const { components, hex } = token.$value;
+        if (hex !== hexOf(components as number[])) {
+          logger.error({ group: 'plugin', label: 'drinkit-exports', message: `${token.id} in ${theme}: its hex must match its components` });
+        }
+        return hex;
+      }
+
+      // Every token of DrinkIt has a single CSS value: no typography composite
+      function cssOf(theme: Theme, id: string): string {
+        return getTransforms({ format: 'css', id, input: { theme } })[0]?.value as string;
+      }
+
+      function valueIn(theme: Theme, id: string): object {
+        const token = sets[theme][id];
+        const value = hexIn(theme, token) ?? cssOf(theme, id);
+        return { value, ...(token.aliasOf ? { aliasOf: token.aliasOf } : {}) };
+      }
+
+      const tokens = Object.fromEntries(Object.values(sets.light).map((token) => [token.id, {
+        type: token.$type,
+        cssVariable: getTransforms({ format: 'css', id: token.id, input: { theme: 'light' } })[0]?.localID ?? token.id,
+        ...metadataOf(token),
+        ...Object.fromEntries(THEMES.map((theme) => [theme, valueIn(theme, token.id)])),
+      }]));
+
+      const semantic = Object.keys(sets.light).filter((id) => !(id.split('.')[0] in TAILWIND_THEME));
+      function declarations(theme: Theme, ids: string[]): string {
+        return ids.map((id) => `  ${tokens[id].cssVariable}: ${cssOf(theme, id)};`).join('\n');
+      }
+
+      const darkOnly = semantic.filter((id) => cssOf('dark', id) !== cssOf('light', id));
+      outputFile('semantic.css', `:root {\n  color-scheme: light;\n${declarations('light', semantic)}\n}\n\n`
+      + `.dark {\n  color-scheme: dark;\n${declarations('dark', darkOnly)}\n}\n`);
+
+      const email = Object.fromEntries(Object.values(sets.light)
+        .filter((token) => token.$type === 'color')
+        .map((token) => [token.id, hexIn('light', token)]));
+
+      outputFile('tokens.json', `${JSON.stringify({ $description: 'Generated from tokens/ by tz build: never edit it.', tokens }, null, 2)}\n`);
+      outputFile('email.json', `${JSON.stringify(email, null, 2)}\n`);
+    },
+  };
+}
+
+export default defineConfig({
+  tokens: ['./tokens/drinkit.resolver.json'],
+  outDir: './dist/',
+  lint: {
+    rules: {
+      'core/consistent-naming': ['error', { format: 'kebab-case' }],
+      'core/colorspace': ['error', { colorSpace: 'srgb' }],
+    },
+  },
+  plugins: [
+    css({
+      skipBuild: true,
+      permutations: THEMES.map((theme) => ({ input: { theme }, prepare: (rules: string) => rules })),
+    }),
+    tailwind({
+      template: '../tokens/tailwind.template.css',
+      filename: 'theme.css',
+      theme: TAILWIND_THEME,
+    }),
+    drinkitExports(),
+  ],
+});

@@ -1,0 +1,270 @@
+{
+  "$description": "The dark value of each semantic token that changes in dark. Its description is in semantic.tokens.json.",
+  "ui": {
+    "$type": "color",
+    "primary": {
+      "$value": "{color.cognac.400}"
+    },
+    "bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0667, 0.0549, 0.0431],
+        "hex": "#110e0b"
+      }
+    },
+    "bg-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0902, 0.0745, 0.0627],
+        "hex": "#171310"
+      }
+    },
+    "bg-elevated": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1137, 0.098, 0.0824],
+        "hex": "#1d1915"
+      }
+    },
+    "bg-accented": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1569, 0.1373, 0.1216],
+        "hex": "#28231f"
+      }
+    },
+    "bg-inverted": {
+      "$value": "{color.oak.50}"
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1961, 0.1765, 0.1569],
+        "hex": "#322d28"
+      }
+    },
+    "border-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1569, 0.1373, 0.1216],
+        "hex": "#28231f"
+      }
+    },
+    "border-accented": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.302, 0.2745, 0.251],
+        "hex": "#4d4640"
+      }
+    },
+    "border-inverted": {
+      "$value": "{color.oak.50}"
+    },
+    "text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9529, 0.9451, 0.9373],
+        "hex": "#f3f1ef"
+      }
+    },
+    "text-highlighted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      }
+    },
+    "text-toned": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8039, 0.7922, 0.7765],
+        "hex": "#cdcac6"
+      }
+    },
+    "text-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6588, 0.6431, 0.6196],
+        "hex": "#a8a49e"
+      }
+    },
+    "text-dimmed": {
+      "$value": "{color.oak.500}"
+    },
+    "text-inverted": {
+      "$value": "{color.oak.950}"
+    },
+    "success": {
+      "$value": "{color.success.400}"
+    },
+    "warning": {
+      "$value": "{color.warning.400}"
+    },
+    "error": {
+      "$value": "{color.error.400}"
+    },
+    "info": {
+      "$value": "{color.info.400}"
+    }
+  },
+  "dk": {
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{color.cognac.300}"
+    },
+    "primary-active": {
+      "$type": "color",
+      "$value": "{color.cognac.500}"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{color.oak.950}"
+    },
+    "primary-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2549, 0.149, 0.0824],
+        "hex": "#412615"
+      }
+    },
+    "on-primary-soft": {
+      "$type": "color",
+      "$value": "{color.cognac.300}"
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "{color.cognac.300}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "e1": {
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [1, 0.9412, 0.8627],
+              "alpha": 0.07
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 1,
+              "unit": "px"
+            }
+          }
+        ]
+      },
+      "e2": {
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [1, 0.9412, 0.8627],
+              "alpha": 0.07
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 1,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "alpha": 0.6
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 6,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 18,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -6,
+              "unit": "px"
+            }
+          }
+        ]
+      },
+      "e3": {
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [1, 0.9412, 0.8627],
+              "alpha": 0.07
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 1,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "alpha": 0.7
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 18,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 48,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -12,
+              "unit": "px"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -3,5 +3,28 @@
   "description": "The design tokens of DrinkIt in DTCG, built to the Tailwind theme of the apps, to hex values for the emails and to a JSON file for coding agents.",
   "license": "Apache-2.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "exports": {
+    "./theme.css": "./dist/theme.css",
+    "./semantic.css": "./dist/semantic.css",
+    "./email.json": "./dist/email.json",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "scripts": {
+    "build": "tz build",
+    "lint": "eslint --max-warnings 0 .",
+    "lint:fix": "eslint --fix --max-warnings 0 .",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@drinkit/eslint-config": "workspace:*",
+    "@terrazzo/cli": "catalog:",
+    "@terrazzo/plugin-css": "catalog:",
+    "@terrazzo/plugin-tailwind": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
 }

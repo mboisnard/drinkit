@@ -1,0 +1,759 @@
+{
+  "$description": "The semantic tokens, the only ones a component uses: ui.* holds the variables of Nuxt UI under their own names, dk.* what DrinkIt adds. Each is declared here with its light value, and semantic.dark.tokens.json gives its dark value.",
+  "ui": {
+    "$type": "color",
+    "primary": {
+      "$value": "{color.cognac.600}",
+      "$description": "The one accent. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A primary action, a link, a selected state.",
+          "doNotUseFor": "A large fill, a drink family, a status, or a text on ui.bg-muted or ui.bg-accented, where it falls under 4.5:1.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-elevated"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9843, 0.9804, 0.9725],
+        "hex": "#fbfaf8"
+      },
+      "$description": "The page background. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The background of a page.",
+          "doNotUseFor": "A floating surface: use ui.bg-elevated."
+        }
+      }
+    },
+    "bg-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9569, 0.949, 0.9373],
+        "hex": "#f4f2ef"
+      },
+      "$description": "A recessed surface. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A field, a secondary panel.",
+          "doNotUseFor": "A floating surface."
+        }
+      }
+    },
+    "bg-elevated": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$description": "A surface above the page. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A card, a sheet, a popover.",
+          "doNotUseFor": "The page background."
+        }
+      }
+    },
+    "bg-accented": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9255, 0.9137, 0.8941],
+        "hex": "#ece9e4"
+      },
+      "$description": "A surface that stands out of the page. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A hovered row, the AI chip.",
+          "doNotUseFor": "A large area."
+        }
+      }
+    },
+    "bg-inverted": {
+      "$value": "{color.oak.950}",
+      "$description": "The inverted surface. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "An active chip, a tooltip.",
+          "doNotUseFor": "A panel of information: use the night ramp through a semantic token."
+        }
+      }
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.902, 0.8863, 0.8706],
+        "hex": "#e6e2de"
+      },
+      "$description": "The hairline at rest. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A divider, the outline of a card.",
+          "doNotUseFor": "A focused or invalid field."
+        }
+      }
+    },
+    "border-muted": {
+      "$value": "{color.oak.100}",
+      "$description": "A fainter hairline. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A divider inside a muted surface.",
+          "doNotUseFor": "The outline of a control."
+        }
+      }
+    },
+    "border-accented": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8078, 0.7922, 0.7647],
+        "hex": "#cecac3"
+      },
+      "$description": "A stronger hairline. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The outline of a field.",
+          "doNotUseFor": "A divider."
+        }
+      }
+    },
+    "border-inverted": {
+      "$value": "{color.oak.950}",
+      "$description": "The hairline of an inverted surface. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The outline of an inverted chip.",
+          "doNotUseFor": "A hairline on the page."
+        }
+      }
+    },
+    "text": {
+      "$value": "{color.oak.950}",
+      "$description": "The main text. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A body text.",
+          "doNotUseFor": "A secondary text: use ui.text-toned or ui.text-muted.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-muted",
+            "ui.bg-elevated",
+            "ui.bg-accented"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "text-highlighted": {
+      "$value": "{color.oak.950}",
+      "$description": "The text that stands out. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A title, a figure to read first.",
+          "doNotUseFor": "A body text.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-muted",
+            "ui.bg-elevated",
+            "ui.bg-accented"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "text-toned": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.3176, 0.298, 0.2745],
+        "hex": "#514c46"
+      },
+      "$description": "A secondary text. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A subtitle, a label.",
+          "doNotUseFor": "A title.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-muted",
+            "ui.bg-elevated",
+            "ui.bg-accented"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "text-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4275, 0.4078, 0.3804],
+        "hex": "#6d6861"
+      },
+      "$description": "A tertiary text. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A caption, a hint under a field.",
+          "doNotUseFor": "A text below 13 px.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-muted",
+            "ui.bg-elevated",
+            "ui.bg-accented"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "text-dimmed": {
+      "$value": "{color.oak.400}",
+      "$description": "The text of a disabled control, under 4.5:1 as WCAG allows for it. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The label of a disabled control.",
+          "doNotUseFor": "A placeholder or any text a user has to read."
+        }
+      }
+    },
+    "text-inverted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$description": "A text on the inverted surface. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The label of an active chip, a tooltip.",
+          "doNotUseFor": "A text on the page.",
+          "pairWith": [
+            "ui.bg-inverted"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "success": {
+      "$value": "{color.success.700}",
+      "$description": "Success. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A confirmation, a positive state, with a word.",
+          "doNotUseFor": "A gain alone: use dk.gain.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-elevated"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "warning": {
+      "$value": "{color.warning.700}",
+      "$description": "Warning. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A state that asks for attention, with a word.",
+          "doNotUseFor": "An error.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-elevated"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "error": {
+      "$value": "{color.error.700}",
+      "$description": "Error. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "An error, a destructive action, with a word.",
+          "doNotUseFor": "A loss alone: use dk.loss.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-elevated"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "info": {
+      "$value": "{color.info.700}",
+      "$description": "Information. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A neutral notice, with a word.",
+          "doNotUseFor": "An action.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-elevated"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}",
+      "$description": "The base radius. Nuxt UI derives its scale from it, which the radius tokens replace. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A component that reads var(--ui-radius).",
+          "doNotUseFor": "A new corner: use a radius token."
+        }
+      }
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$description": "The widest a page grows on desktop. A variable of Nuxt UI, under its own name.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The max-width of a page.",
+          "doNotUseFor": "A card or a column."
+        }
+      }
+    }
+  },
+  "dk": {
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{color.cognac.700}",
+      "$description": "The accent under the pointer.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The hover state of a primary action.",
+          "doNotUseFor": "A resting state."
+        }
+      }
+    },
+    "primary-active": {
+      "$type": "color",
+      "$value": "{color.cognac.800}",
+      "$description": "The accent while pressed.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The pressed state of a primary action.",
+          "doNotUseFor": "A resting state."
+        }
+      }
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$description": "A text or an icon on the accent.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The label of a primary button.",
+          "doNotUseFor": "A text on a surface.",
+          "pairWith": [
+            "ui.primary",
+            "dk.primary-hover",
+            "dk.primary-active"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "primary-soft": {
+      "$type": "color",
+      "$value": "{color.cognac.100}",
+      "$description": "A tonal fill of the accent.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A tonal button, a selected option of a sheet.",
+          "doNotUseFor": "A page background."
+        }
+      }
+    },
+    "on-primary-soft": {
+      "$type": "color",
+      "$value": "{color.cognac.800}",
+      "$description": "A text on the tonal fill.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The label of a tonal button.",
+          "doNotUseFor": "A text on a surface.",
+          "pairWith": [
+            "dk.primary-soft"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "{color.cognac.500}",
+      "$description": "The color of the focus outline.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The outline of a focused element, through dk.focus-ring.",
+          "doNotUseFor": "A border at rest.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-muted",
+            "ui.bg-elevated"
+          ],
+          "contrast": "non-text"
+        }
+      }
+    },
+    "status": {
+      "$type": "color",
+      "$description": "A drinking status, derived from the drinking window. Always shown with its word and its icon.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The word and the icon of a drinking status.",
+          "doNotUseFor": "The only cue of a status: a color alone never carries a meaning.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-elevated"
+          ],
+          "contrast": "text"
+        }
+      },
+      "keep": {
+        "$value": "{ui.info}",
+        "$description": "Keep: before the drinking window."
+      },
+      "drink": {
+        "$value": "{ui.success}",
+        "$description": "Drink: inside the drinking window."
+      },
+      "peak": {
+        "$value": "{ui.primary}",
+        "$description": "Peak: the best years of the drinking window."
+      },
+      "drink-soon": {
+        "$value": "{ui.warning}",
+        "$description": "Drink soon: the end of the drinking window."
+      }
+    },
+    "gain": {
+      "$type": "color",
+      "$value": "{ui.success}",
+      "$description": "A price above what was paid.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A gain, with its sign, its arrow and its word.",
+          "doNotUseFor": "A gain shown by its color alone.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-elevated"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "loss": {
+      "$type": "color",
+      "$value": "{ui.error}",
+      "$description": "A price below what was paid.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A loss, with its sign, its arrow and its word.",
+          "doNotUseFor": "A loss shown by its color alone.",
+          "pairWith": [
+            "ui.bg",
+            "ui.bg-elevated"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
+    "focus-ring": {
+      "$type": "border",
+      "$value": {
+        "color": "{dk.ring}",
+        "width": {
+          "value": 2,
+          "unit": "px"
+        },
+        "style": "solid"
+      },
+      "$description": "The focus outline, never removed.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The outline of :focus-visible.",
+          "doNotUseFor": "A border at rest."
+        }
+      }
+    },
+    "focus-offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "The gap between an element and its focus outline.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The outline-offset of :focus-visible.",
+          "doNotUseFor": "A spacing."
+        }
+      }
+    },
+    "target-min": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "The smallest touch target on mobile. WCAG 2.2 asks 24 px at least on desktop.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The height and width of a tap area.",
+          "doNotUseFor": "The size of the visible icon."
+        }
+      }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$description": "The elevations, tinted brown in light, a light hairline with a black shadow in dark. A surface at rest takes a border, not a shadow.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "What floats or overlaps: a card that opens, a popover, a sheet.",
+          "doNotUseFor": "A surface at rest."
+        }
+      },
+      "e1": {
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0.1294, 0.0706, 0.0314],
+              "alpha": 0.07
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0.1294, 0.0706, 0.0314],
+              "alpha": 0.06
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -1,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "A card that opens an object."
+      },
+      "e2": {
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0.1412, 0.0667, 0.0157],
+              "alpha": 0.18
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 6,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 18,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -6,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0.1294, 0.0706, 0.0314],
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 1,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "A popover, a floating bar."
+      },
+      "e3": {
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0.1529, 0.0588, 0],
+              "alpha": 0.28
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 18,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 48,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -12,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0.1294, 0.0706, 0.0314],
+              "alpha": 0.06
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 1,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "A sheet, a modal."
+      }
+    }
+  },
+  "motion": {
+    "$type": "duration",
+    "$description": "The durations. Under prefers-reduced-motion, a transition keeps its opacity and drops its transform.",
+    "$extensions": {
+      "com.drinkit": {
+        "useFor": "A transition-duration.",
+        "doNotUseFor": "A hand-written duration."
+      }
+    },
+    "press": {
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "A press."
+    },
+    "hover": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "A hover, a toggle."
+    },
+    "page": {
+      "$value": {
+        "value": 280,
+        "unit": "ms"
+      },
+      "$description": "A page change."
+    },
+    "sheet": {
+      "$value": {
+        "value": 320,
+        "unit": "ms"
+      },
+      "$description": "A sheet that enters."
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "$description": "The curves, never a bounce.",
+    "$extensions": {
+      "com.drinkit": {
+        "useFor": "A transition-timing-function.",
+        "doNotUseFor": "A hand-written curve."
+      }
+    },
+    "enter": {
+      "$value": [0.16, 1, 0.3, 1],
+      "$description": "An element that enters."
+    },
+    "exit": {
+      "$value": [0.4, 0, 1, 1],
+      "$description": "An element that leaves."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "The Tailwind shadow utilities. Each aliases its dk.shadow token, since Tailwind writes the value of a theme shadow into its utility and would keep the light one in dark.",
+    "$extensions": {
+      "com.drinkit": {
+        "useFor": "The shadow-e1 to shadow-e3 classes.",
+        "doNotUseFor": "A hand-written box-shadow."
+      }
+    },
+    "e1": {
+      "$value": "{dk.shadow.e1}"
+    },
+    "e2": {
+      "$value": "{dk.shadow.e2}"
+    },
+    "e3": {
+      "$value": "{dk.shadow.e3}"
+    }
+  }
+}

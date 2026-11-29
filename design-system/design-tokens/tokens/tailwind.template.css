@@ -1,0 +1,5 @@
+@import "./semantic.css";
+
+@theme static {
+  @tz (theme: "light");
+}
