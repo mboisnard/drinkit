@@ -3,7 +3,7 @@ description: The pnpm and Node setup every job of the pnpm workspace shares, the
 
 inputs:
   filter:
-    description: The pnpm filter of the packages to install, such as {docs}... for the site and what it depends on
+    description: The pnpm filters of the packages to install, separated by spaces, such as {docs}... for the site and what it depends on
     required: true
 
 runs:
@@ -23,4 +23,6 @@ runs:
       shell: bash
       env:
         FILTER: ${{ inputs.filter }}
-      run: pnpm install --frozen-lockfile --filter "$FILTER"
+      run: |
+        read -ra filters <<< "$FILTER"
+        pnpm install --frozen-lockfile "${filters[@]/#/--filter=}"
