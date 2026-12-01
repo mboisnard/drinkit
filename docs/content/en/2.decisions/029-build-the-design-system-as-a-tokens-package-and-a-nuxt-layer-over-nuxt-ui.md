@@ -54,6 +54,13 @@ default and dense on request. A rating always shows out of 5, so that mine and t
 critic's score out of 100 only as a quoted source. The 14 drink families, Rosé among them, are data tokens that color a
 tile, an icon, a map marker or a chart, never a button or a text, so that a color always means a family.
 
+**Semantic tokens only in a component.** A component reads the semantic tokens, never a raw color, a ramp shade such as
+`bg-cognac-600`, or a hand-written duration or curve, since the contrast test of the tokens sees only the semantic
+ones. Two lints refuse the rest, with no new dependency: `@drinkit/stylelint-config` in the CSS and the `<style>`
+blocks, where `@apply` is refused too, and `drinkit/semantic-tokens-only`, a rule of `@drinkit/eslint-config`, in the
+classes of a template, of a `ui` prop and of the files under `app/`. A surface with a palette of its own, such as the
+documentation site until it takes the tokens, opts out of both.
+
 **Fonts.** The app serves Geist and Geist Mono from an npm package, never from Google Fonts, so no visitor's address
 reaches a third party.
 
@@ -105,6 +112,12 @@ neither the usage nor the contrast pairs that agents read in `tokens.json`.
 - The color mode relies on Nuxt UI keeping the nonce on its script across upgrades, which the test of the spike watches.
 - Each origin a feature adds to the CSP costs a review, and the policy grows one commented line at a time.
 - Fonts and map tiles served by the app weigh on its build and its server.
+- A raw value or a ramp in a component fails the lint, so each color a user sees went through the contrast test. The
+  rule of our own matches the names of the Tailwind and Nuxt UI palettes, and a utility that a later Tailwind adds
+  passes until the rule learns it.
+- The lints read the classes, the `style` attributes and the CSS, not the value of a variable: a raw color in a
+  constant that a `:style` reads passes, and the review catches it. A string of a script that reads like a class, such
+  as `'text-white'` in a message, fails, and takes a disable comment with its reason.
 
 ## Alternatives
 
@@ -121,6 +134,11 @@ neither the usage nor the contrast pairs that agents read in `tokens.json`.
   nothing to install.
 - **`prefers-color-scheme` alone.** Kept only as the fallback, because the user could not pick a mode other than the
   system's. It offered no script near the CSP.
+- **Stylelint alone for the semantic tokens.** Rejected because Stylelint reads no template, where most of the classes
+  are written. It offered one tool and no rule to maintain.
+- **`eslint-plugin-better-tailwindcss` for the classes.** Rejected for now because it adds a dependency whose
+  `no-restricted-classes` refuses class names by pattern, as the rule of our own does. It offered a maintained parser
+  of classes and rules such as `no-unknown-classes`, and stays the fallback if our rule grows past a few patterns.
 - **A CSP that never opens, every service served by the app.** Rejected because it rules out a service that only its
   vendor serves, such as a payment form. It offered a policy no feature can loosen.
 
