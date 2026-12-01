@@ -35,6 +35,15 @@ pre-commit hook finds the packages to lint by their `.stylelintrc.json`.
 | `@stylistic/indentation` | 2 spaces, and one level inside a `<style>` block, as inside `<template>` and `<script>` |
 | `@stylistic/max-line-length` | 120 characters, as the TypeScript and the Kotlin code |
 | `@stylistic/string-quotes` | Single quotes, as the TypeScript |
+| `color-no-hex`, `color-named`, `function-disallowed-list` | No hex, named color, `rgb()`, `hsl()`, `oklch()` nor other color function: a color comes from a token |
+| `declaration-property-value-disallowed-list` | No hand-written duration nor curve, such as `200ms` or `ease-in-out`, in `transition` or `animation`: `var(--motion-*)` and `var(--ease-*)`. In a `.vue` file, no `var(--color-*)` nor `var(--ui-color-*)` either, the ramps under the semantic tokens |
+| `reportDescriptionlessDisables`, `reportNeedlessDisables` | A `stylelint-disable` says why after `--`, and one that disables nothing fails, as an `eslint-disable` |
+| `at-rule-disallowed-list` on `**/*.vue` | No `@apply`, which would bring back a class that `drinkit/semantic-tokens-only` refuses in the template |
+
+These rules keep a component on the semantic tokens, whose contrast the test of
+[`@drinkit/design-tokens`](../../design-system/design-tokens/README.md) checks. The app's CSS may still map a Nuxt UI
+variable to a ramp, as the theme does. The documentation site turns them off in its `.stylelintrc.json`, since it keeps
+its own palette until it takes the tokens.
 
 What the Stylistic config sets, in short:
 

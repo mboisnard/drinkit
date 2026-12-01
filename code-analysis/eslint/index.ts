@@ -12,6 +12,8 @@ import { composableUsesReactivity } from './rules/composable-uses-reactivity.ts'
 import { noAsyncComposable } from './rules/no-async-composable.ts';
 import { noModuleState } from './rules/no-module-state.ts';
 import { noUnguardedBrowserGlobal } from './rules/no-unguarded-browser-global.ts';
+import { semanticTokensOnly } from './rules/semantic-tokens-only.ts';
+import { templateDisableHasReason } from './rules/template-disable-has-reason.ts';
 import { translationRules } from './translation-rules.ts';
 
 export interface DrinkitEslintOptions {
@@ -19,6 +21,8 @@ export interface DrinkitEslintOptions {
   tsconfigRootDir: string;
   /** Refuses a text written in a template and the untyped translation of vue-i18n, unless a package shows no text. */
   translations?: boolean;
+  /** Refuses a raw color, a primitive token or a hand-written transition in a class, unless a package has a palette. */
+  designTokens?: boolean;
 }
 
 const drinkit = {
@@ -28,16 +32,20 @@ const drinkit = {
     'no-async-composable': noAsyncComposable,
     'no-module-state': noModuleState,
     'no-unguarded-browser-global': noUnguardedBrowserGlobal,
+    'semantic-tokens-only': semanticTokensOnly,
+    'template-disable-has-reason': templateDisableHasReason,
   },
 };
 
 const TEST_FILES = ['**/*.test.ts', '**/*.spec.ts'];
 const UI_TEST_FILES = ['**/test/ui/**/*.ts'];
+// Where classes are written: the templates, the ui props, the app config and the composables of an app or a layer
+const DESIGN_TOKEN_FILES = ['**/*.vue', '**/app/**/*.ts'];
 const DEFAULT_EXPORT_FILES = ['**/*.vue', '**/*.config.ts', '**/router.options.ts', '**/plugins/**', '**/middleware/**',
   '**/modules/**', '**/server/**'];
 
 export function drinkitEslint(
-  { tsconfigRootDir, translations = true }: DrinkitEslintOptions,
+  { tsconfigRootDir, translations = true, designTokens = true }: DrinkitEslintOptions,
 ): ReturnType<typeof createConfigForNuxt> {
   return createConfigForNuxt(
     {
@@ -82,6 +90,9 @@ export function drinkitEslint(
       languageOptions: { parser: vueParser },
       rules: {
         'no-undef': 'off',
+        // An eslint-disable of a template says why and goes once unused, as one of a script does
+        'vue/comment-directive': ['error', { reportUnusedDisableDirectives: true }],
+        'drinkit/template-disable-has-reason': 'error',
         // @stylistic/indent starts a <script> block at column 0 and would fight the indent of one level
         '@stylistic/indent': 'off',
         'vue/script-indent': ['error', 2, { baseIndent: 1, switchCase: 1 }],
@@ -102,6 +113,7 @@ export function drinkitEslint(
     ...fileNameRules(),
     ...folderImportRules(),
     ...(translations ? translationRules() : []),
+    ...(designTokens ? [{ files: DESIGN_TOKEN_FILES, rules: { 'drinkit/semantic-tokens-only': 'error' as const } }] : []),
     {
       files: [...TEST_FILES, ...UI_TEST_FILES],
       rules: {
