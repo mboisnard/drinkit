@@ -34,7 +34,8 @@ export default drinkitEslint({ tsconfigRootDir: import.meta.dirname });
 ```
 
 A package adds its own rules with `.append({ files, rules })`. The documentation site passes `translations: false`,
-since its texts are its pages.
+since its texts are its pages, and `designTokens: false`, since it keeps its own palette until it takes the tokens of
+the design system.
 
 ## Presets
 
@@ -74,6 +75,7 @@ since its texts are its pages.
 | `no-console` | No console output |
 | `@eslint-community/eslint-comments/require-description` | An `eslint-disable` says why |
 | `reportUnusedDisableDirectives` | An `eslint-disable` that disables nothing fails |
+| `vue/comment-directive` with `reportUnusedDisableDirectives` | The same in a template, whose HTML comments ESLint itself does not read |
 | `vue/define-props-declaration`, `vue/define-emits-declaration` | Props and emits declared by type |
 | `vue/prefer-use-template-ref` | `useTemplateRef` rather than a `ref` named after the template |
 | `vue/no-ref-as-operand` | No `ref` used as a value without `.value` |
@@ -105,6 +107,8 @@ Under `rules/`, each with its test under `test/unit/rules/`, on Vitest and ESLin
 | `drinkit/no-unguarded-browser-global` | `window`, `document` or `localStorage` outside `onMounted`, `import.meta.client`, a `typeof` check or a function that only runs in the browser |
 | `drinkit/no-async-composable` | An `async` composable, which loses its component after its first `await` |
 | `drinkit/composable-uses-reactivity` | A `use*` function that calls neither Vue, Nuxt nor another composable |
+| `drinkit/template-disable-has-reason` | An `eslint-disable` of a template without its reason after `--`, which `require-description` cannot see |
+| `drinkit/semantic-tokens-only`, unless `designTokens: false` | In a `.vue` file or a `.ts` file under `app/`, a class with a ramp shade such as `bg-cognac-600`, `bg-white`, a raw color in an arbitrary value or property such as `bg-[#fbfaf8]` or `[background:#fbfaf8]`, or a hand-written transition such as `duration-200`, `delay-200`, `ease-in-out` or `transition-[opacity_200ms]`, a zero aside; and a raw color in a `style` or `:style` attribute. In a template it reads `class` and the attributes ending in `class`, and every string of a binding or a script: the contrast test of the tokens sees only the semantic tokens |
 
 ## Checks
 
