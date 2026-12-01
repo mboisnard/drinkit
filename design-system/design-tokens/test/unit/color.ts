@@ -1,6 +1,6 @@
 type Rgb = [number, number, number];
 
-const MINIMUM_CONTRAST = { 'text': 4.5, 'non-text': 3 };
+const MINIMUM_CONTRAST = { 'text': 4.5, 'non-text': 3, 'none': 0 };
 
 // Machado, Oliveira and Fernandes 2009, severity 1, applied to linear sRGB
 const COLOR_BLINDNESS: Record<string, number[]> = {
@@ -31,7 +31,7 @@ function linearRgbOf(hex: string): Rgb {
   }) as Rgb;
 }
 
-function luminanceOf(hex: string): number {
+export function luminanceOf(hex: string): number {
   const [r, g, b] = linearRgbOf(hex);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
@@ -39,6 +39,14 @@ function luminanceOf(hex: string): number {
 export function contrastOf(a: string, b: string): number {
   const [lighter, darker] = [luminanceOf(a), luminanceOf(b)].sort((x, y) => y - x) as [number, number];
   return (lighter + 0.05) / (darker + 0.05);
+}
+
+/** A color laid at an opacity over a background, blended in sRGB as browsers do */
+export function tintOf(color: string, background: string, opacity: number): string {
+  return `#${[1, 3, 5].map((i) => {
+    const [over, under] = [color, background].map((hex) => Number.parseInt(hex.slice(i, i + 2), 16));
+    return Math.round(over * opacity + under * (1 - opacity)).toString(16).padStart(2, '0');
+  }).join('')}`;
 }
 
 export function contrastFailures(tokens: Record<string, BuiltToken>): string[] {
