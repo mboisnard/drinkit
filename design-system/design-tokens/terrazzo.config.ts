@@ -9,6 +9,11 @@ type Theme = typeof THEMES[number];
 
 const THEMES = ['light', 'dark'] as const;
 const EXTENSION = 'com.drinkit';
+// Terrazzo checks each value against its type only when lint.rules is left out: naming one rule drops these checks
+const VALID_TYPES = [
+  'boolean', 'border', 'color', 'cubic-bezier', 'dimension', 'duration', 'font-family', 'font-weight', 'gradient', 'link',
+  'number', 'shadow', 'string', 'stroke-style', 'transition', 'typography',
+];
 // What Tailwind turns into utilities. Every other token is a plain variable of :root and .dark, as Tailwind advises
 const TAILWIND_THEME = { color: 'color.**', radius: 'radius.*', ease: 'ease.*', shadow: 'shadow.*' };
 
@@ -28,6 +33,8 @@ function metadataOf(token: Token): object {
 function drinkitExports(): Plugin {
   return {
     name: 'drinkit-exports',
+    // It reads the CSS values plugin-css transforms
+    enforce: 'post',
     build({ resolver, getTransforms, outputFile, context: { logger } }) {
       const sets = Object.fromEntries(THEMES.map((theme) => [theme, resolver.apply({ theme })])) as Record<Theme, BuildOptions['tokens']>;
 
@@ -45,7 +52,11 @@ function drinkitExports(): Plugin {
 
       // Every token of DrinkIt has a single CSS value: no typography composite
       function cssOf(theme: Theme, id: string): string {
-        return getTransforms({ format: 'css', id, input: { theme } })[0]?.value as string;
+        const value = getTransforms({ format: 'css', id, input: { theme } })[0]?.value;
+        if (typeof value !== 'string') {
+          logger.error({ group: 'plugin', label: 'drinkit-exports', message: `${id} in ${theme}: plugin-css gave it no CSS value` });
+        }
+        return value as string;
       }
 
       function valueIn(theme: Theme, id: string): object {
@@ -85,6 +96,7 @@ export default defineConfig({
   outDir: './dist/',
   lint: {
     rules: {
+      ...Object.fromEntries(VALID_TYPES.map((type) => [`core/valid-${type}`, 'error'])),
       'core/consistent-naming': ['error', { format: 'kebab-case' }],
       'core/colorspace': ['error', { colorSpace: 'srgb' }],
     },

@@ -6,7 +6,7 @@
     "$extensions": {
       "com.drinkit": {
         "useFor": "The tile, the liquid of the drink icon, the map marker or the chart series of that family.",
-        "doNotUseFor": "A button, a text, a border or any chrome: a family color always means a family.",
+        "doNotUseFor": "A button, a text, a border or any chrome: a family color always means a family. Nor the only cue of a family: several look alike to a color blind reader, so its name or its icon goes beside it.",
         "pairWith": [
           "ui.bg",
           "ui.bg-muted",
