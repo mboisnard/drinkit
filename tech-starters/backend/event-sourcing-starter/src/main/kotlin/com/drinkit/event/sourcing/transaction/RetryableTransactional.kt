@@ -14,9 +14,8 @@ class DuplicateSequenceException(override val message: String, override val caus
     RuntimeException(message, cause)
 
 /**
- * Runs a use case again when the event it appends loses a race for its sequence id.
- *
- * On a [DuplicateSequenceException], [Retryable] makes three attempts at most, and each one reads the new history.
+ * Runs a use case again, three attempts at most, each reading the new history, when the event it appends loses a
+ * race for its sequence id.
  *
  * The propagation is NESTED. Inside an open transaction, each attempt runs in a savepoint of it: a refused attempt
  * rolls back to its savepoint, and the outer transaction stays usable. With no open transaction, each attempt runs

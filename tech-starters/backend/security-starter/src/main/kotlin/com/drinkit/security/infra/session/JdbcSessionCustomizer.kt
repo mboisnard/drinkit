@@ -35,8 +35,7 @@ internal class JdbcSessionCustomizer(private val session: SecurityStarterPropert
         repository.setSessionIdGenerator(SessionIdGenerator(::randomToken))
     }
 
-    // The query of Spring Session, plus a condition on the creation time: Spring Session only ends a session after
-    // its idle timeout, and this one no longer finds a session older than the absolute timeout, however active.
+    // Spring Session's query plus the absolute timeout it lacks: it only ends a session after its idle timeout
     private fun getSessionQuery() = """
         SELECT S.PRIMARY_ID, S.SESSION_ID, S.CREATION_TIME, S.LAST_ACCESS_TIME, S.MAX_INACTIVE_INTERVAL,
             SA.ATTRIBUTE_NAME, SA.ATTRIBUTE_BYTES

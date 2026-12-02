@@ -17,7 +17,7 @@ interface RateLimiter {
 @TechStarterTool
 sealed interface RateLimitDecision {
 
-    /** Throws [RateLimitExceededException] when refused, which answers 429 with `Retry-After` over HTTP. */
+    /** Throws [RateLimitExceededException] when refused. */
     fun orThrow()
 
     data object Allowed : RateLimitDecision {
