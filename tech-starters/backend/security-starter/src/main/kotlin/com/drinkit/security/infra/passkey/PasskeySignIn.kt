@@ -30,7 +30,7 @@ internal fun AuthorizeHttpRequestsDsl.passkeyRules() {
  * Spring Security's passkeys in the security chain, at their standard URLs. A passkey sign-in goes the way of the
  * others: a new session id and XSRF token, then [SignIns.signedIn].
  *
- * Spring Security, Passkeys. W3C WebAuthn Level 3, 7.2 (assertion). OWASP: ASVS 5.0 V7.2.4, 6.3.3.
+ * Spring Security, Passkeys. W3C WebAuthn Level 3, 7.2 (assertion). OWASP: ASVS 5.0 V7.2.4, V6.3.3.
  */
 internal class PasskeySignIn(
     private val users: UserAccountsUserDetailsService,

@@ -18,7 +18,11 @@ internal const val VISITOR_ID_LOG_KEY = "visitor.id"
 
 internal val VISITOR_ID_ATTRIBUTE = CurrentVisitor::class.java.name
 
-/** Reads the visitor of the cookie, or a new one, and gives the cookie [validity] more at each request. */
+/**
+ * Reads the visitor of the cookie, or a new one, and gives the cookie [validity] more at each request.
+ *
+ * OWASP: ASVS 5.0 V3.3.1 (Secure cookie with the __Host- prefix).
+ */
 internal class VisitorFilter(private val cookies: SecurityStarterProperties.Cookie, private val validity: Duration) :
     OncePerRequestFilter() {
 

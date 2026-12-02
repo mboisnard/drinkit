@@ -22,7 +22,7 @@ import java.time.Clock
 /**
  * Every refused sign-in is the same 401: a wrong code, an unknown login and a refused account alike.
  *
- * OWASP: ASVS 5.0 V6.3.8, V6.6, Authentication Cheat Sheet (generic failures, out-of-band codes).
+ * OWASP: ASVS 5.0 V6.3.8, V6.6.3, Authentication Cheat Sheet (generic failures, rate-limited codes).
  */
 @Suppress("LongParameterList")
 internal class SignInCodeApi(

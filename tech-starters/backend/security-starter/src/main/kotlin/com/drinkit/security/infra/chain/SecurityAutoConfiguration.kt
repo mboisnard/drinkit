@@ -72,7 +72,8 @@ private const val MANAGEMENT_WEB_SECURITY =
 /**
  * Refuses any request no [EndpointRules] matches, so that a new endpoint is closed until someone opens it.
  *
- * OWASP: ASVS 5.0 V8.2.1, V3.4, Authorization and HTTP Headers Cheat Sheets (deny by default, security headers).
+ * OWASP: ASVS 5.0 V8.2.1, V3.4, V3.5.1, Authorization, HTTP Headers and CSRF Prevention Cheat Sheets (deny by
+ * default, security headers, double-submit token).
  */
 @AutoConfiguration(
     before = [ServletWebSecurityAutoConfiguration::class],
@@ -125,11 +126,13 @@ internal class SecurityAutoConfiguration {
                     ),
                 )
                 // Cookies are expired one by one above: Chrome applies the "cookies" directive to every subdomain,
-                // which would sign the user out of the sibling applications
+                // which would sign the user out of the sibling applications. W3C: Clear Site Data 3.1, ASVS 5.0 V14.3.1
                 addLogoutHandler(
                     HeaderWriterLogoutHandler(ClearSiteDataHeaderWriter(Directive.CACHE, Directive.STORAGE)),
                 )
             }
+            // RFC 6797 6.1 (HSTS), W3C CSP3 6.4.2 (frame-ancestors), W3C Referrer Policy 3.7, WHATWG HTML 7.1.3 (COOP),
+            // WHATWG Fetch 3.7 (CORP). OWASP: ASVS 5.0 V3.4.1, V3.4.3, V3.4.5, V3.4.6, V3.4.8
             headers {
                 contentSecurityPolicy { policyDirectives = "default-src 'none'; frame-ancestors 'none'" }
                 // On every request: TLS may end at a proxy, and the application then receives plain HTTP

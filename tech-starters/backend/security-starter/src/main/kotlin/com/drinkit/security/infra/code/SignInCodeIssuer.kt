@@ -13,7 +13,7 @@ private const val CODE_BOUND = 1_000_000
 /**
  * Never looks the login up, so that the answer is the same, and as fast, whether an account exists or not.
  *
- * OWASP: ASVS 5.0 V6.3.8, V11.5.1, Authentication Cheat Sheet (same answer for any account, random codes).
+ * OWASP: ASVS 5.0 V6.3.8, V6.5.3, V6.5.4, Authentication Cheat Sheet (same answer for any account, random codes).
  */
 internal class SignInCodeIssuer(
     private val codes: SignInCodes,

@@ -317,13 +317,40 @@ val code = signInCodeSender.lastCodeOf("ada@drinkit.test")   // once POST /api/a
 
 ## Sources
 
+- [Application Security Verification Standard 5.0](https://github.com/OWASP/ASVS/tree/master/5.0/en), OWASP:
+  deserialization (V1.5), input validation (V2.2), cookies (V3.3), security headers (V3.4), origin separation (V3.5),
+  authentication (V6.3), one-time codes (V6.5, V6.6), sessions (V7.2 to V7.4), authorization (V8.2, V8.3), random
+  values (V11.5), client-side data (V14.3), atomic check and use (V15.4.2), logs and errors (V16)
+- OWASP cheat sheets:
+  [Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html),
+  [CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html),
+  [Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html),
+  [Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html),
+  [HTTP Headers](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html),
+  [Deserialization](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html),
+  [Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html),
+  [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+- [Logging Vocabulary Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html),
+  OWASP: `authn_login_success`, `authn_login_fail`, `authn_token_created`, `authn_token_revoked`, `authn_token_reuse`,
+  `authz_fail`
+- [Cookies: HTTP State Management Mechanism](https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/), IETF
+  draft 22 of RFC 6265bis: HttpOnly (4.1.2.6), SameSite (4.1.2.7), the `__Host-` prefix (4.1.3.2)
+- [HTTP Strict Transport Security](https://www.rfc-editor.org/rfc/rfc6797#section-6.1), RFC 6797: the header (6.1)
+- [Content Security Policy Level 3](https://www.w3.org/TR/CSP3/#frame-ancestors), W3C: `frame-ancestors` (6.4.2)
+- [Referrer Policy](https://www.w3.org/TR/referrer-policy/), W3C: `strict-origin-when-cross-origin` (3.7)
+- [Fetch Metadata Request Headers](https://www.w3.org/TR/fetch-metadata/#sec-fetch-site-header), W3C: `Sec-Fetch-Site`
+  (2.3)
+- [Clear Site Data](https://www.w3.org/TR/clear-site-data/#header), W3C: the header (3.1)
+- [Cross-origin opener policies](https://html.spec.whatwg.org/multipage/browsers.html#cross-origin-opener-policies),
+  WHATWG HTML (7.1.3), and
+  [Cross-Origin-Resource-Policy](https://fetch.spec.whatwg.org/#cross-origin-resource-policy-header), WHATWG Fetch
+  (3.7)
+- [Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457#section-3.1), RFC 9457: members (3.1)
+- [IP Version 6 Addressing Architecture](https://www.rfc-editor.org/rfc/rfc4291#section-2.5.1), RFC 4291: 64-bit
+  interface identifiers (2.5.1)
 - [Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/), W3C: registration (7.1), assertion (7.2), user
   handle (14.6.1), signature counter (6.1.1)
 - [Passkeys](https://docs.spring.io/spring-security/reference/servlet/authentication/passkeys.html), Spring Security
 - [Passkeys developer resources](https://passkeys.dev/), FIDO Alliance and W3C
-- [Application Security Verification Standard 5.0](https://owasp.org/www-project-application-security-verification-standard/),
-  OWASP: phishing-resistant factor (6.3.3), removal of a factor (6.5.6), security logs (16.3.1)
-- [Logging Vocabulary Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html),
-  OWASP: `authn_token_created`, `authn_token_revoked`
 - [Digital Identity Guidelines, Authentication](https://pages.nist.gov/800-63-4/sp800-63b.html), NIST SP 800-63B-4:
   phishing resistance (3.2.5) and syncable authenticators (Appendix B)
