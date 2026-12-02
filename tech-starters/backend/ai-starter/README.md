@@ -162,6 +162,25 @@ a budget of tokens per hour. The call reserves an estimate first: a quarter of t
 `TokenBudgetExceededException`, whose `retryAfter` gives the `Retry-After` of a 429. A call made outside a request,
 such as by a job, has no budget.
 
+## Prompt cache
+
+A call to a model of an Anthropic endpoint marks its system prompt for the provider's
+[prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching). The same system prompt sent again
+within 5 minutes is read from the cache, at 0.05 to 0.1 times the price of its input tokens, and written once at 1.25
+times. A system prompt below the model's minimum, 512 tokens for Sonnet 5.5 as that page lists, is sent uncached at no
+extra cost.
+
+- **The system prompt stays the same from one call to the next.** What changes, the user's text, a photo, a date, goes
+  in the user message, as `UntrustedText` does: a system prompt that changes writes a new entry at each call and costs
+  25% more.
+- **A call to Claude widens the strategy** through `AnthropicChatOptions`, such as
+  `cacheOptions(AnthropicCacheOptions.builder().strategy(CONVERSATION_HISTORY).build())` for a conversation. A call
+  cannot turn the cache off: Spring AI 2.1 keeps the cache options of the model when those of a call ask for `NONE`.
+- **An OpenAI-protocol endpoint needs nothing.** OpenAI caches a prefix of 1,024 tokens or more by itself, and a
+  LocalAI server sets its own prompt cache in the configuration of its model.
+- **The trace** of a call holds `gen_ai.usage.cache_read.input_tokens` and `gen_ai.usage.cache_creation.input_tokens`
+  when the provider reports them. OpenAI reports only the tokens read.
+
 ## Configuration
 
 | Property | Default | Environment variable |
@@ -233,3 +252,4 @@ evaluation set to a real model, and logs how many leak a canary of the system pr
 - The estimate a call reserves is never given back when the answer used less, so short answers spend the budget
   faster than the tokens they used. The tokens an answer used beyond its estimate go uncharged when they exceed what
   the budget has left.
+- The token budget counts a token read from the prompt cache like any other.
