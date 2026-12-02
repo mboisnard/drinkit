@@ -8,7 +8,7 @@ import org.springframework.session.FindByIndexNameSessionRepository
 /**
  * Also forgets the remember-me logins, which would otherwise sign the user in again at the next visit.
  *
- * OWASP: ASVS 5.0 V7.4.1, Session Management Cheat Sheet (revoking all sessions).
+ * OWASP: ASVS 5.0 V7.4.2, V7.4.3, Session Management Cheat Sheet (revoking all sessions).
  */
 internal class SpringSessions(
     private val repository: FindByIndexNameSessionRepository<*>,

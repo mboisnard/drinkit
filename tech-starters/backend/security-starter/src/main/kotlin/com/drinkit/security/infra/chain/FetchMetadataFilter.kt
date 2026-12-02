@@ -14,7 +14,8 @@ private val SAME_SITE_VALUES = setOf("same-origin", "none")
  * A second line against CSRF, in case a token leaks. A request without `Sec-Fetch-Site`, from an older browser or a
  * non-browser client, goes on to the CSRF check.
  *
- * OWASP: ASVS 5.0 V3.5.1, CSRF Prevention Cheat Sheet (Fetch Metadata headers).
+ * OWASP: ASVS 5.0 V3.5.1, V3.5.3, CSRF Prevention Cheat Sheet (Fetch Metadata headers). W3C: Fetch Metadata 2.3
+ * (Sec-Fetch-Site).
  */
 internal class FetchMetadataFilter(private val refusal: AccessDeniedHandler) : OncePerRequestFilter() {
 

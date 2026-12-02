@@ -8,7 +8,11 @@ import org.jooq.impl.DSL.`when`
 import org.springframework.transaction.annotation.Transactional
 import java.time.Instant
 
-/** Each method runs in a transaction of its own: the sign-in runs in a filter, outside any use case. */
+/**
+ * Each method runs in a transaction of its own: the sign-in runs in a filter, outside any use case.
+ *
+ * OWASP: ASVS 5.0 V15.4.2 (atomic check and use of a code).
+ */
 @Transactional
 internal class JooqSignInCodes(private val dsl: DSLContext) : SignInCodes {
 

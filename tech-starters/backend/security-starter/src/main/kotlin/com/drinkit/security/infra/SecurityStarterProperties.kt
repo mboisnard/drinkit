@@ -69,7 +69,7 @@ internal data class SecurityStarterProperties(
     }
 
     // A browser keeps a __Host- cookie only if it is Secure, has the path / and no domain, so that a subdomain cannot
-    // set or overwrite it. Over plain HTTP, in development, the prefix must be empty.
+    // set or overwrite it. Over plain HTTP, in development, the prefix must be empty. RFC 6265bis-22: 4.1.3.2
     data class Cookie(val prefix: String = "__Host-", val secure: Boolean = true) {
         init {
             require(secure || prefix.isEmpty()) {

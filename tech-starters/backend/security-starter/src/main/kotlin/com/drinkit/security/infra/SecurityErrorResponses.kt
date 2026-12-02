@@ -16,7 +16,7 @@ import org.springframework.web.servlet.HandlerExceptionResolver
  * Hands every refusal of the filter chain, and of its firewall, to Spring MVC, which answers it with the problem detail
  * of any other error. The exception handed over never carries the refusal's own message.
  *
- * OWASP: ASVS 5.0 V6.3.8, Authentication Cheat Sheet (generic error messages).
+ * OWASP: ASVS 5.0 V6.3.8, V16.5.1, Authentication Cheat Sheet (generic error messages). RFC 9457: 3.1.
  */
 internal class SecurityErrorResponses(private val resolver: HandlerExceptionResolver) :
     AuthenticationEntryPoint,

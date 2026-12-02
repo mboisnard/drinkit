@@ -6,8 +6,9 @@ import org.springframework.security.authentication.AuthenticationTrustResolverIm
 import org.springframework.security.authorization.event.AuthorizationDeniedEvent
 
 /**
- * Event names of the OWASP Logging Vocabulary, such as `authn_login_fail`. A line names the user by id only, and holds
- * no code, token, cookie or session id.
+ * Event names of the OWASP Logging Vocabulary, such as `authn_login_fail`, or in its form where it has none:
+ * `authn_token_grace_used`, `session_revoked`, `session_deserialization_fail`. A line names the user by id only, and
+ * holds no code, token, cookie or session id.
  *
  * OWASP: ASVS 5.0 V16.3.1, V16.3.2, V16.2.5, Logging Vocabulary and Logging Cheat Sheets (event names, no secrets).
  */

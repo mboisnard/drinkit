@@ -35,7 +35,7 @@ import org.springframework.security.web.webauthn.management.Webauthn4JRelyingPar
  * the account id, and the authenticator must verify the user, so that a passkey is a strong factor of its own.
  *
  * W3C WebAuthn Level 3, 5.4 (creation options), 5.5 (request options) and user-verification. Spring Security,
- * Passkeys. OWASP: ASVS 5.0 6.3.3, Authentication Cheat Sheet (FIDO).
+ * Passkeys. OWASP: ASVS 5.0 V6.3.3, Authentication Cheat Sheet (FIDO).
  */
 @AutoConfiguration(after = [JooqAutoConfiguration::class])
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)

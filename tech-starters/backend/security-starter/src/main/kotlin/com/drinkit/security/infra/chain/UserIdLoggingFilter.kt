@@ -10,7 +10,7 @@ import org.springframework.web.filter.OncePerRequestFilter
 
 internal const val USER_ID_LOG_KEY = "user.id"
 
-// The id, never the email: a log is read by more people than the database
+// The id, never the email: a log is read by more people than the database. OWASP: ASVS 5.0 V16.2.5
 internal class UserIdLoggingFilter(private val holder: SecurityContextHolderStrategy) : OncePerRequestFilter() {
 
     override fun doFilterInternal(request: HttpServletRequest, response: HttpServletResponse, chain: FilterChain) {

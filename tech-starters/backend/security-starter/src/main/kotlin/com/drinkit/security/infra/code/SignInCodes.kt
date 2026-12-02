@@ -23,7 +23,7 @@ internal data class SignInCode(
  * The tries belong to the login, not to a code. Six digits can be found back from their hash, which is why a code
  * lives minutes.
  *
- * OWASP: ASVS 5.0 V6.6, Authentication Cheat Sheet (single use, limited tries and lifetime of a code).
+ * OWASP: ASVS 5.0 V6.5.1, V6.5.5, V6.6.3, Authentication Cheat Sheet (single use, 10 minutes, limited tries).
  */
 internal interface SignInCodes {
 

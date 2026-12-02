@@ -14,6 +14,8 @@ data class IpAddress(val value: String) {
     /**
      * What one host holds, to count it once: an IPv4 address, or the whole IPv6 network of 64 bits that a host often
      * gets, which would otherwise give it countless addresses.
+     *
+     * RFC 4291: 2.5.1 (64-bit interface identifiers).
      */
     fun host(): String = when (val address = runCatching { InetAddress.ofLiteral(value) }.getOrNull()) {
         is Inet6Address -> {

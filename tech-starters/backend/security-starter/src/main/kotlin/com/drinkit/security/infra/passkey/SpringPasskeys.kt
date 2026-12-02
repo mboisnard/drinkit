@@ -6,7 +6,11 @@ import com.drinkit.security.Passkeys
 import org.springframework.security.web.webauthn.management.PublicKeyCredentialUserEntityRepository
 import org.springframework.security.web.webauthn.management.UserCredentialRepository
 
-/** Spring Security's passkeys of the signed-in user, whose user entity is named after the account id. */
+/**
+ * Spring Security's passkeys of the signed-in user, whose user entity is named after the account id.
+ *
+ * OWASP: ASVS 5.0 V6.5.6 (a factor the user can revoke).
+ */
 internal class SpringPasskeys(
     private val userEntities: PublicKeyCredentialUserEntityRepository,
     private val userCredentials: UserCredentialRepository,
