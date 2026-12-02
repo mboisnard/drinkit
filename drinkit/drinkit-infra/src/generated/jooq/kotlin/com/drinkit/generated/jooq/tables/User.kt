@@ -55,7 +55,7 @@ open class User(
     where: Condition?
 ): TableImpl<UserRecord>(
     alias,
-    DrinkitApplication.DRINKIT_APPLICATION,
+    if (aliased == null) DrinkitApplication.DRINKIT_APPLICATION else null,
     path,
     childPath,
     parentPath,
@@ -159,7 +159,7 @@ open class User(
     )
     override fun `as`(alias: String): User = User(DSL.name(alias), this)
     override fun `as`(alias: Name): User = User(alias, this)
-    override fun `as`(alias: Table<*>): User = User(alias.qualifiedName, this)
+    override fun `as`(alias: Table<*>): User = User(alias.unqualifiedName, this)
 
     /**
      * Rename this table

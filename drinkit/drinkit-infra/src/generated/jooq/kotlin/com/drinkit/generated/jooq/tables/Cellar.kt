@@ -52,7 +52,7 @@ open class Cellar(
     where: Condition?
 ): TableImpl<CellarRecord>(
     alias,
-    DrinkitApplication.DRINKIT_APPLICATION,
+    if (aliased == null) DrinkitApplication.DRINKIT_APPLICATION else null,
     path,
     childPath,
     parentPath,
@@ -128,7 +128,7 @@ open class Cellar(
     override fun getPrimaryKey(): UniqueKey<CellarRecord> = CELLAR_PKEY
     override fun `as`(alias: String): Cellar = Cellar(DSL.name(alias), this)
     override fun `as`(alias: Name): Cellar = Cellar(alias, this)
-    override fun `as`(alias: Table<*>): Cellar = Cellar(alias.qualifiedName, this)
+    override fun `as`(alias: Table<*>): Cellar = Cellar(alias.unqualifiedName, this)
 
     /**
      * Rename this table

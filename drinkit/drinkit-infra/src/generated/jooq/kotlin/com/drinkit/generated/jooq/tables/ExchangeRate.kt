@@ -49,7 +49,7 @@ open class ExchangeRate(
     where: Condition?
 ): TableImpl<ExchangeRateRecord>(
     alias,
-    DrinkitApplication.DRINKIT_APPLICATION,
+    if (aliased == null) DrinkitApplication.DRINKIT_APPLICATION else null,
     path,
     childPath,
     parentPath,
@@ -119,7 +119,7 @@ open class ExchangeRate(
     override fun getPrimaryKey(): UniqueKey<ExchangeRateRecord> = EXCHANGE_RATE_PKEY
     override fun `as`(alias: String): ExchangeRate = ExchangeRate(DSL.name(alias), this)
     override fun `as`(alias: Name): ExchangeRate = ExchangeRate(alias, this)
-    override fun `as`(alias: Table<*>): ExchangeRate = ExchangeRate(alias.qualifiedName, this)
+    override fun `as`(alias: Table<*>): ExchangeRate = ExchangeRate(alias.unqualifiedName, this)
 
     /**
      * Rename this table
