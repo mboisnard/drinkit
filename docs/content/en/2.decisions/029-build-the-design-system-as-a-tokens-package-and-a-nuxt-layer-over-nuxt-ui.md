@@ -62,7 +62,10 @@ classes of a template, of a `ui` prop and of the files under `app/`. A surface w
 documentation site until it takes the tokens, opts out of both.
 
 **Fonts.** The app serves Geist and Geist Mono from an npm package, never from Google Fonts, so no visitor's address
-reaches a third party.
+reaches a third party. The packages are `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`, read by the
+`npm` provider of `@nuxt/fonts`, the font module Nuxt UI brings, with every remote provider turned off: the build
+copies the files from the installed package, and the module writes the fallback metrics that keep the page still while
+the font loads.
 
 **Color modes.** Light, dark or auto, chosen in the settings, through the color mode of Nuxt UI, whose inline script
 carries the nonce of the response: the CSP gets no hash and no `'unsafe-inline'`. If that script cannot carry the nonce,
@@ -132,6 +135,8 @@ neither the usage nor the contrast pairs that agents read in `tokens.json`.
   community of the two, and stays the fallback if Terrazzo stops following the DTCG format.
 - **Geist from Google Fonts.** Rejected because each visit would send the visitor's address to Google. It offered
   nothing to install.
+- **Vercel's `geist` package with an `@font-face` of our own.** Rejected because the fallback metrics would be written
+  and kept by hand. It offered the package of Geist's authors.
 - **`prefers-color-scheme` alone.** Kept only as the fallback, because the user could not pick a mode other than the
   system's. It offered no script near the CSP.
 - **Stylelint alone for the semantic tokens.** Rejected because Stylelint reads no template, where most of the classes
