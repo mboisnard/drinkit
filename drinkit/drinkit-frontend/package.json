@@ -24,6 +24,8 @@
     "@drinkit/security-starter": "workspace:*",
     "@drinkit/sse-starter": "workspace:*",
     "@drinkit/utils-starter": "workspace:*",
+    "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/geist-mono": "catalog:",
     "@iconify-json/lucide": "catalog:",
     "@nuxt/ui": "catalog:",
     "nuxt": "catalog:",
