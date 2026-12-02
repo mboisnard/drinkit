@@ -14,6 +14,7 @@ import io.kotest.matchers.string.shouldNotContain
 import io.micrometer.observation.ObservationRegistry
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
+import org.springframework.ai.chat.prompt.ChatOptions
 import tools.jackson.databind.json.JsonMapper
 
 internal class DefaultAiModelsTest : AiModelsTestContract() {
@@ -51,6 +52,78 @@ internal class DefaultAiModelsTest : AiModelsTestContract() {
 
         // Then
         answers shouldBe listOf("Bordeaux", "Bourgogne")
+    }
+
+    @Test
+    fun `caches the system prompt of a call to a model on the Anthropic protocol`() {
+        // Given
+        givenClaude()
+
+        // When
+        aiModels().chatClient("claude-sonnet").prompt().system("You are a sommelier.").user("Which region?").call()
+            .content()
+
+        // Then
+        val system = server.chats.single().at("/system/0")
+        system.at("/text").asString() shouldBe "You are a sommelier."
+        system.at("/cache_control/type").asString() shouldBe "ephemeral"
+    }
+
+    @Test
+    fun `keeps caching the system prompt when a call sets options of its own`() {
+        // Given
+        givenClaude()
+
+        // When
+        aiModels().chatClient("claude-sonnet").prompt().options(ChatOptions.builder().maxTokens(256))
+            .system("You are a sommelier.").user("Which region?").call().content()
+
+        // Then
+        server.chats.single().at("/system/0/cache_control/type").asString() shouldBe "ephemeral"
+    }
+
+    @Test
+    fun `marks nothing for the cache when a call has no system prompt`() {
+        // Given
+        givenClaude()
+
+        // When
+        aiModels().ask("claude-sonnet")
+
+        // Then
+        server.chats.single().toString() shouldNotContain "cache_control"
+    }
+
+    @Test
+    fun `observes the tokens a call read from and wrote to the cache of the provider`() {
+        // Given
+        givenClaude()
+        server.reportsCacheUsage = true
+        val observations = RecordedObservations()
+        val registry = ObservationRegistry.create().apply { observationConfig().observationHandler(observations) }
+
+        // When
+        DefaultAiModels(properties(), registry).ask("claude-sonnet")
+
+        // Then
+        val call = observations.stopped.single { it.name == "gen_ai.client.operation" }
+        call.keys shouldContain ("gen_ai.usage.cache_read.input_tokens" to "${FakeModelServer.CACHE_READ_TOKENS}")
+        call.keys shouldContain ("gen_ai.usage.cache_creation.input_tokens" to "${FakeModelServer.CACHE_WRITE_TOKENS}")
+    }
+
+    @Test
+    fun `counts the tokens a call read from and wrote to the cache in its total, which the token budget charges`() {
+        // Given
+        givenClaude()
+        server.reportsCacheUsage = true
+
+        // When
+        val usage = aiModels().chatClient("claude-sonnet").prompt().user("Which region?").call().chatResponse()
+            ?.metadata?.usage
+
+        // Then
+        usage?.totalTokens shouldBe FakeModelServer.PROMPT_TOKENS + FakeModelServer.CACHE_READ_TOKENS +
+            FakeModelServer.CACHE_WRITE_TOKENS + FakeModelServer.ANSWER_TOKENS
     }
 
     @Test
@@ -168,6 +241,13 @@ internal class DefaultAiModelsTest : AiModelsTestContract() {
 
     private fun properties() =
         AiProperties(endpoints = mapOf("localai" to localAi, "anthropic" to anthropic), models = catalog.toMap())
+
+    private fun givenClaude() {
+        catalog["claude-sonnet"] = Model(endpoint = "anthropic", name = "claude-sonnet-5-5")
+        server.answers("claude-sonnet-5-5", "Bordeaux")
+    }
+
+    private fun aiModels() = DefaultAiModels(properties(), ObservationRegistry.NOOP)
 
     private fun AiModels.ask(model: String, question: String = "Which region?") =
         chatClient(model).prompt().user(question).call().content()

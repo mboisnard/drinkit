@@ -26,6 +26,9 @@ internal class FakeModelServer : AutoCloseable {
     /** `false` answers an embedding without its token usage, as LocalAI does. */
     var reportsEmbeddingUsage = true
 
+    /** `true` answers an Anthropic call with tokens read from and written to the prompt cache. */
+    var reportsCacheUsage = false
+
     /** The texts of each embedding request, in the order they came. */
     val embedded: List<List<String>> get() = synchronized(embeddingRequests) { embeddingRequests.toList() }
 
@@ -107,12 +110,20 @@ internal class FakeModelServer : AutoCloseable {
         "content" to listOf(mapOf("type" to "text", "text" to text)),
         "stop_reason" to "end_turn",
         "stop_sequence" to null,
-        "usage" to mapOf("input_tokens" to PROMPT_TOKENS, "output_tokens" to ANSWER_TOKENS),
+        "usage" to mapOf("input_tokens" to PROMPT_TOKENS, "output_tokens" to ANSWER_TOKENS) + cacheUsage(),
     )
+
+    private fun cacheUsage() = if (reportsCacheUsage) {
+        mapOf("cache_read_input_tokens" to CACHE_READ_TOKENS, "cache_creation_input_tokens" to CACHE_WRITE_TOKENS)
+    } else {
+        emptyMap()
+    }
 
     companion object {
         const val PROMPT_TOKENS = 12
         const val ANSWER_TOKENS = 3
+        const val CACHE_READ_TOKENS = 1_024
+        const val CACHE_WRITE_TOKENS = 64
         private const val OK = 200
         private const val NOT_FOUND = 404
     }
