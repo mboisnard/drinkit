@@ -45,9 +45,8 @@ private val USER_VERIFICATIONS = listOf(
 )
 
 /**
- * The options of a passkey ceremony, which Spring Security keeps in the session between the options and the answer
- * of the browser, as the JSON of the WebAuthn specification. Spring writes that JSON for the browser but reads none of
- * it back, since it expects a session in Java serialization: this reads it back.
+ * The options of a passkey ceremony, kept in the session as WebAuthn JSON until the browser answers: Spring writes
+ * that JSON but cannot read it back, as it expects Java serialization.
  *
  * W3C WebAuthn Level 3, 5.4 and 5.5 (the options) and 5.1.8 and 5.1.9 (their JSON form).
  */

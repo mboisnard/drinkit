@@ -62,10 +62,7 @@ internal class KeyedIdempotency(
         }
     }
 
-    /**
-     * The outcome commits with the writes of the action, in the transaction open around it: a rollback, or a crash
-     * before the commit, leaves neither, and frees the key for the next try.
-     */
+    /** Frees the key unless the transaction around the action commits. */
     private inner class ReleaseOnRollback(private val key: HeldKey) : TransactionSynchronization {
 
         override fun afterCompletion(status: Int) {

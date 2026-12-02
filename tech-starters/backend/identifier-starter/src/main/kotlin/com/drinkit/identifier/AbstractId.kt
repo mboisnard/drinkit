@@ -39,8 +39,7 @@ open class IdFactory<T : AbstractId>(private val build: (String) -> T) {
     fun parseOrNull(value: String): T? = value.takeIf { it.isId() }?.let(build)
 }
 
-// Readable over fast: about 800 ns an id, against 45 ns shifting the bits of two Longs, nothing next to an insert.
-// typeid-java encodes it too, but would add a library for two lines.
+// BigInteger for readability: its cost is nothing next to an insert. typeid-java would add a library for two lines
 @OptIn(ExperimentalUuidApi::class)
 internal fun Uuid.toCrockford(): String = BigInteger(1, toByteArray()).toString(CROCKFORD_BASE32.length)
     .padStart(ID_LENGTH, '0')

@@ -20,13 +20,13 @@ export default defineNuxtConfig({
   i18nCatalog: {
     prefixes: ['auth'],
   },
-  // The backend rate limits and checks its input: the module's own limiter and XSS validator would refuse twice.
-  // The app is same-origin, so no other origin may read its pages
-  // The module drops console calls through an esbuild option that Vite ignores since it transforms with Oxc
   security: {
+    // The backend rate limits and checks its input: the module's own limiter and XSS validator would refuse twice
     rateLimiter: false,
     xssValidator: false,
+    // The app is same-origin, so no other origin may read its pages
     corsHandler: false,
+    // An esbuild option that Vite ignores, since it transforms with Oxc
     removeLoggers: false,
     // The backend alone decides the size of a body, per upload usage, and answers a ProblemDetail: a second ceiling
     // here would refuse an upload the backend allows. The relay streams the body, so Nitro holds none whole

@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
       fetchOptions: {
         method: event.method,
         body: hasBody ? getRequestWebStream(event) : undefined,
-        // A body streamed rather than read whole
+        // Fetch requires it to stream the body rather than read it whole
         duplex: 'half',
         redirect: 'manual',
       },
