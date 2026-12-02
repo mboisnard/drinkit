@@ -1,4 +1,4 @@
-/** The bulk evaluation of OFREP that the backend `feature-management-starter` serves under the API. */
+/** The bulk evaluation of OFREP (OpenFeature, Appendix C) that the backend `feature-management-starter` serves. */
 export const OFREP_EVALUATION_PATH = '/ofrep/v1/evaluate/flags';
 
 /** The value the backend evaluated for a key, with the reason `SPLIT` when it drew a variant of an experiment. */

@@ -193,3 +193,13 @@ The relay and the server render are tested through the UI tests of the app, whic
 - A replay carries no cookie. An endpoint that renews the session in its answer, as the registration and the sign-in
   do, leaves a client that lost the answer with the old session: the key protects it from a double click only.
 - `crypto.randomUUID()` needs a secure context: the app is served over HTTPS, or on `localhost` in development.
+
+## Sources
+
+- [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/),
+  IETF draft 09: the header (2), error handling (2.7)
+- [HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1), RFC 9110: safe methods (9.2.1)
+- [Cookies: HTTP State Management Mechanism](https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/), IETF
+  draft 22 of RFC 6265bis: the `__Host-` prefix (4.1.3.2)
+- [CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html),
+  OWASP, and [ASVS 5.0](https://github.com/OWASP/ASVS/tree/master/5.0/en) V3.5.1

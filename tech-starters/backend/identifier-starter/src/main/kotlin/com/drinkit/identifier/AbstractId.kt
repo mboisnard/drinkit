@@ -28,7 +28,8 @@ abstract class AbstractId(
     override fun toString() = "${javaClass.simpleName}($value)"
 }
 
-// The companion object of an identifier class extends it: CellarId.create(), CellarId.parseOrNull(input)
+// The companion object of an identifier class extends it: CellarId.create(), CellarId.parseOrNull(input).
+// RFC 9562: 5.7 (UUIDv7), written in Crockford's base 32.
 @TechStarterTool
 open class IdFactory<T : AbstractId>(private val build: (String) -> T) {
 

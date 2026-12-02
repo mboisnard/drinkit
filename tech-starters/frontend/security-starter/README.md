@@ -151,3 +151,18 @@ and it runs on the real backend with the code read in Mailpit, before a change o
 
 The headers are checked with `curl -sI` on a page of the built app, the pages and the sign-in by the UI tests of the
 app.
+
+## Sources
+
+- [Application Security Verification Standard 5.0](https://github.com/OWASP/ASVS/tree/master/5.0/en), OWASP: cookies
+  (V3.3.4), security headers (V3.4), redirects (V3.7.2), sessions (V7.2.1, V7.4.1), authorization (V8.2.1, V8.3.1),
+  client-side data (V14.3.1)
+- OWASP cheat sheets:
+  [Unvalidated Redirects and Forwards](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html),
+  [Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html),
+  [Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [Content Security Policy Level 3](https://www.w3.org/TR/CSP3/), W3C: nonces (2.3.1), `frame-ancestors` (6.4.2),
+  `'strict-dynamic'` (8.2)
+- [HTTP Strict Transport Security](https://www.rfc-editor.org/rfc/rfc6797#section-6.1), RFC 6797: the header (6.1)
+- [Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/), W3C: create (5.1.3), get (5.1.4), JSON options
+  (5.1.8, 5.1.9), signal methods (5.1.10)

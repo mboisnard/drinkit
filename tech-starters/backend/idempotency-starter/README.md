@@ -157,3 +157,8 @@ an idempotent handler without PostgreSQL declares it as its `Idempotency` bean.
   retry runs again.
 - The answer of a request stays in clear in the table for 24 hours.
 - The current key lives on the thread: code that hands work to another thread passes the key along itself.
+
+## Sources
+
+- [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/),
+  IETF draft 09: the header (2), fingerprint (2.4), error handling (2.7)

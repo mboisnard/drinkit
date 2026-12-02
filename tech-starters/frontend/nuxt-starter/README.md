@@ -61,3 +61,8 @@ An app overrides any of them in its own `nuxt.config.ts`: the app wins over the 
 
 The tests run on the Vitest projects of [`test-starter`](../test-starter/README.md). The lint rules live apart, in
 [`code-analysis/eslint`](https://github.com/mboisnard/drinkit/blob/master/code-analysis/eslint/README.md).
+
+## Sources
+
+- [Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457#section-3), RFC 9457: members (3.1),
+  extension members (3.2)

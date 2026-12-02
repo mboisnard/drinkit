@@ -109,3 +109,10 @@ experiments.exposuresOf("checkout-test").single().variant shouldBe "B"
   record the choices behind the starter.
 - No provider draws variants yet: PostHog waits for DrinkIt's consent management.
 - Flipt detects no dead flag.
+
+## Sources
+
+- [OpenFeature Remote Evaluation Protocol](https://openfeature.dev/specification/appendix-c/), OpenFeature:
+  Appendix C, and its [OpenAPI](https://github.com/open-feature/protocol/blob/main/service/openapi.yaml) for the bulk
+  evaluation
+- [Resolution reason](https://openfeature.dev/specification/types/#resolution-reason), OpenFeature: `SPLIT`

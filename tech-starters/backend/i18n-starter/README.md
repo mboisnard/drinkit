@@ -62,3 +62,10 @@ and `FixedCurrentLocale` answers the language a test gives.
 ## Limits
 
 - ICU4J and formatjs read the same messages only in the subset ADR 026 names: no date, skeleton nor offset.
+
+## Sources
+
+- [HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.5.4), RFC 9110: Accept-Language (12.5.4)
+- [Matching of Language Tags](https://www.rfc-editor.org/rfc/rfc4647.html#section-3.4), RFC 4647: lookup (3.4)
+- [Formatting Messages](https://unicode-org.github.io/icu/userguide/format_parse/messages/), ICU User Guide:
+  MessageFormat

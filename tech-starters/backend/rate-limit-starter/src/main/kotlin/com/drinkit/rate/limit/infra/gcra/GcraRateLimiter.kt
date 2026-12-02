@@ -34,8 +34,10 @@ internal class GcraRateLimiter(private val theoreticalArrivals: TheoreticalArriv
 }
 
 /**
- * The generic cell rate algorithm, https://brandur.org/rate-limiting: each limit of a key keeps the instant its
- * next call is theoretically due, and a call passes while that instant stays within one period of now.
+ * The generic cell rate algorithm: each limit of a key keeps the instant its next call is theoretically due, and a
+ * call passes while that instant stays within one period of now.
+ *
+ * ITU-T: I.371 (GCRA, virtual scheduling form).
  */
 internal object Gcra {
 

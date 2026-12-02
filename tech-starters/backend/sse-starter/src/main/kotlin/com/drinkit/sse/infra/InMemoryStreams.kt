@@ -7,7 +7,11 @@ import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 
-/** The open streams of each recipient, one per browser tab. */
+/**
+ * The open streams of each recipient, one per browser tab.
+ *
+ * WHATWG HTML: 9.2.6 (the id, event and data fields), 9.2.7 (a comment as heartbeat).
+ */
 internal class InMemoryStreams(private val maxStreamsPerRecipient: Int, private val lastEventIds: LastEventIds) {
 
     private val logger = KotlinLogging.logger { }

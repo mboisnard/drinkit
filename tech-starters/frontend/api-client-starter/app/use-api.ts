@@ -16,6 +16,7 @@ export interface ApiOptions {
   onResponse: FetchHook;
 }
 
+// RFC 9110: 9.2.1 (safe methods)
 const SAFE_METHODS = ['GET', 'HEAD', 'OPTIONS', 'TRACE'];
 
 /**
@@ -122,7 +123,7 @@ export function isWrite(method = 'GET'): boolean {
   return !SAFE_METHODS.includes(method.toUpperCase());
 }
 
-// The __Host- cookie first: another site of the domain could plant the one without the prefix
+// The __Host- cookie first: another site of the domain could plant the one without the prefix. RFC 6265bis-22: 4.1.3.2
 function csrfTokenOf(jar: CookieJar): string | undefined {
   return [jar.value('__Host-XSRF-TOKEN'), jar.value('XSRF-TOKEN')].find(Boolean);
 }

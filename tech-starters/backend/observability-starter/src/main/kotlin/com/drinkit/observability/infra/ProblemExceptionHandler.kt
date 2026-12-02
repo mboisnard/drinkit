@@ -16,6 +16,8 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
  * Answers every error of Spring MVC with a problem detail carrying the traceId of the request, and an unexpected
  * failure with a 500 that keeps its message in the logs. Abstract, so that the component scan of an application
  * never registers it a second time.
+ *
+ * RFC 9457: 3.1 (members), 3.2 (extension members, here traceId).
  */
 @ControllerAdvice
 @Suppress("AbstractClassCanBeConcreteClass")

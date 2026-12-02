@@ -15,6 +15,8 @@ export interface Submission {
   /**
    * Runs `send` with the options of `useApi()`, which give each of its unsafe calls an `Idempotency-Key`: the same
    * while the outcome of that call is unknown, a new one after a known answer or for another method, URL or body.
+   *
+   * IETF: draft-ietf-httpapi-idempotency-key-header-09, 2 (the header), 2.7 (409 while the first call runs).
    */
   submit: (send: (api: ApiOptions) => Promise<unknown>) => Promise<void>;
 }

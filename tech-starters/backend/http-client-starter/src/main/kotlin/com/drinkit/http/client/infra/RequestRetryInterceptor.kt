@@ -13,6 +13,8 @@ import org.springframework.http.client.ClientHttpResponse
  * Sends again a safe request that got no answer. A POST or a PUT would apply twice, so is sent once, unless the API
  * of its group honours the `Idempotency-Key` header and the request carries one: its own, or one derived from the
  * key of the request or the event being handled, the same when they are replayed.
+ *
+ * RFC 9110: 9.2.1 (safe methods), 9.2.2 (idempotent methods).
  */
 internal class RequestRetryInterceptor(
     retry: HttpClientStarterProperties.Retry,

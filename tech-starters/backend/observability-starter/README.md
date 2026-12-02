@@ -105,3 +105,9 @@ Every `management.*` key of the application overrides the starter's.
 ## Tests
 
 Nothing to add: the starter brings no bean that a test replaces.
+
+## Sources
+
+- [Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html#section-3), RFC 9457: members
+  (3.1), extension members (3.2)
+- [Trace Context](https://www.w3.org/TR/trace-context/#traceparent-header), W3C: the `traceparent` header (3.2)

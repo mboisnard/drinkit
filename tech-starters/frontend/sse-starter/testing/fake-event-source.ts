@@ -1,4 +1,4 @@
-// The values of readyState that EventSource names
+// The values of readyState: WHATWG HTML 9.2.2
 const CONNECTING = 0;
 const OPEN = 1;
 const CLOSED = 2;
