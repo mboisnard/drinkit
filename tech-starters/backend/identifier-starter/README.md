@@ -47,3 +47,9 @@ No setting.
 
 A test that needs any identifier calls `create()`. One that needs a fixed value writes a real one, such as
 `01kdvdna00e5mt007j31qpda6g`.
+
+## Sources
+
+- [Universally Unique IDentifiers](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7), RFC 9562: UUID
+  version 7 (5.7)
+- [Base 32](https://www.crockford.com/base32.html), Douglas Crockford: the alphabet

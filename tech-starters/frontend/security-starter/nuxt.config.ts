@@ -32,9 +32,9 @@ export default defineNuxtConfig({
     // here would refuse an upload the backend allows. The relay streams the body, so Nitro holds none whole
     requestSizeLimiter: false,
     headers: {
-      // A fetch or a frame the policy forgets stays on the app's origin: OWASP ASVS 5.0 V3.4.3
-      // No page is ever shown in a frame, as the backend answers: OWASP ASVS 5.0 V3.4.6
-      // A script or a style comes from the app's origin or carries the nonce of the response: OWASP ASVS 5.0 V3.4.3
+      // A fetch the policy forgets stays on the app's origin, no page is shown in a frame, and a script or a style
+      // comes from the app's origin or carries the nonce of the response. W3C CSP3: 2.3.1 (nonce), 6.4.2
+      // (frame-ancestors), 8.2 (strict-dynamic). OWASP: ASVS 5.0 V3.4.3, V3.4.6
       contentSecurityPolicy: {
         'default-src': ['\'self\''],
         'connect-src': ['\'self\''],
@@ -46,7 +46,7 @@ export default defineNuxtConfig({
           : ['\'self\'', '\'nonce-{{nonce}}\''],
       },
       xFrameOptions: 'DENY',
-      // For a year as the backend sends it, where the module gives 180 days: OWASP ASVS 5.0 V3.4.1
+      // For a year as the backend sends it, where the module gives 180 days: RFC 6797 6.1, OWASP ASVS 5.0 V3.4.1
       strictTransportSecurity: { maxAge: 31536000, includeSubdomains: true },
     },
   },

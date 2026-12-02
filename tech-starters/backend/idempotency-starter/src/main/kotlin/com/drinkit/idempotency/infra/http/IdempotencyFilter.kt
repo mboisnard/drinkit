@@ -29,6 +29,8 @@ private const val MAX_KEY_LENGTH = 255
 /**
  * Runs the requests of an [Idempotent] endpoint once per key and per user, or else per visitor. A servlet filter
  * rather than a proxy around the controller, which Kotlin's final classes would refuse.
+ *
+ * IETF: draft-ietf-httpapi-idempotency-key-header-09, 2.4 (fingerprint), 2.7 (409 while running, 422 when reused).
  */
 internal class IdempotencyFilter(
     private val idempotency: Idempotency,

@@ -90,3 +90,10 @@ ofrep.exposures;                                    // [{ experiment, variant }]
   otherwise, which leaves every flag to its default.
 - A flag switched in Flipt reaches an open page at its next full load, sign-in or sign-out.
 - A variant shown again after a navigation reports another exposure.
+
+## Sources
+
+- [OpenFeature Remote Evaluation Protocol](https://openfeature.dev/specification/appendix-c/), OpenFeature:
+  Appendix C, and its [OpenAPI](https://github.com/open-feature/protocol/blob/main/service/openapi.yaml) for the bulk
+  evaluation
+- [Resolution reason](https://openfeature.dev/specification/types/#resolution-reason), OpenFeature: `SPLIT`

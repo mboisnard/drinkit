@@ -18,7 +18,7 @@ export interface Passkeys {
 /**
  * Signing in with a passkey, and creating one, through the browser's WebAuthn and the JSON forms of its options.
  *
- * W3C WebAuthn Level 3, 5.1.3 (create), 5.1.4 (get) and 5.1.10 (Signal API).
+ * W3C WebAuthn Level 3, 5.1.3 (create), 5.1.4 (get), 5.1.8 and 5.1.9 (JSON options), 5.1.10 (Signal API).
  */
 export function usePasskeys(): Passkeys {
   const backend = useAuthBackend();

@@ -144,3 +144,8 @@ FakeEventSource.active();                           // the connections not close
 - The API contract does not describe the payloads: the type a reducer or a handler declares is checked by nothing.
 - Chunks of an answer, such as those of an AI agent, may arrive out of order across the instances of the backend:
   each chunk carries its position, and its reducer places it there.
+
+## Sources
+
+- [Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html), WHATWG HTML: the
+  `EventSource` interface (9.2.2), interpreting an event stream and the last event id (9.2.6)

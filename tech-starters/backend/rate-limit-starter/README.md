@@ -102,3 +102,14 @@ memory.
 - **Its own transaction.** A count survives a rollback of the caller, and takes a second connection when it runs
   inside a transaction.
 - **A Spring proxy.** `@RateLimited` never applies to a call from inside the same class.
+
+## Sources
+
+- [Additional HTTP Status Codes](https://www.rfc-editor.org/rfc/rfc6585.html#section-4), RFC 6585: 429 Too Many
+  Requests (4)
+- [HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3), RFC 9110: Retry-After (10.2.3)
+- [Application Security Verification Standard 5.0](https://github.com/OWASP/ASVS/tree/master/5.0/en), OWASP:
+  anti-automation (V2.4.1), logged refusals (V16.3.3)
+- [Traffic control and congestion control in B-ISDN](https://www.itu.int/rec/T-REC-I.371/en), ITU-T I.371: the
+  generic cell rate algorithm, of which [Rate limiting, Cells, and GCRA](https://brandur.org/rate-limiting) gives a
+  readable account

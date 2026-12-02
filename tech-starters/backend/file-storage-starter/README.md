@@ -216,3 +216,8 @@ files.resourceOf(photo) shouldBe FileResource("event", event.id)
 - **A public file stays in caches for a day** after it is deleted, and its bytes go through the application.
 - **A bucket serves its own headers.** Its URLs carry the type and the download name, not `nosniff` nor a CSP, so
   they stay on the bucket's origin, never proxied under the application's.
+
+## Sources
+
+- [File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html), OWASP:
+  extension, type and signature checks, storage outside the webroot, `Content-Disposition` and `nosniff`

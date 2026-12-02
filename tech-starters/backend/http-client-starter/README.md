@@ -79,3 +79,10 @@ internal class RatesClients
 ## Tests
 
 Nothing to add: a test replaces the client, or the remote API, as it would without the starter.
+
+## Sources
+
+- [HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.1), RFC 9110: safe methods (9.2.1),
+  idempotent methods (9.2.2)
+- [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/),
+  IETF draft 09

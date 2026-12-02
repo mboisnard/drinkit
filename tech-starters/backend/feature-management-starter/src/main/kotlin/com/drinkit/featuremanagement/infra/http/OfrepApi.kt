@@ -22,6 +22,7 @@ private const val MAX_KEYS = 50
 private const val MAX_VARIANT_LENGTH = 64
 private const val ETAG_HEX_LENGTH = 32
 
+/** OpenFeature: OFREP, bulk evaluation (`POST /ofrep/v1/evaluate/flags`, ETag and 304). */
 internal class OfrepApi(
     private val flags: FeatureFlags,
     private val experiments: Experiments,

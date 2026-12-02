@@ -253,3 +253,10 @@ evaluation set to a real model, and logs how many leak a canary of the system pr
   faster than the tokens they used. The tokens an answer used beyond its estimate go uncharged when they exceed what
   the budget has left.
 - The token budget counts a token read from the prompt cache like any other.
+
+## Sources
+
+- [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/), OWASP: prompt injection (LLM01),
+  sensitive information disclosure (LLM02), improper output handling (LLM05), system prompt leakage (LLM07)
+- [GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai), OpenTelemetry: span
+  attributes such as `gen_ai.operation.name`, in development

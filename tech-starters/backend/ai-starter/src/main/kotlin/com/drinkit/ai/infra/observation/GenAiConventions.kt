@@ -11,6 +11,8 @@ import org.springframework.ai.model.tool.StructuredOutputChatOptions
  * Completes the observations of Spring AI with the GenAI conventions of OpenTelemetry: an embedding call is the
  * `embeddings` operation, where Spring AI writes `embedding`, and a call that hands a JSON schema to the provider asks
  * for a `json` output.
+ *
+ * OpenTelemetry: GenAI semantic conventions, spans (in development).
  */
 internal class GenAiConventions : ObservationFilter {
 

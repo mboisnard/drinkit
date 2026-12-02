@@ -37,7 +37,11 @@ sealed interface RateLimitDecision {
     }
 }
 
-/** Answers 429 with `Retry-After` in whole seconds. */
+/**
+ * Answers 429 with `Retry-After` in whole seconds.
+ *
+ * RFC 6585: 4 (429 Too Many Requests). RFC 9110: 10.2.3 (Retry-After).
+ */
 @TechStarterTool
 class RateLimitExceededException(val rule: String, val retryAfter: Duration) :
     ErrorResponseException(TOO_MANY_REQUESTS) {

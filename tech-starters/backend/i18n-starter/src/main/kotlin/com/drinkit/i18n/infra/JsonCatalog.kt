@@ -8,7 +8,11 @@ import tools.jackson.core.type.TypeReference
 import tools.jackson.databind.json.JsonMapper
 import java.util.Locale
 
-/** One flat JSON file of ICU messages per language, named after it, such as `fr.json`. */
+/**
+ * One flat JSON file of ICU messages per language, named after it, such as `fr.json`.
+ *
+ * ICU: Formatting Messages (MessageFormat).
+ */
 internal class JsonCatalog(location: String, prefixes: Set<String>) : Translations {
 
     // Only the keys of the prefixes, as each Nuxt app loads only its own: the catalog holds the texts of every app

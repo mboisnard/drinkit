@@ -173,3 +173,8 @@ serverEvents.sentTo("ada-id").single().eventName shouldBe "cellar-updated"
   as activity.
 - A signed-in tab keeps its stream until the stream times out, even after a sign out or a revocation: the events
   it gets meanwhile are signals, whose data the API no longer serves to that tab.
+
+## Sources
+
+- [Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html), WHATWG HTML: processing
+  model and 204 (9.2.3), interpreting an event stream (9.2.6), a comment as heartbeat (9.2.7)

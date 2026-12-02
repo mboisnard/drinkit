@@ -1,5 +1,6 @@
 import type { NuxtError } from 'nuxt/app';
 
+/** RFC 9457: 3.1 (members), 3.2 (extension members, here traceId). */
 export interface ProblemDetail {
   type?: string;
   title?: string;

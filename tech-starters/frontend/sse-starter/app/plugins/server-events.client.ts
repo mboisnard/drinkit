@@ -4,7 +4,7 @@ import { defineNuxtPlugin, useRuntimeConfig } from '#app';
 const STREAM_PATH = '/sse/event-stream';
 // The event that opens each stream, with the id of the last event sent to the user
 const OPENING_EVENT = 'init';
-// EventSource.OPEN
+// EventSource.OPEN, which FakeEventSource leaves out
 const OPEN = 1;
 
 interface Listener {
@@ -15,6 +15,8 @@ interface Listener {
 /**
  * One connection per tab, open while a component listens and the tab is visible, as ADR 015 asks so that the session
  * of a tab nobody looks at can expire. The sign-in renews the session, so the stream opens again on it.
+ *
+ * WHATWG HTML: 9.2.2 (EventSource), 9.2.6 (the last event id).
  */
 export default defineNuxtPlugin((nuxtApp) => {
   const url = `${useRuntimeConfig().public.apiClient.path}${STREAM_PATH}`;

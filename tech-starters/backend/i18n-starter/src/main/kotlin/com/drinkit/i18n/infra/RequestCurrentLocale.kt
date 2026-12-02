@@ -10,7 +10,11 @@ import java.util.Locale
 
 private const val SESSION_LANGUAGE = "starters.i18n.language"
 
-/** Gives only a language of the catalog: any other the session or the browser names is never passed on. */
+/**
+ * Gives only a language of the catalog: any other the session or the browser names is never passed on.
+ *
+ * RFC 9110: 12.5.4 (Accept-Language). RFC 4647: 3.4 (lookup).
+ */
 internal class RequestCurrentLocale(private val translations: Translations) : CurrentLocale {
 
     override fun get(): Locale = languageKeptForTheSession()
