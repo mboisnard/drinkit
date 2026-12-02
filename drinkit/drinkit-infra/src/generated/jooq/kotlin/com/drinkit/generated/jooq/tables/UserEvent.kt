@@ -49,7 +49,7 @@ open class UserEvent(
     where: Condition?
 ): TableImpl<UserEventRecord>(
     alias,
-    DrinkitApplication.DRINKIT_APPLICATION,
+    if (aliased == null) DrinkitApplication.DRINKIT_APPLICATION else null,
     path,
     childPath,
     parentPath,
@@ -126,7 +126,7 @@ open class UserEvent(
     override fun getPrimaryKey(): UniqueKey<UserEventRecord> = USER_EVENT_PKEY
     override fun `as`(alias: String): UserEvent = UserEvent(DSL.name(alias), this)
     override fun `as`(alias: Name): UserEvent = UserEvent(alias, this)
-    override fun `as`(alias: Table<*>): UserEvent = UserEvent(alias.qualifiedName, this)
+    override fun `as`(alias: Table<*>): UserEvent = UserEvent(alias.unqualifiedName, this)
 
     /**
      * Rename this table
