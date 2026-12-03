@@ -15,7 +15,11 @@ records why.
 - **Fonts.** `@nuxt/fonts` copies the WOFF2 files of the Fontsource packages of the layer into the build, asks no
   remote provider, and writes the fallback metrics that keep the page still while Geist loads. It looks for a package
   from the app's folder, where pnpm links none of a layer's packages, so the layer resolves them from its own.
-- **No color mode script** for now: it carries no nonce, which the CSP refuses.
+- **Color mode.** Nuxt UI's color mode sets the `.dark` class of the tokens, from the system or from the user's choice
+  kept in the `nuxt-color-mode` cookie, which the server reads to render the page in that choice. Its inline script
+  runs before the page paints, so a dark page never flashes light, and `nuxt-security` gives it the nonce of the
+  response, since its plugins run after every other. The pause of the transitions while the mode changes is off:
+  Nuxt UI adds it as a style with no nonce, which the CSP refuses.
 
 ## Usage
 
@@ -26,10 +30,10 @@ own: a component reads the semantic tokens, as the lint checks.
 ## Tests
 
 The UI tests of the app prove the layer: `theme.test.ts` that a page takes the tokens, `fonts.test.ts` that the fonts
-come from the app's origin and do not move the page, and `expectAccessible` the contrast of each page.
+come from the app's origin and do not move the page, `color-mode.test.ts` that the color mode script carries the nonce
+and that each mode holds across a reload, and `expectAccessible` the contrast of each page.
 
 ## Limits
 
 - The `dk.*` tokens that Nuxt UI does not read, such as `dk.primary-hover` or `dk.primary-soft`, are not mapped onto
   its components yet: that comes with the first page built on them.
-- Light only, until the color mode of [#767](https://github.com/mboisnard/drinkit/issues/767).
