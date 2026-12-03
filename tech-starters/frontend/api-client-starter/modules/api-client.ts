@@ -1,6 +1,7 @@
 import { join, resolve } from 'node:path';
 import { createClient } from '@hey-api/openapi-ts';
 import { addServerHandler, createResolver, defineNuxtModule } from 'nuxt/kit';
+import { bundleContract } from '../shared/contract-bundle.ts';
 
 export interface ApiClientOptions {
   /** The OpenAPI contract of the app's backend, relative to the app. */
@@ -39,7 +40,7 @@ export default defineNuxtModule<ApiClientOptions>({
 
     async function generate(): Promise<void> {
       await createClient({
-        input,
+        input: await bundleContract(input),
         output,
         logs: { level: 'silent' },
         plugins: [

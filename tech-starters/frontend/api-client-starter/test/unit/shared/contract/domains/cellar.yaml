@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info:
+  title: The cellar domain
+  version: 1.0.0
+paths:
+  /api/cellars:
+    get:
+      operationId: findCellars
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CellarsResponse'
+components:
+  schemas:
+    CellarsResponse:
+      type: object
+      properties:
+        name:
+          type: string

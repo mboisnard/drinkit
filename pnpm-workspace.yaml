@@ -39,6 +39,7 @@ catalog:
   '@nuxt/ui': 4.13.0
   '@nuxtjs/i18n': 10.6.0
   '@playwright/test': 1.65.1
+  '@redocly/openapi-core': 2.84.0
   '@stylistic/stylelint-config': 6.1.0
   '@terrazzo/cli': 2.10.0
   '@terrazzo/plugin-css': 2.10.0
