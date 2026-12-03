@@ -42,6 +42,9 @@ records why.
   - `@drinkit/design-system/config/scales`: the steps of each scale, such as the dosage of a sparkling wine.
     `verified: false` marks thresholds that no source confirms yet, which a component shows only as an indication.
 
+  The app names each word through its `useDesignSystemLabels()`, whose keys `drink.*`, `ai.*`, `reaction.*` and
+  `alert.*` the type check holds to the catalog.
+
   `@drinkit/design-system/use-density` gives the Dk components below a page its density, `regular` on a phone or
   `compact` in a dense desktop list.
 
@@ -71,7 +74,9 @@ viewports.
 
 `pnpm --filter @drinkit/design-system test` checks that each drink icon stays on the grid of Lucide, carries no `style`
 attribute, which the CSP refuses, and reads no variable other than a token, and that each drink family of the tokens
-has its glass and its tint, and the lint names the `Dk` components. Each story runs as a UI test, as
+has its glass and its tint, that the vocabulary follows the tokens and the icons, and that neither the catalog of the
+app nor a story holds a word the Evin law forbids about alcohol, such as « meilleur » or "best". The lint names the
+`Dk` components. Each story runs as a UI test, as
 [Stories](#stories) says.
 
 The UI tests of the app prove the layer: `theme.test.ts` that a page takes the tokens, `fonts.test.ts` that the fonts
