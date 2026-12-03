@@ -24,6 +24,18 @@
           </option>
         </select>
       </label>
+      <label>
+        {{ t('layout.colorMode') }}
+        <select v-model="colorMode.preference">
+          <option
+            v-for="mode in colorModes"
+            :key="mode.value"
+            :value="mode.value"
+          >
+            {{ mode.name }}
+          </option>
+        </select>
+      </label>
       <button
         type="button"
         @click="signOut"
@@ -42,7 +54,9 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue';
   import { NuxtLink, NuxtLinkLocale } from '#components';
+  import { useColorMode } from '#imports';
   import { useTranslate } from '@drinkit/i18n-starter/translate';
   import { withErrorMessage } from '@drinkit/observability-starter/error-message';
   import { useCurrentUser } from '@drinkit/security-starter/use-current-user';
@@ -52,4 +66,10 @@
   const { user, signOut: signOutOfBackend } = useCurrentUser();
   const signOut = withErrorMessage(signOutOfBackend, t('layout.signOutFailed'));
   const { pending, problem, languages, choose } = useLanguageChoice();
+  const colorMode = useColorMode();
+  const colorModes = computed(() => [
+    { value: 'system', name: t('layout.colorModeSystem') },
+    { value: 'light', name: t('layout.colorModeLight') },
+    { value: 'dark', name: t('layout.colorModeDark') },
+  ]);
 </script>

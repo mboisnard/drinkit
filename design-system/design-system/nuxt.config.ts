@@ -6,8 +6,12 @@ export default defineNuxtConfig({
   extends: ['@drinkit/nuxt-starter'],
   modules: ['@nuxt/ui'],
   css: [fileURLToPath(new URL('app/assets/css/main.css', import.meta.url))],
-  // No color mode script, which carries no nonce and the CSP would refuse
-  ui: { colorMode: false },
+  colorMode: {
+    // Nuxt UI pauses the transitions while the mode changes with a style added without a nonce, which the CSP refuses
+    disableTransition: false,
+    // Read by the server, which renders the page in the chosen mode rather than letting the browser fix it
+    storage: 'cookie',
+  },
   // Geist served by the app from the packages of this layer: no font provider is asked, at build as in the browser
   fonts: {
     // From this layer: @nuxt/fonts looks from the app, where pnpm links none of the packages of a layer
