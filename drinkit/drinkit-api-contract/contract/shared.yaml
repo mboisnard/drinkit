@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: Shared, the error answers and the headers that every owner uses
+  version: 1.0.0
+paths: {}
+components:
+  parameters:
+    IdempotencyKey:
+      $ref: 'starters/idempotency.yaml#/components/parameters/IdempotencyKey'
+
+  responses:
+    IdempotencyKeyInUse:
+      $ref: 'starters/idempotency.yaml#/components/responses/IdempotencyKeyInUse'
+    IdempotencyKeyReused:
+      $ref: 'starters/idempotency.yaml#/components/responses/IdempotencyKeyReused'
+    IdempotentRequestTooLarge:
+      $ref: 'starters/idempotency.yaml#/components/responses/IdempotentRequestTooLarge'
+
+    BadRequest:
+      description: |
+        The request breaks the contract or a rule of the operation. The body is a problem detail of RFC 9457, as
+        application/problem+json, with the traceId of the request.
+
+    NotFound:
+      description: |
+        Nothing the connected user can reach has this id. The body is a problem detail of RFC 9457, as
+        application/problem+json, with the traceId of the request.
+
+    Unauthorized:
+      description: |
+        No user is signed in. The body is a problem detail of RFC 9457, as application/problem+json, with the traceId of
+        the request.
+
+    Forbidden:
+      description: |
+        Refused: the X-XSRF-TOKEN header is missing or wrong, the request comes from another site, or the user lacks
+        the role. The body is a problem detail of RFC 9457, as application/problem+json, with the traceId of the request.

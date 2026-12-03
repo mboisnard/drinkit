@@ -13,20 +13,25 @@ to it is a structuring choice: ask first, as `AGENTS.md` says.
 ## Where things are
 
 - `api-definition.yaml`, in the `contract/` folder of the `-api-contract` module, such as `drinkit-api-contract`,
-  holds every path and operation. The generators read this file only, and reach the others through its `$ref`s.
-- The fragments next to it hold the components, one area each, and `common.yaml` what several areas share. A
-  fragment is a whole OpenAPI document with `paths: {}` and `x-fragment: true` under `info`.
+  is the index: the tags and their `x-tagGroups`, the security schemes, and each path as a `$ref` into its owner's
+  file. The generators read this file only, and reach the others through its `$ref`s.
+- A path and its models live in the file of the code that serves them: `domains/<domain>.yaml`, named after the
+  domain's package, or `starters/<starter>.yaml`, named after the tech starter's module. `shared.yaml` holds the
+  error answers and the headers every owner uses, and re-exports those a starter defines, such as the idempotency
+  ones: an owner's file references `shared.yaml`, never another starter's file for them. Each file is a whole OpenAPI
+  document, its paths under `paths`.
 - The backend code is generated, on every compilation and not committed, under the `build` folder of the
   `-backend` module whose `openApiInput` names that contract.
 
 ## Steps
 
-1. **The operation**, in `api-definition.yaml`, with an `operationId` and one tag. The tag names the backend
-   `<Tag>Api` interface, which its `<Tag>Controller` implements, and the `operationId` names the frontend function
-   of `#api`: reuse an existing tag when the operation belongs to its area.
-2. **The schemas**, in the fragment of the area, with `required` and the bounds of every input: a `maxLength` on
-   each string, a `maxItems` on each array, a `pattern` or a `format` on each identifier, as the
-   `security-reviewer` agent checks. The backend turns them into Bean Validation, checked before the controller
+1. **The operation**, in its owner's file, with an `operationId` and one tag, and its path in `api-definition.yaml`
+   as a `$ref` to it, each `/` of the path written `~1`. The tag names the backend `<Tag>Api` interface, which its
+   `<Tag>Controller` implements, and the `operationId` names the frontend function of `#api`: reuse an existing tag
+   when the operation belongs to its area. A new tag goes into its group of `x-tagGroups`.
+2. **The schemas**, in the owner's file, under a name no other file uses, with `required` and the bounds of every
+   input: a `maxLength` on each string, a `maxItems` on each array, a `pattern` or a `format` on each identifier, as
+   the `security-reviewer` agent checks. The backend turns them into Bean Validation, checked before the controller
    runs: a request that breaks them gets a 400. Business rules stay in the domain.
 3. **A domain type for a string**: a `format` on the schema, then its `typeMappings` and `importMappings` entries
    in the build file of that `-backend` module, like the identifiers already mapped there. The frontend keeps a
@@ -61,6 +66,8 @@ pnpm --filter <app>-frontend typecheck          # regenerates the client of the 
 - The frontend generates its client with Hey API, pinned in the pnpm catalog, apart from the backend one of the
   Gradle catalogs. A construct can generate on one side and fail on the other: check both.
 - A schema that no `$ref` reaches from `api-definition.yaml` is not generated.
+- Two schemas of the same name in two files, or a parameter component named like a schema, generate one model
+  with a numeric suffix, such as `CellarId2`: Hey API generates a parameter component as a type too.
 
 ## Before you finish
 

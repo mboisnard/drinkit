@@ -1,0 +1,143 @@
+openapi: 3.0.3
+info:
+  title: Feature management, the OFREP routes the feature-management-starter serves
+  version: 1.0.0
+paths:
+  /ofrep/v1/evaluate/flags:
+    post:
+      operationId: evaluateFlags
+      tags:
+        - feature-management
+      summary: Evaluate the flags and experiments a client asks for, for the signed-in user or the visitor
+      description: |
+        Served by the feature management starter, not by a controller, after the bulk evaluation of OFREP 0.4.0, so that
+        the OFREP provider of an OpenFeature client reads it. The context names the keys the client asks for, and any
+        other field of it is ignored: the backend evaluates for the signed-in user, or for the visitor of the security
+        starter. An experiment the user was drawn into answers the reason SPLIT. It asks for the CSRF token like any POST.
+      security: []
+      parameters:
+        - name: If-None-Match
+          in: header
+          required: false
+          schema:
+            type: string
+            maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfrepBulkEvaluationRequest'
+      responses:
+        '200':
+          description: The flags and the variants, never kept by a shared cache
+          headers:
+            ETag:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfrepBulkEvaluationResponse'
+        '304':
+          description: Nothing changed since the ETag of If-None-Match
+        '400':
+          $ref: '../shared.yaml#/components/responses/BadRequest'
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+
+  /experiments/{key}/exposures:
+    post:
+      operationId: reportExposure
+      tags:
+        - feature-management
+      summary: Report that a client showed the variant of an experiment to the user or the visitor
+      description: |
+        Served by the feature management starter, not by a controller. The backend assigns the variant again, and
+        records the exposure only when it matches the reported one.
+      security: []
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/FeatureKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExposureReport'
+      responses:
+        '204':
+          description: Recorded, or dropped when the variant differs from the assigned one
+        '400':
+          $ref: '../shared.yaml#/components/responses/BadRequest'
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+
+components:
+  schemas:
+    OfrepBulkEvaluationRequest:
+      type: object
+      description: The OFREP bulk request, whose context names the keys the client asks for
+      properties:
+        context:
+          type: object
+          properties:
+            flags:
+              type: string
+              maxLength: 5000
+              description: The keys of the flags, comma separated
+              example: new-checkout,dark-mode
+            experiments:
+              type: string
+              maxLength: 5000
+              description: The keys of the experiments, comma separated
+              example: checkout-test
+
+    OfrepBulkEvaluationResponse:
+      type: object
+      required:
+        - flags
+      properties:
+        flags:
+          type: array
+          maxItems: 500
+          items:
+            $ref: '#/components/schemas/OfrepFlag'
+
+    OfrepFlag:
+      type: object
+      required:
+        - key
+        - value
+      properties:
+        key:
+          $ref: '#/components/schemas/FeatureKey'
+        value:
+          description: A boolean for a flag, the name of a variant for an experiment
+        reason:
+          type: string
+          maxLength: 32
+          description: For an experiment, SPLIT when the user was drawn into it, which then calls for an exposure
+          example: SPLIT
+        variant:
+          type: string
+          maxLength: 64
+
+    ExposureReport:
+      type: object
+      required:
+        - variant
+      properties:
+        variant:
+          type: string
+          maxLength: 64
+          example: B
+
+    FeatureKey:
+      type: string
+      maxLength: 100
+      pattern: '^[a-z0-9][a-z0-9-]*$'
+      example: new-checkout

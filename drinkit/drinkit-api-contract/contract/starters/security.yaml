@@ -1,0 +1,353 @@
+openapi: 3.0.3
+info:
+  title: Security, the routes the security-starter serves, sign-in codes and passkeys
+  version: 1.0.0
+paths:
+  /api/auth/code:
+    post:
+      operationId: requestSignInCode
+      tags:
+        - auth
+      summary: Send a sign-in code to an email
+      description: |
+        Served by the security starter, not by a controller. Sends a code of six digits to the email, valid for ten
+        minutes, in place of any earlier code of that email. The email gets three wrong tries per hour, whatever code
+        it holds. Answers the same, as fast, whether the email has an account or not: nothing is created until the
+        code is entered. The requests are limited per email and per IP address: a limited one sends no email and
+        keeps the live code.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignInCodeRequest'
+      security:
+        - xsrfToken: []
+      responses:
+        '400':
+          $ref: '../shared.yaml#/components/responses/BadRequest'
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '204':
+          description: Code sent, when the email can receive it
+
+  /api/auth/code/sign-in:
+    post:
+      operationId: signInWithCode
+      tags:
+        - auth
+      summary: Sign in with the code sent by email
+      description: |
+        Served by the security starter, not by a controller. Signs in the account of the email, creates it when the
+        email has none, or brings back an account deleted less than 30 days ago. Sets the session cookie, and the
+        remember-me cookie when asked. Replaces the XSRF-TOKEN cookie in the same response, for the next unsafe
+        request to send. The tries are limited per IP address, right ones included: past the limit, even a right code
+        is refused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignInWithCodeRequest'
+      security:
+        - xsrfToken: []
+      responses:
+        '401':
+          description: |
+            Wrong, used or expired code, or an account that cannot sign in, with the same body for each: a problem
+            detail of RFC 9457, as application/problem+json, with the traceId of the request.
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '204':
+          description: User signed in
+
+  /api/auth/logout:
+    post:
+      operationId: signOut
+      tags:
+        - auth
+      summary: Sign the user out
+      description: |
+        Served by the security starter, not by a controller. Ends the session and its remember-me token, and expires
+        their cookies and the XSRF-TOKEN cookie.
+      security:
+        - xsrfToken: []
+      responses:
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '204':
+          description: User signed out
+
+  /api/auth/csrf:
+    get:
+      operationId: fetchCsrfToken
+      tags:
+        - auth
+      summary: Get a CSRF token
+      description: |
+        Served by the security starter, not by a controller. Sets the XSRF-TOKEN cookie, whose value the client copies
+        into the X-XSRF-TOKEN header of each unsafe request. Call it at start and after a sign out: a sign in sets a
+        new one in its own response.
+      security: []
+      responses:
+        '204':
+          description: XSRF-TOKEN cookie set
+
+  /webauthn/register/options:
+    post:
+      operationId: startPasskeyCreation
+      tags:
+        - auth
+      summary: Get the options of a new passkey
+      description: |
+        Served by Spring Security's passkey support, in the security starter. The options of WebAuthn's
+        navigator.credentials.create() for the signed-in user, whose challenge the session keeps until the passkey is
+        saved. The passkey must be discoverable and verify the user. Answers 400, not 401, to a visitor who is not
+        signed in.
+      security:
+        - xsrfToken: []
+      responses:
+        '400':
+          description: The caller is not signed in
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '200':
+          description: The options, to read with PublicKeyCredential.parseCreationOptionsFromJSON()
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PasskeyCreationOptions'
+
+  /webauthn/register:
+    post:
+      operationId: savePasskey
+      tags:
+        - auth
+      summary: Save a new passkey
+      description: |
+        Served by Spring Security's passkey support, in the security starter. Checks the new passkey against the
+        options the session keeps, then saves it under its label.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasskeyRegistration'
+      security:
+        - xsrfToken: []
+      responses:
+        '400':
+          description: No options in the session, a body that is not a passkey, or a passkey refused, such as one from another origin
+        '401':
+          $ref: '../shared.yaml#/components/responses/Unauthorized'
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '200':
+          description: Passkey saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PasskeySaved'
+
+  /webauthn/register/{passkeyId}:
+    delete:
+      operationId: removePasskey
+      tags:
+        - auth
+      summary: Remove a passkey of the user
+      description: |
+        Served by Spring Security's passkey support, in the security starter. The passkey signs in no more. The
+        authenticator keeps it until the user removes it there, or the page tells it with the Signal API.
+      parameters:
+        - name: passkeyId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/PasskeyId'
+      security:
+        - xsrfToken: []
+      responses:
+        '401':
+          $ref: '../shared.yaml#/components/responses/Unauthorized'
+        '403':
+          description: The passkey belongs to another user, or the XSRF token is missing
+        '204':
+          description: Passkey removed
+
+  /webauthn/authenticate/options:
+    post:
+      operationId: startPasskeySignIn
+      tags:
+        - auth
+      summary: Get the options of a passkey sign-in
+      description: |
+        Served by Spring Security's passkey support, in the security starter. The options of WebAuthn's
+        navigator.credentials.get(), without any allowed passkey, so that the browser offers every passkey of the site
+        without an email typed. The session keeps their challenge until the sign-in.
+      security:
+        - xsrfToken: []
+      responses:
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '200':
+          description: The options, to read with PublicKeyCredential.parseRequestOptionsFromJSON()
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PasskeyRequestOptions'
+
+  /login/webauthn:
+    post:
+      operationId: signInWithPasskey
+      tags:
+        - auth
+      summary: Sign in with a passkey
+      description: |
+        Served by Spring Security's passkey support, in the security starter. Checks the answer of the authenticator
+        against the options the session keeps, then signs in the account of the passkey, as a sign-in by code does:
+        a new session cookie, and a new XSRF-TOKEN cookie in the same response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasskeyAssertion'
+      security:
+        - xsrfToken: []
+      responses:
+        '401':
+          description: Unknown or removed passkey, wrong origin or challenge, or a user the authenticator did not verify
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '200':
+          description: User signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PasskeySignedIn'
+
+components:
+  schemas:
+    SignInCodeRequest:
+      type: object
+      required:
+        - email
+      properties:
+        email:
+          $ref: '#/components/schemas/Email'
+
+    SignInWithCodeRequest:
+      type: object
+      required:
+        - email
+        - code
+      properties:
+        email:
+          $ref: '#/components/schemas/Email'
+        code:
+          type: string
+          minLength: 6
+          maxLength: 6
+          pattern: '^[0-9]{6}$'
+          example: '042137'
+        rememberMe:
+          type: boolean
+          default: false
+          description: Keeps the user signed in across browser restarts, through a remember-me cookie
+
+    Email:
+      type: string
+      maxLength: 100
+      pattern: '[^@ \t\r\n]+@[^@ \t\r\n]+\.[^@ \t\r\n]+'
+      example: john.doe@gmail.com
+
+    PasskeyId:
+      type: string
+      description: The id of the passkey, in base64url
+      maxLength: 1000
+      pattern: '^[A-Za-z0-9_-]+$'
+
+    Passkey:
+      type: object
+      required:
+        - id
+        - label
+        - created
+        - lastUsed
+      properties:
+        id:
+          $ref: '#/components/schemas/PasskeyId'
+        label:
+          type: string
+          example: Ada's phone
+        created:
+          type: string
+          format: date-time
+        lastUsed:
+          type: string
+          format: date-time
+
+    PasskeyCreationOptions:
+      type: object
+      additionalProperties: true
+      description: PublicKeyCredentialCreationOptionsJSON of W3C WebAuthn Level 3, 5.1.8
+
+    PasskeyRequestOptions:
+      type: object
+      additionalProperties: true
+      description: PublicKeyCredentialRequestOptionsJSON of W3C WebAuthn Level 3, 5.1.9
+
+    PasskeyRegistration:
+      type: object
+      required:
+        - publicKey
+      properties:
+        publicKey:
+          type: object
+          required:
+            - credential
+            - label
+          properties:
+            credential:
+              type: object
+              additionalProperties: true
+              description: The new PublicKeyCredential, as its toJSON() gives it, W3C WebAuthn Level 3, 5.1
+            label:
+              type: string
+              minLength: 1
+              maxLength: 1000
+              example: Ada's phone
+
+    PasskeySaved:
+      type: object
+      required:
+        - success
+      properties:
+        success:
+          type: boolean
+
+    PasskeyAssertion:
+      type: object
+      additionalProperties: true
+      description: The PublicKeyCredential of the sign-in, as its toJSON() gives it, W3C WebAuthn Level 3, 5.1
+
+    PasskeySignedIn:
+      type: object
+      required:
+        - authenticated
+      properties:
+        authenticated:
+          type: boolean
+        redirectUrl:
+          type: string
+
+  responses:
+    TooManyRequests:
+      description: |
+        Too many calls for this email or from this IP address: retry after the seconds of the Retry-After header. The
+        body is a problem detail of RFC 9457, as application/problem+json, with the traceId of the request, the same
+        for any email.
