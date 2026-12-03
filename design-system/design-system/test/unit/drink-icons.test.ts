@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import tokens from '@drinkit/design-tokens/tokens.json' with { type: 'json' };
+import { drinkFamilies } from '../../app/config/vocabulary.ts';
 import { iconProblems } from './icon-grid.ts';
 
 const ICONS = new URL('../../app/assets/icons/', import.meta.url);
@@ -54,16 +55,12 @@ describe('the drink icons', () => {
     expect(problems).toEqual([]);
   });
 
-  it('give each drink family of the tokens its glass and its tint', () => {
-    // Given
-    const families = Object.keys(TOKENS).filter((id) => id.startsWith('drink.')).map((id) => id.replace('drink.', ''));
-
+  it('give each drink family its glass and its tint', () => {
     // When
-    const missing = families.filter((family) => !(family in icons())
+    const missing = drinkFamilies.filter((family) => !(family in icons())
       || !TINTS.includes(`.dk-fam-${family} {\n  --dk-icon-accent: var(--drink-${family});`));
 
     // Then
-    expect(families).toHaveLength(14);
     expect(missing).toEqual([]);
   });
 

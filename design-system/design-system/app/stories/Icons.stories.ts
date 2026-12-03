@@ -2,15 +2,15 @@ import UIcon from '@nuxt/ui/components/Icon.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, waitFor } from 'storybook/test';
 import tokens from '@drinkit/design-tokens/tokens.json' with { type: 'json' };
+import { drinkFamilies } from '../config/vocabulary.ts';
 
 type Theme = 'light' | 'dark';
 
 const TOKENS = tokens.tokens as Record<string, Record<Theme, { value: string }>>;
-const FAMILIES = Object.keys(TOKENS).filter((id) => id.startsWith('drink.')).map((id) => id.replace('drink.', ''));
 const ICONS = Object.keys(import.meta.glob('../assets/icons/*.svg')).map((path) => path.replace(/.*\/|\.svg$/g, ''));
 // No prefix tells an object of the cellar from a drink
 const OBJECTS = ['bottle', 'cask', 'cellar', 'corkscrew', 'decanter', 'label-scan', 'rack'];
-const OTHER_KINDS = new Set<string>([...FAMILIES, ...OBJECTS]);
+const OTHER_KINDS = new Set<string>([...drinkFamilies, ...OBJECTS]);
 const TASTES = /^(?:aroma|food|reaction)-/;
 
 const meta = {
@@ -51,15 +51,15 @@ function eachLiquidTakesItsFamily(theme: Theme): Story['play'] {
   return async ({ canvasElement }) => {
     // The svg mode draws an icon once its data has loaded
     await waitFor(async () => {
-      const liquids = FAMILIES.map((family) => canvasElement.querySelector(`.dk-fam-${family} [mask]`));
+      const liquids = drinkFamilies.map((family) => canvasElement.querySelector(`.dk-fam-${family} [mask]`));
 
       await expect(liquids.map((liquid) => liquid && getComputedStyle(liquid).fill))
-        .toEqual(FAMILIES.map((family) => rgbOf(TOKENS[`drink.${family}`]?.[theme].value)));
+        .toEqual(drinkFamilies.map((family) => rgbOf(TOKENS[`drink.${family}`]?.[theme].value)));
     });
   };
 }
 
-export const Families: Story = { ...gallery(FAMILIES, true), play: eachLiquidTakesItsFamily('light') };
+export const Families: Story = { ...gallery(drinkFamilies, true), play: eachLiquidTakesItsFamily('light') };
 
 // Hidden from the sidebar, where the toolbar switches the theme, but run by the tests
 export const FamiliesInDark: Story = { ...Families, tags: ['!dev'], globals: { theme: 'dark' }, play: eachLiquidTakesItsFamily('dark') };
