@@ -39,6 +39,6 @@ export default defineNuxtConfig({
   },
   i18nCatalog: {
     catalog: '../../translations',
-    prefixes: ['home', 'signIn', 'registration', 'cellars', 'passkeys', 'layout', 'error'],
+    prefixes: ['home', 'signIn', 'registration', 'cellars', 'passkeys', 'layout', 'error', 'drink', 'ai', 'reaction', 'alert'],
   },
 });
