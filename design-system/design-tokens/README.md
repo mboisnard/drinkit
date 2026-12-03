@@ -19,7 +19,8 @@ flowchart LR
     Theme -- imports --> Semantic
 ```
 
-`pnpm --filter @drinkit/design-tokens build` writes the files of `dist/`, which git ignores. An app imports
+`pnpm --filter @drinkit/design-tokens build` writes the files of `dist/`, which git ignores, and `pnpm install` runs it
+too, so that an app builds from a fresh clone. The [Nuxt layer](../design-system/README.md) imports
 `@drinkit/design-tokens/theme.css` after Tailwind, the emails read `email.json`, and a coding agent reads `tokens.json`
 rather than writing a token name from memory.
 
