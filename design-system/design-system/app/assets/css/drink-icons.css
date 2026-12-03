@@ -1,0 +1,62 @@
+/* A drink icon fills its liquid with the color of its family, which the page sets: a type does not tell its family */
+.dk-fam-wine {
+  --dk-icon-accent: var(--drink-wine);
+}
+
+.dk-fam-rose {
+  --dk-icon-accent: var(--drink-rose);
+}
+
+.dk-fam-sparkling {
+  --dk-icon-accent: var(--drink-sparkling);
+}
+
+.dk-fam-liqueur-bitter {
+  --dk-icon-accent: var(--drink-liqueur-bitter);
+}
+
+.dk-fam-asian {
+  --dk-icon-accent: var(--drink-asian);
+}
+
+.dk-fam-clear-spirits {
+  --dk-icon-accent: var(--drink-clear-spirits);
+}
+
+.dk-fam-cocktail {
+  --dk-icon-accent: var(--drink-cocktail);
+}
+
+.dk-fam-agave {
+  --dk-icon-accent: var(--drink-agave);
+}
+
+.dk-fam-beer {
+  --dk-icon-accent: var(--drink-beer);
+}
+
+.dk-fam-cider-perry {
+  --dk-icon-accent: var(--drink-cider-perry);
+}
+
+.dk-fam-whisky {
+  --dk-icon-accent: var(--drink-whisky);
+}
+
+.dk-fam-rum {
+  --dk-icon-accent: var(--drink-rum);
+}
+
+.dk-fam-cognac-armagnac {
+  --dk-icon-accent: var(--drink-cognac-armagnac);
+}
+
+.dk-fam-alcohol-free {
+  --dk-icon-accent: var(--drink-alcohol-free);
+}
+
+/* The outline alone, for print, a disabled state or a button: no liquid, and the line of its surface */
+.dk-line {
+  --dk-icon-liquid: none;
+  --dk-icon-surface: currentColor;
+}
