@@ -1,0 +1,6 @@
+{
+  // Storybook runs its preview in the Nuxt app of the layer, which this folder sits outside of
+  "extends": "../.nuxt/tsconfig.app.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["./*.ts"]
+}

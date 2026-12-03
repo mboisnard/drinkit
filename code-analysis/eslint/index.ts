@@ -38,11 +38,13 @@ const drinkit = {
 };
 
 const TEST_FILES = ['**/*.test.ts', '**/*.spec.ts'];
+// A story of Storybook: its meta as the default export, each story an export named in PascalCase
+const STORY_FILES = '**/*.stories.ts';
 const UI_TEST_FILES = ['**/test/ui/**/*.ts'];
 // Where classes are written: the templates, the ui props, the app config and the composables of an app or a layer
 const DESIGN_TOKEN_FILES = ['**/*.vue', '**/app/**/*.ts'];
 const DEFAULT_EXPORT_FILES = ['**/*.vue', '**/*.config.ts', '**/router.options.ts', '**/plugins/**', '**/middleware/**',
-  '**/modules/**', '**/server/**'];
+  '**/modules/**', '**/server/**', '**/.storybook/**', STORY_FILES];
 
 export function drinkitEslint(
   { tsconfigRootDir, translations = true, designTokens = true }: DrinkitEslintOptions,
@@ -111,6 +113,18 @@ export function drinkitEslint(
       rules: { 'import/no-default-export': 'off' },
     },
     ...fileNameRules(),
+    {
+      files: [STORY_FILES],
+      rules: {
+        '@typescript-eslint/naming-convention': ['error', ...namingConvention(),
+          { selector: 'variable', modifiers: ['exported'], format: ['PascalCase'], filter: { regex: '^meta$', match: false } }],
+      },
+    },
+    {
+      // Storybook renders in the browser only
+      files: ['**/.storybook/**'],
+      rules: { 'drinkit/no-unguarded-browser-global': 'off' },
+    },
     ...folderImportRules(),
     ...(translations ? translationRules() : []),
     ...(designTokens ? [{ files: DESIGN_TOKEN_FILES, rules: { 'drinkit/semantic-tokens-only': 'error' as const } }] : []),
@@ -265,6 +279,7 @@ function fileNameRules(): Linter.Config[] {
     { files: ['**/*.vue'], ignores: ['**/app.vue', '**/error.vue'], rules: named('PASCAL_CASE') },
     { files: ['**/pages/**/*.vue', '**/layouts/**/*.vue'], rules: named('KEBAB_CASE') },
     { files: ['**/pages/**/[[]*.vue'], rules: { 'check-file/filename-naming-convention': 'off' } },
+    { files: [STORY_FILES], rules: named('PASCAL_CASE') },
   ];
 }
 
