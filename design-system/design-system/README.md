@@ -21,6 +21,17 @@ records why.
   response, since its plugins run after every other. The pause of the transitions while the mode changes is off:
   Nuxt UI adds it as a style with no nonce, which the CSP refuses.
 
+- **Drink icons.** `app/assets/icons/` holds the drink icons as the `i-drinkit-*` collection of Nuxt Icon, such as
+  `i-drinkit-red-wine` or `i-drinkit-aroma-citrus`, drawn on the 24 px grid of Lucide with a 2 px stroke. Nuxt UI
+  draws Lucide for the interface. The layer sets the `svg` mode, which writes each icon inline: the CSS mode would draw
+  it as a mask and lose its liquid, the only fill. The outline takes the color of the text, and the liquid takes:
+  - for a drink, the color of its family, which the page sets with `dk-fam-<family>`, such as `dk-fam-wine`, since a
+    type does not tell its family;
+  - for an aroma, a food or a reaction, its own `icon.*` token, at 30 %;
+  - for an object, such as `i-drinkit-bottle`, the primary color.
+
+  `dk-line` drops the liquid and draws the line of its surface instead, for print, a disabled state or a button.
+
 ## Usage
 
 An app lists `@drinkit/design-system` in its `dependencies` as `workspace:*` and in the `extends` of its
@@ -28,6 +39,10 @@ An app lists `@drinkit/design-system` in its `dependencies` as `workspace:*` and
 own: a component reads the semantic tokens, as the lint checks.
 
 ## Tests
+
+`pnpm --filter @drinkit/design-system test` checks that each drink icon stays on the grid of Lucide, carries no `style`
+attribute, which the CSP refuses, and reads no variable other than a token, and that each drink family of the tokens
+has its glass and its tint.
 
 The UI tests of the app prove the layer: `theme.test.ts` that a page takes the tokens, `fonts.test.ts` that the fonts
 come from the app's origin and do not move the page, `color-mode.test.ts` that the color mode script carries the nonce

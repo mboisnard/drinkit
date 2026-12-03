@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 @import '@drinkit/design-tokens/theme.css';
+@import './drink-icons.css';
 
 @theme {
   --font-sans: 'Geist', sans-serif;

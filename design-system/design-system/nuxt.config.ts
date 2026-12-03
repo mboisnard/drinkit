@@ -22,6 +22,12 @@ export default defineNuxtConfig({
       { name: 'Geist Mono', provider: 'npm', providerOptions: { npm: fontsource('geist-mono') } },
     ],
   },
+  icon: {
+    // Inline SVG: the CSS mode draws an icon as a mask, which drops the liquid of a drink icon, and one shown after
+    // hydration injects a style without a nonce, which the CSP refuses
+    mode: 'svg',
+    customCollections: [{ prefix: 'drinkit', dir: fileURLToPath(new URL('app/assets/icons', import.meta.url)) }],
+  },
 });
 
 // Its stylesheet names the family Geist Variable: reading the whole file keeps the faces under the name Geist

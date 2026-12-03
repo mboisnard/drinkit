@@ -11,6 +11,7 @@
   "scripts": {
     "lint": "eslint --max-warnings 0 . && stylelint 'app/**/*.{css,vue}' --allow-empty-input",
     "lint:fix": "eslint --fix --max-warnings 0 . && stylelint --fix 'app/**/*.{css,vue}' --allow-empty-input",
+    "test": "vitest run --project unit",
     "typecheck": "nuxt typecheck",
     "postinstall": "nuxt prepare"
   },
@@ -27,9 +28,11 @@
     "@drinkit/stylelint-config": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
+    "happy-dom": "catalog:",
     "nuxt": "catalog:",
     "stylelint": "catalog:",
     "typescript": "catalog:",
+    "vitest": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:",
     "vue-tsc": "catalog:"
