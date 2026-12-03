@@ -1,0 +1,357 @@
+{
+  "$description": "The data tokens of the taste icons: one tint per aroma, food and reaction, declared here with its light value. icons.dark.tokens.json gives its dark value.",
+  "icon": {
+    "$type": "color",
+    "$description": "The tint of a taste icon: a datum, never a theme.",
+    "aroma": {
+      "$description": "The aromas of a tasting note: one tint per icon.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The liquid of its aroma icon, which the icon fills at 30 % under its outline.",
+          "doNotUseFor": "A button, a text, a border or any chrome, nor a drink: a drink takes the color of its family. Nor the only cue: the icon and its name carry the meaning.",
+          "contrast": "none"
+        }
+      },
+      "black-fruit": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4275, 0.1725, 0.4824],
+          "hex": "#6d2c7b"
+        },
+        "$description": "Black fruit"
+      },
+      "caramel-honey": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.902, 0.5961, 0.1451],
+          "hex": "#e69825"
+        },
+        "$description": "Caramel honey"
+      },
+      "chocolate-coffee": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4039, 0.2314, 0.149],
+          "hex": "#673b26"
+        },
+        "$description": "Chocolate coffee"
+      },
+      "citrus": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.6471, 0.0],
+          "hex": "#f4a500"
+        },
+        "$description": "Citrus"
+      },
+      "dairy": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.898, 0.8196, 0.5137],
+          "hex": "#e5d183"
+        },
+        "$description": "Dairy"
+      },
+      "dried-fruit": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6353, 0.4235, 0.2588],
+          "hex": "#a26c42"
+        },
+        "$description": "Dried fruit"
+      },
+      "earthy": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4745, 0.3686, 0.2353],
+          "hex": "#795e3c"
+        },
+        "$description": "Earthy"
+      },
+      "floral": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8706, 0.4667, 0.6706],
+          "hex": "#de77ab"
+        },
+        "$description": "Floral"
+      },
+      "herbaceous": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3294, 0.6039, 0.2667],
+          "hex": "#549a44"
+        },
+        "$description": "Herbaceous"
+      },
+      "hops": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4157, 0.5922, 0.0314],
+          "hex": "#6a9708"
+        },
+        "$description": "Hops"
+      },
+      "iodine": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.149, 0.5843, 0.6745],
+          "hex": "#2695ac"
+        },
+        "$description": "Iodine"
+      },
+      "malt": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8157, 0.6392, 0.2824],
+          "hex": "#d0a348"
+        },
+        "$description": "Malt"
+      },
+      "mineral": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5216, 0.6706, 0.7451],
+          "hex": "#85abbe"
+        },
+        "$description": "Mineral"
+      },
+      "pepper": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3686, 0.3804, 0.4784],
+          "hex": "#5e617a"
+        },
+        "$description": "Pepper"
+      },
+      "red-fruit": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8431, 0.2, 0.2157],
+          "hex": "#d73337"
+        },
+        "$description": "Red fruit"
+      },
+      "smoky": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3725, 0.3882, 0.4353],
+          "hex": "#5f636f"
+        },
+        "$description": "Smoky"
+      },
+      "spices": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7373, 0.3529, 0.1608],
+          "hex": "#bc5a29"
+        },
+        "$description": "Spices"
+      },
+      "toasted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.702, 0.4667, 0.2118],
+          "hex": "#b37736"
+        },
+        "$description": "Toasted"
+      },
+      "tobacco-leather": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4941, 0.2863, 0.1294],
+          "hex": "#7e4921"
+        },
+        "$description": "Tobacco leather"
+      },
+      "tropical": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9255, 0.5333, 0.0],
+          "hex": "#ec8800"
+        },
+        "$description": "Tropical"
+      },
+      "vanilla": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8745, 0.7569, 0.4627],
+          "hex": "#dfc176"
+        },
+        "$description": "Vanilla"
+      },
+      "white-fruit": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7176, 0.7843, 0.4196],
+          "hex": "#b7c86b"
+        },
+        "$description": "White fruit"
+      },
+      "woody": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5451, 0.3647, 0.2157],
+          "hex": "#8b5d37"
+        },
+        "$description": "Woody"
+      },
+      "yeast": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7882, 0.6471, 0.4039],
+          "hex": "#c9a567"
+        },
+        "$description": "Yeast"
+      }
+    },
+    "food": {
+      "$description": "The foods of a pairing: one tint per icon.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The liquid of its food icon, which the icon fills at 30 % under its outline.",
+          "doNotUseFor": "A button, a text, a border or any chrome, nor a drink: a drink takes the color of its family. Nor the only cue: the icon and its name carry the meaning.",
+          "contrast": "none"
+        }
+      },
+      "aperitif": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4471, 0.5725, 0.3137],
+          "hex": "#729250"
+        },
+        "$description": "Aperitif"
+      },
+      "charcuterie": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6078, 0.2588, 0.3176],
+          "hex": "#9b4251"
+        },
+        "$description": "Charcuterie"
+      },
+      "cheese": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8902, 0.7216, 0.2588],
+          "hex": "#e3b842"
+        },
+        "$description": "Cheese"
+      },
+      "chocolate": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3882, 0.2353, 0.1765],
+          "hex": "#633c2d"
+        },
+        "$description": "Chocolate"
+      },
+      "dessert": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9098, 0.6157, 0.7529],
+          "hex": "#e89dc0"
+        },
+        "$description": "Dessert"
+      },
+      "fish": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2784, 0.6157, 0.7686],
+          "hex": "#479dc4"
+        },
+        "$description": "Fish"
+      },
+      "poultry": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7961, 0.4902, 0.2039],
+          "hex": "#cb7d34"
+        },
+        "$description": "Poultry"
+      },
+      "red-meat": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7137, 0.1882, 0.2431],
+          "hex": "#b6303e"
+        },
+        "$description": "Red meat"
+      },
+      "seafood": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8471, 0.3922, 0.3098],
+          "hex": "#d8644f"
+        },
+        "$description": "Seafood"
+      },
+      "spicy": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7882, 0.1373, 0.1412],
+          "hex": "#c92324"
+        },
+        "$description": "Spicy"
+      },
+      "vegetarian": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2863, 0.5843, 0.2157],
+          "hex": "#499537"
+        },
+        "$description": "Vegetarian"
+      }
+    },
+    "reaction": {
+      "$description": "The reactions to a drink: one tint per icon.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The liquid of its reaction icon, which the icon fills at 30 % under its outline.",
+          "doNotUseFor": "A button, a text, a border or any chrome, nor a drink: a drink takes the color of its family. Nor the only cue: the icon and its name carry the meaning.",
+          "contrast": "none"
+        }
+      },
+      "again": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7765, 0.4627, 0.1882],
+          "hex": "#c67630"
+        },
+        "$description": "Again"
+      },
+      "cheers": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8824, 0.6078, 0.1059],
+          "hex": "#e19b1b"
+        },
+        "$description": "Cheers"
+      },
+      "favorite": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8039, 0.3255, 0.5804],
+          "hex": "#cd5394"
+        },
+        "$description": "Favorite"
+      },
+      "memory": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4039, 0.6157, 0.8314],
+          "hex": "#679dd4"
+        },
+        "$description": "Memory"
+      },
+      "surprise": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9059, 0.7529, 0.2275],
+          "hex": "#e7c03a"
+        },
+        "$description": "Surprise"
+      }
+    }
+  }
+}
