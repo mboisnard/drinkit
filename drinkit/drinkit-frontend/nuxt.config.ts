@@ -9,14 +9,11 @@ export default defineNuxtConfig({
     '@drinkit/feature-management-starter',
     '@drinkit/utils-starter',
     '@drinkit/sse-starter',
+    '@drinkit/design-system',
   ],
-  modules: ['@nuxt/ui'],
   // Every component comes from an import: Nuxt reads this setting per layer, so the app sets its own
   components: { dirs: [] },
   devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
-  // No color mode script, which carries no nonce and the CSP would refuse
-  ui: { colorMode: false },
   compatibilityDate: '2025-07-15',
   apiClient: {
     contract: '../drinkit-api-contract/contract/api-definition.yaml',
@@ -31,15 +28,6 @@ export default defineNuxtConfig({
   featureManagement: {
     flags: ['cellar-count'],
     experiments: ['cellars-heading'],
-  },
-  // Geist served by the app from the installed packages: no font provider is asked, at build as in the browser
-  fonts: {
-    npm: { remote: false },
-    providers: { google: false, googleicons: false, bunny: false, fontshare: false, fontsource: false, adobe: false },
-    families: [
-      { name: 'Geist', provider: 'npm', providerOptions: { npm: fontsource('geist') } },
-      { name: 'Geist Mono', provider: 'npm', providerOptions: { npm: fontsource('geist-mono') } },
-    ],
   },
   i18n: {
     locales: [
@@ -56,8 +44,3 @@ export default defineNuxtConfig({
   // Icons drawn as SVG: in CSS mode, one shown after hydration injects a style without a nonce, which the CSP refuses
   icon: { mode: 'svg' },
 });
-
-// Its stylesheet names the family Geist Variable: reading the whole file keeps the faces under the name Geist
-function fontsource(slug: string): { package: string; file: string } {
-  return { package: `@fontsource-variable/${slug}`, file: 'index.css' };
-}

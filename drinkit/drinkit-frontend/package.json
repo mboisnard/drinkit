@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@drinkit/api-client-starter": "workspace:*",
+    "@drinkit/design-system": "workspace:*",
     "@drinkit/feature-management-starter": "workspace:*",
     "@drinkit/i18n-starter": "workspace:*",
     "@drinkit/nuxt-starter": "workspace:*",
@@ -24,13 +25,10 @@
     "@drinkit/security-starter": "workspace:*",
     "@drinkit/sse-starter": "workspace:*",
     "@drinkit/utils-starter": "workspace:*",
-    "@fontsource-variable/geist": "catalog:",
-    "@fontsource-variable/geist-mono": "catalog:",
     "@iconify-json/lucide": "catalog:",
     "@nuxt/ui": "catalog:",
     "nuxt": "catalog:",
     "ofetch": "catalog:",
-    "tailwindcss": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
   },

@@ -1,0 +1,35 @@
+# Design system
+
+The Nuxt layer that gives a DrinkIt app its look: Nuxt UI themed with the
+[design tokens](../design-tokens/README.md), and Geist and Geist Mono, which the app serves from its own origin through
+the layer. It is no tech starter, since its components will speak the words of the domain:
+[ADR 029](https://github.com/mboisnard/drinkit/blob/master/docs/content/en/2.decisions/029-build-the-design-system-as-a-tokens-package-and-a-nuxt-layer-over-nuxt-ui.md)
+records why.
+
+## How it works
+
+- **Nuxt UI.** The layer registers the module, and its stylesheet imports Tailwind, Nuxt UI, then the `theme.css` of
+  the tokens. The tokens declare each variable Nuxt UI reads, `--ui-primary` or `--ui-bg`, outside any cascade layer,
+  so they win over the defaults of Nuxt UI, in light and in dark. No `app.config.ts` sets `ui.colors`: those colors
+  only feed the shade utilities, such as `bg-primary-500`, which the lint refuses in a component.
+- **Fonts.** `@nuxt/fonts` copies the WOFF2 files of the Fontsource packages of the layer into the build, asks no
+  remote provider, and writes the fallback metrics that keep the page still while Geist loads. It looks for a package
+  from the app's folder, where pnpm links none of a layer's packages, so the layer resolves them from its own.
+- **No color mode script** for now: it carries no nonce, which the CSP refuses.
+
+## Usage
+
+An app lists `@drinkit/design-system` in its `dependencies` as `workspace:*` and in the `extends` of its
+`nuxt.config.ts`, then imports the components of Nuxt UI from `#components`. It holds no color and no font of its
+own: a component reads the semantic tokens, as the lint checks.
+
+## Tests
+
+The UI tests of the app prove the layer: `theme.test.ts` that a page takes the tokens, `fonts.test.ts` that the fonts
+come from the app's origin and do not move the page, and `expectAccessible` the contrast of each page.
+
+## Limits
+
+- The `dk.*` tokens that Nuxt UI does not read, such as `dk.primary-hover` or `dk.primary-soft`, are not mapped onto
+  its components yet: that comes with the first page built on them.
+- Light only, until the color mode of [#767](https://github.com/mboisnard/drinkit/issues/767).
