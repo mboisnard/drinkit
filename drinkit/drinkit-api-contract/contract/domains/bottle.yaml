@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: Bottles, the routes and models of the bottle domain
+  version: 1.0.0
+paths:
+  /api/search/upload:
+    post:
+      operationId: searchByPhotoUpload
+      tags:
+        - search
+      summary: Search bottle using a photo
+      description: |
+        Search bottle using a photo
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      security:
+        - session: []
+          xsrfToken: []
+      responses:
+        '400':
+          $ref: '../shared.yaml#/components/responses/BadRequest'
+        '401':
+          $ref: '../shared.yaml#/components/responses/Unauthorized'
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '413':
+          description: |
+            A file larger than the upload limit. The body is a problem detail of RFC 9457, as application/problem+json,
+            with the traceId of the request.
+        '200':
+          description: Success

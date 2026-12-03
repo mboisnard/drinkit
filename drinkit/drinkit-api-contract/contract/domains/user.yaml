@@ -1,0 +1,183 @@
+openapi: 3.0.3
+info:
+  title: Users, the routes and models of the user domain, registration included
+  version: 1.0.0
+paths:
+  /api/registration/user/information:
+    post:
+      operationId: completeUserInformation
+      tags:
+        - registration
+      summary: Complete user information
+      description: |
+        Complete required user information like firstname/lastname/...
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompleteUserInformationRequest'
+      security:
+        - session: []
+          xsrfToken: []
+      responses:
+        '401':
+          $ref: '../shared.yaml#/components/responses/Unauthorized'
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '400':
+          $ref: '../shared.yaml#/components/responses/BadRequest'
+        '404':
+          $ref: '../shared.yaml#/components/responses/NotFound'
+        '200':
+          description: User information completed
+
+  /api/user/me:
+    get:
+      operationId: getConnectedUserInfo
+      tags:
+        - user
+      summary: Get connected user information
+      description: |
+        Get user information (roles, webpreferences, ...)
+      responses:
+        '401':
+          $ref: '../shared.yaml#/components/responses/Unauthorized'
+        '404':
+          $ref: '../shared.yaml#/components/responses/NotFound'
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectedUserInformation'
+
+  /api/user/me/locale:
+    put:
+      operationId: changeLocale
+      tags:
+        - user
+      summary: Change the language of the account
+      description: |
+        Shows the pages without a language prefix, and writes the emails, in this language from now on.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeLocaleRequest'
+      security:
+        - session: []
+          xsrfToken: []
+      responses:
+        '401':
+          $ref: '../shared.yaml#/components/responses/Unauthorized'
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '400':
+          $ref: '../shared.yaml#/components/responses/BadRequest'
+        '404':
+          $ref: '../shared.yaml#/components/responses/NotFound'
+        '204':
+          description: Language changed, or already the one of the account
+
+  /api/user/me/passkeys:
+    get:
+      operationId: listPasskeys
+      tags:
+        - user
+      summary: List the passkeys of the user
+      description: |
+        The passkeys of the signed-in user, oldest first, each with the id that removes it. None while passkeys are
+        off.
+      responses:
+        '401':
+          $ref: '../shared.yaml#/components/responses/Unauthorized'
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '200':
+          description: The passkeys of the user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../starters/security.yaml#/components/schemas/Passkey'
+
+components:
+  schemas:
+    CompleteUserInformationRequest:
+      type: object
+      required:
+        - firstname
+        - lastname
+        - birthdate
+      properties:
+        firstname:
+          type: string
+          minLength: 2
+          maxLength: 100
+          example: John
+        lastname:
+          type: string
+          minLength: 2
+          maxLength: 100
+          example: Doe
+        birthdate:
+          type: string
+          format: date
+          example: '1990-12-01'
+
+    ChangeLocaleRequest:
+      type: object
+      required:
+        - locale
+      properties:
+        locale:
+          type: string
+          description: The language the account chooses, as an ISO 639 code, among those the app offers
+          enum:
+            - en
+            - fr
+          example: en
+
+    ConnectedUserInformation:
+      type: object
+      required:
+        - roles
+        - locale
+      properties:
+        locale:
+          type: string
+          description: The language of the account, as an ISO 639 code such as fr, which the pages without a language prefix show
+          minLength: 2
+          maxLength: 3
+          pattern: '^[a-z]{2,3}$'
+          example: fr
+        firstname:
+          type: string
+        lastname:
+          type: string
+        birthdate:
+          type: string
+          format: date
+        roles:
+          type: array
+          minItems: 0
+          items:
+            $ref: '#/components/schemas/Role'
+
+    Role:
+      type: string
+      enum:
+        - ROLE_ADMIN
+        - ROLE_USER
+        - ROLE_REGISTRATION_IN_PROGRESS
+
+    UserId:
+      type: string
+      format: user-id
+      example: 01kdvdna00e5mt007j31qpda6g
+
+  # No content: the security filters write these bodies, and a content type here would join the produces of each
+  # generated mapping, refusing a request that accepts application/json only

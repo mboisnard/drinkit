@@ -36,7 +36,9 @@ installs no client package beyond `ofetch`.
 **The starter generates it, the app names its contract.** The app sets in its `nuxt.config.ts` the contract, the
 path of its API and the local origin of its backend, under `apiClient`, so each app reaches its own backend.
 The module of the starter writes the client under `.nuxt/openapi` at each prepare, dev and build, and the app imports
-it as `#api`. No generated file is committed, and the frontend lane of CI runs when the contract changes.
+it as `#api`. No generated file is committed, and the frontend lane of CI runs when the contract changes. The module
+bundles the contract into one document with Redocly before Hey API reads it, as
+[ADR 030](./030-split-the-api-contract-by-the-domain-or-tech-starter-that-serves-each-route.md) records.
 
 **Each call takes the options of its own request.** A page passes `useApi()` to every function of the client. In the
 browser it points at the same-origin relay of
