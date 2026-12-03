@@ -11,8 +11,10 @@
   "scripts": {
     "lint": "eslint --max-warnings 0 . && stylelint 'app/**/*.{css,vue}' --allow-empty-input",
     "lint:fix": "eslint --fix --max-warnings 0 . && stylelint --fix 'app/**/*.{css,vue}' --allow-empty-input",
+    "storybook": "storybook dev --port 6006",
     "test": "vitest run --project unit",
-    "typecheck": "nuxt typecheck",
+    "test:ui": "vitest run --project storybook",
+    "typecheck": "nuxt typecheck && vue-tsc --noEmit --project .storybook",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
@@ -26,10 +28,16 @@
   "devDependencies": {
     "@drinkit/eslint-config": "workspace:*",
     "@drinkit/stylelint-config": "workspace:*",
+    "@storybook-vue/nuxt": "catalog:",
+    "@storybook/addon-a11y": "catalog:",
+    "@storybook/addon-vitest": "catalog:",
     "@types/node": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
     "eslint": "catalog:",
     "happy-dom": "catalog:",
     "nuxt": "catalog:",
+    "playwright": "catalog:",
+    "storybook": "catalog:",
     "stylelint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
