@@ -32,6 +32,19 @@ records why.
 
   `dk-line` drops the liquid and draws the line of its surface instead, for print, a disabled state or a button.
 
+- **No text.** The layer translates nothing, and its lint refuses an import of `@drinkit/i18n-starter` or of vue-i18n:
+  a `Dk` component takes each text it shows, an `aria-label` included, as a prop or a slot, which the app fills from
+  its catalog, as [ADR 029](https://github.com/mboisnard/drinkit/blob/master/docs/content/en/2.decisions/029-build-the-design-system-as-a-tokens-package-and-a-nuxt-layer-over-nuxt-ui.md)
+  decides. It takes a word of the domain as a key instead, from the configurations of `app/config/`:
+  - `@drinkit/design-system/config/vocabulary`: the drink families, the phases of a drinking window and the states of
+    a bottle with their color and icon, the bottle formats in litres, the 14 allergens, the reactions, the kinds of
+    alert, the three AI mentions and the fields of a bottle;
+  - `@drinkit/design-system/config/scales`: the steps of each scale, such as the dosage of a sparkling wine.
+    `verified: false` marks thresholds that no source confirms yet, which a component shows only as an indication.
+
+  `@drinkit/design-system/use-density` gives the Dk components below a page its density, `regular` on a phone or
+  `compact` in a dense desktop list.
+
 ## Usage
 
 An app lists `@drinkit/design-system` in its `dependencies` as `workspace:*` and in the `extends` of its

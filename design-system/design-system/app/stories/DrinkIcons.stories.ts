@@ -2,11 +2,11 @@ import UIcon from '@nuxt/ui/components/Icon.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, waitFor } from 'storybook/test';
 import tokens from '@drinkit/design-tokens/tokens.json' with { type: 'json' };
+import { drinkFamilies } from '../config/vocabulary.ts';
 
 type Theme = 'light' | 'dark';
 
 const TOKENS = tokens.tokens as Record<string, Record<Theme, { value: string }>>;
-const FAMILIES = Object.keys(TOKENS).filter((id) => id.startsWith('drink.')).map((id) => id.replace('drink.', ''));
 
 const meta = {
   title: 'Foundations/Drink icons',
@@ -25,10 +25,10 @@ function eachLiquidTakesItsFamily(theme: Theme): Story['play'] {
   return async ({ canvasElement }) => {
     // The svg mode draws an icon once its data has loaded
     await waitFor(async () => {
-      const liquids = FAMILIES.map((family) => canvasElement.querySelector(`.dk-fam-${family} [mask]`));
+      const liquids = drinkFamilies.map((family) => canvasElement.querySelector(`.dk-fam-${family} [mask]`));
 
       await expect(liquids.map((liquid) => liquid && getComputedStyle(liquid).fill))
-        .toEqual(FAMILIES.map((family) => rgbOf(TOKENS[`drink.${family}`]?.[theme].value)));
+        .toEqual(drinkFamilies.map((family) => rgbOf(TOKENS[`drink.${family}`]?.[theme].value)));
     });
   };
 }
@@ -36,7 +36,7 @@ function eachLiquidTakesItsFamily(theme: Theme): Story['play'] {
 const families: Story = {
   render: () => ({
     components: { UIcon },
-    setup: () => ({ families: FAMILIES }),
+    setup: () => ({ families: drinkFamilies }),
     template: `<ul class="grid grid-cols-7 gap-6">
       <li v-for="family in families" :key="family" class="flex flex-col items-center gap-2">
         <UIcon :name="'i-drinkit-' + family" :class="'dk-fam-' + family" class="size-12" />
