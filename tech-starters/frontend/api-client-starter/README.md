@@ -21,6 +21,9 @@ flowchart LR
     Contract["The app's contract"] -- "modules/api-client.ts<br/><small>each prepare and build</small>" --> Client["#api"]
 ```
 
+The module bundles the contract into one document with [Redocly](https://redocly.com/docs/cli/), then hands it to
+Hey API: Hey API's own bundler adds a stray `unknown` type for each path the contract takes from another file.
+
 ## Usage
 
 ```json

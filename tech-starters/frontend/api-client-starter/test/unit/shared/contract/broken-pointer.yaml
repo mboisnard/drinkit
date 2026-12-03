@@ -1,0 +1,7 @@
+openapi: 3.0.3
+info:
+  title: A contract whose path points to a part of a file that does not exist
+  version: 1.0.0
+paths:
+  /api/cellars:
+    $ref: 'domains/cellar.yaml#/paths/~1api~1missing'
