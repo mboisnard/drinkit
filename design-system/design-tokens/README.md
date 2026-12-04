@@ -39,7 +39,7 @@ wins over the default of Nuxt UI whatever the order of the imports.
 |---|---|---|
 | Primitives | `primitives.tokens.json`: the `cognac`, `oak`, `night`, `wine` and status ramps, the radii | the semantic tokens only |
 | Semantic | `semantic.tokens.json`, its dark values in `semantic.dark.tokens.json`: `ui.*`, `dk.*`, motion, curves, shadows | the components |
-| Data | `families.tokens.json`, its dark values in `families.dark.tokens.json`: one color per drink family, the only colors outside the primitives that alias none, since each is a value of its own | a tile, a drink icon, a map marker, a chart |
+| Data | `families.tokens.json`, its dark values in `families.dark.tokens.json`: one color per drink family. `icons.tokens.json`, its dark values in `icons.dark.tokens.json`: one tint per aroma, food and reaction icon. The only colors outside the primitives that alias none, since each is a value of its own | a tile, a drink icon, a map marker, a chart; the liquid of a taste icon |
 
 ## Conventions
 
@@ -66,7 +66,7 @@ wins over the default of Nuxt UI whatever the order of the imports.
 - **Motion.** The tokens give the durations and the curves. Under `prefers-reduced-motion`, a transition keeps its
   opacity and drops its transform: no token can drop a transform, so the Nuxt layer of the design system applies that
   rule ([#685](https://github.com/mboisnard/drinkit/issues/685)).
-- **Renames.** Renaming or removing a `ui.*`, `dk.*` or `drink.*` token breaks the apps, the emails and the agents
+- **Renames.** Renaming or removing a `ui.*`, `dk.*`, `drink.*` or `icon.*` token breaks the apps, the emails and the agents
   that read it. So a token in use is never renamed in one step: it takes `$deprecated` with the token that replaces it
   as an alias, such as `"$deprecated": "Use {ui.text-muted}"`, which the test checks, and leaves once no code reads it.
 

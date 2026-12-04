@@ -126,10 +126,10 @@ describe('the themes', () => {
     expect(missing).toEqual([]);
   });
 
-  it('alias a primitive for each color outside the primitives and the drink families', () => {
+  it('alias a primitive for each color outside the primitives and the data tokens', () => {
     // When
     const raw = Object.entries(builtTokens())
-      .filter(([id, built]) => built.type === 'color' && !/^(?:color|drink)\./.test(id))
+      .filter(([id, built]) => built.type === 'color' && !/^(?:color|drink|icon)\./.test(id))
       .filter(([, built]) => THEMES.some((theme) => !built[theme].aliasOf));
 
     // Then

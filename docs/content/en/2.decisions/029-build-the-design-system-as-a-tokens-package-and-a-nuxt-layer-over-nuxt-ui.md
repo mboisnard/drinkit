@@ -97,10 +97,16 @@ token in each theme, and its `a11y/min-contrast` rule reads only the default val
 checks each contrast pair in light and in dark instead. Its token listing format, made for documentation tools, carries
 neither the usage nor the contrast pairs that agents read in `tokens.json`.
 
-**Open until their spike.** Two choices wait for a timeboxed trial, and this ADR records each outcome:
+**Storybook.** The stories run in Storybook 10 through `@storybook-vue/nuxt`, the framework of `@nuxtjs/storybook`,
+as its spike showed on Storybook 10.6: each story renders in the Nuxt app of the layer, with its theme, its icons and its
+color mode, which `@storybook/vue3-vite` would have to set up again by hand. Storybook 11 was younger than the seven
+days pnpm waits for a release, and its Nuxt framework still an alpha. `addon-vitest` runs each story as a test in
+Chromium, and `addon-a11y` fails a story on any axe violation. A story imports a component by its path, since Nuxt
+ignores the `*.stories.ts` files and leaves their `#components` unresolved, and the color mode reads in Storybook a
+stand-in for the script the server writes into each page.
 
-- The color mode: a test proves that its script carries the nonce and raises no CSP violation, in light and in dark.
-- Storybook: `@nuxtjs/storybook`, or `@storybook/vue3-vite` if the module lags behind Storybook.
+**Open until its spike.** The color mode waits for a timeboxed trial, and this ADR records its outcome: a test proves
+that its script carries the nonce and raises no CSP violation, in light and in dark.
 
 ## Consequences
 
@@ -113,6 +119,8 @@ neither the usage nor the contrast pairs that agents read in `tokens.json`.
 - A page passes every text of a component as a prop, which makes its template longer, and the component renders in a
   story with no catalog.
 - The color mode relies on Nuxt UI keeping the nonce on its script across upgrades, which the test of the spike watches.
+- Storybook draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of Nuxt,
+  which Storybook does not run.
 - Each origin a feature adds to the CSP costs a review, and the policy grows one commented line at a time.
 - Fonts and map tiles served by the app weigh on its build and its server.
 - A raw value or a ramp in a component fails the lint, so each color a user sees went through the contrast test. The
@@ -133,6 +141,9 @@ neither the usage nor the contrast pairs that agents read in `tokens.json`.
   later.
 - **Style Dictionary 5 for the tokens.** Not tried, because Terrazzo met each need of the spike. It offered the larger
   community of the two, and stays the fallback if Terrazzo stops following the DTCG format.
+- **`@storybook/vue3-vite` with the Vite plugin of Nuxt UI.** Kept as the fallback, if the Nuxt framework lags behind
+  Storybook. It offered a Storybook that starts no Nuxt, at the cost of the plugins, the aliases and the color mode
+  of the layer.
 - **Geist from Google Fonts.** Rejected because each visit would send the visitor's address to Google. It offered
   nothing to install.
 - **Vercel's `geist` package with an `@font-face` of our own.** Rejected because the fallback metrics would be written

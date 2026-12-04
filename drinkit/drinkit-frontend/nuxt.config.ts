@@ -39,8 +39,6 @@ export default defineNuxtConfig({
   },
   i18nCatalog: {
     catalog: '../../translations',
-    prefixes: ['home', 'signIn', 'registration', 'cellars', 'passkeys', 'layout', 'error'],
+    prefixes: ['home', 'signIn', 'registration', 'cellars', 'passkeys', 'layout', 'error', 'drink', 'ai', 'reaction', 'alert'],
   },
-  // Icons drawn as SVG: in CSS mode, one shown after hydration injects a style without a nonce, which the CSP refuses
-  icon: { mode: 'svg' },
 });

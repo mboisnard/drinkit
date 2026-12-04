@@ -1,0 +1,285 @@
+{
+  "$description": "The dark values of the taste icon tints, a tint missing here keeps its light value.",
+  "icon": {
+    "$type": "color",
+    "aroma": {
+      "black-fruit": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7686, 0.502, 0.8314],
+          "hex": "#c480d4"
+        }
+      },
+      "caramel-honey": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9804, 0.6706, 0.2471],
+          "hex": "#faab3f"
+        }
+      },
+      "chocolate-coffee": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7176, 0.5216, 0.4353],
+          "hex": "#b7856f"
+        }
+      },
+      "citrus": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.702, 0.2039],
+          "hex": "#ffb334"
+        }
+      },
+      "dried-fruit": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8392, 0.6157, 0.4431],
+          "hex": "#d69d71"
+        }
+      },
+      "earthy": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7373, 0.6235, 0.4824],
+          "hex": "#bc9f7b"
+        }
+      },
+      "floral": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.5961, 0.7922],
+          "hex": "#ff98ca"
+        }
+      },
+      "herbaceous": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5216, 0.8039, 0.4588],
+          "hex": "#85cd75"
+        }
+      },
+      "hops": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5765, 0.7686, 0.2863],
+          "hex": "#93c449"
+        }
+      },
+      "iodine": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3569, 0.7569, 0.851],
+          "hex": "#5bc1d9"
+        }
+      },
+      "malt": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8941, 0.7137, 0.3608],
+          "hex": "#e4b65c"
+        }
+      },
+      "mineral": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6157, 0.7686, 0.8471],
+          "hex": "#9dc4d8"
+        }
+      },
+      "pepper": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6471, 0.6627, 0.7686],
+          "hex": "#a5a9c4"
+        }
+      },
+      "red-fruit": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.4431, 0.4196],
+          "hex": "#ff716b"
+        }
+      },
+      "smoky": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6235, 0.6431, 0.698],
+          "hex": "#9fa4b2"
+        }
+      },
+      "spices": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9765, 0.5725, 0.3843],
+          "hex": "#f99262"
+        }
+      },
+      "toasted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8824, 0.6353, 0.3882],
+          "hex": "#e1a263"
+        }
+      },
+      "tobacco-leather": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8196, 0.5882, 0.4275],
+          "hex": "#d1966d"
+        }
+      },
+      "tropical": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.6157, 0.2078],
+          "hex": "#ff9d35"
+        }
+      },
+      "vanilla": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.902, 0.7804, 0.4863],
+          "hex": "#e6c77c"
+        }
+      },
+      "white-fruit": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7647, 0.8353, 0.4706],
+          "hex": "#c3d578"
+        }
+      },
+      "woody": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7922, 0.6, 0.4431],
+          "hex": "#ca9971"
+        }
+      },
+      "yeast": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8627, 0.7216, 0.4784],
+          "hex": "#dcb87a"
+        }
+      }
+    },
+    "food": {
+      "aperitif": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6353, 0.7725, 0.502],
+          "hex": "#a2c580"
+        }
+      },
+      "charcuterie": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8706, 0.4902, 0.5412],
+          "hex": "#de7d8a"
+        }
+      },
+      "cheese": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9412, 0.7725, 0.3176],
+          "hex": "#f0c551"
+        }
+      },
+      "chocolate": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6745, 0.5059, 0.4392],
+          "hex": "#ac8170"
+        }
+      },
+      "dessert": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9647, 0.6627, 0.8039],
+          "hex": "#f6a9cd"
+        }
+      },
+      "fish": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4078, 0.7412, 0.8941],
+          "hex": "#68bde4"
+        }
+      },
+      "poultry": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.6353, 0.3608],
+          "hex": "#f4a25c"
+        }
+      },
+      "red-meat": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9647, 0.4196, 0.4431],
+          "hex": "#f66b71"
+        }
+      },
+      "seafood": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.549, 0.4627],
+          "hex": "#ff8c76"
+        }
+      },
+      "spicy": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.4471, 0.4],
+          "hex": "#ff7266"
+        }
+      },
+      "vegetarian": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4784, 0.7843, 0.4118],
+          "hex": "#7ac869"
+        }
+      }
+    },
+    "reaction": {
+      "again": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9333, 0.6078, 0.3451],
+          "hex": "#ee9b58"
+        }
+      },
+      "cheers": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9608, 0.6824, 0.2235],
+          "hex": "#f5ae39"
+        }
+      },
+      "favorite": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9686, 0.4745, 0.7294],
+          "hex": "#f779ba"
+        }
+      },
+      "memory": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.498, 0.7137, 0.9333],
+          "hex": "#7fb6ee"
+        }
+      },
+      "surprise": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9333, 0.7804, 0.2627],
+          "hex": "#eec743"
+        }
+      }
+    }
+  }
+}
