@@ -45,7 +45,7 @@ catalog:
   '@terrazzo/plugin-css': 2.10.0
   '@terrazzo/plugin-tailwind': 2.10.0
   '@testing-library/vue': 8.1.0
-  '@types/estree': 1.0.10
+  '@types/estree': 1.0.11
   '@types/node': 26.6.6
   '@vitest/eslint-plugin': 1.6.28
   '@vue/test-utils': 2.6.0
