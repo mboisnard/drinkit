@@ -24,7 +24,7 @@ overrides:
   '@hey-api/json-schema-ref-parser>js-yaml': 'catalog:' # 1.4.4 pins js-yaml 4.2.0, which has GHSA-2883-xcg3-v3hh
 
 catalog:
-  '@axe-core/playwright': 4.14.0
+  '@axe-core/playwright': 4.14.1
   '@barzhsieh/nuxt-content-mermaid': 4.0.1
   '@eslint-community/eslint-plugin-eslint-comments': 4.8.1
   '@fontsource-variable/geist': 5.3.0
@@ -61,9 +61,9 @@ catalog:
   eslint-plugin-playwright: 2.12.2
   h3: 1.15.11
   happy-dom: 21.0.4
-  intl-messageformat: 12.2.0
+  intl-messageformat: 12.2.1
   js-yaml: 5.5.0
-  msw: 3.0.7
+  msw: 3.0.8
   nitropack: 2.13.6
   nuxt: 4.6.4
   nuxt-security: 2.7.0
