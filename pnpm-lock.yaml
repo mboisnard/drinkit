@@ -238,8 +238,8 @@ catalogs:
       specifier: 2.11.0
       version: 2.11.0
     '@terrazzo/plugin-tailwind':
-      specifier: 2.10.0
-      version: 2.10.0
+      specifier: 2.11.0
+      version: 2.11.0
     '@testing-library/vue':
       specifier: 8.1.0
       version: 8.1.0
@@ -511,7 +511,7 @@ importers:
         version: 2.11.0(@terrazzo/cli@2.11.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))(@terrazzo/parser@2.11.0(yaml-to-momoa@0.1.0))
       '@terrazzo/plugin-tailwind':
         specifier: 'catalog:'
-        version: 2.10.0(@terrazzo/cli@2.11.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))(@terrazzo/parser@2.11.0(yaml-to-momoa@0.1.0))(@terrazzo/plugin-css@2.11.0(@terrazzo/cli@2.11.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))(@terrazzo/parser@2.11.0(yaml-to-momoa@0.1.0)))(@terrazzo/token-tools@2.11.0)(tailwindcss@4.3.5)
+        version: 2.11.0(@terrazzo/cli@2.11.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))(@terrazzo/parser@2.11.0(yaml-to-momoa@0.1.0))(@terrazzo/plugin-css@2.11.0(@terrazzo/cli@2.11.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))(@terrazzo/parser@2.11.0(yaml-to-momoa@0.1.0)))(@terrazzo/token-tools@2.11.0)(tailwindcss@4.3.5)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -4050,13 +4050,13 @@ packages:
       '@terrazzo/cli': ^2.11.0
       '@terrazzo/parser': ^2.11.0
 
-  '@terrazzo/plugin-tailwind@2.10.0':
-    resolution: {integrity: sha512-5+YrpARrvGmvdkz5QCojVG+p4GUHwcDLisOmgUX5tOGKJhIPySlu6kYio+fsOdCNnTG70kTqEgIWBTheO/ncdQ==}
+  '@terrazzo/plugin-tailwind@2.11.0':
+    resolution: {integrity: sha512-M38sVivpXoCMZWAkkufD01TNVAaXNQlrxoyJjAxw6fbM65t6xC2VaKQib55JlPREsCi5QMKeUOL+fRqzV5xXvA==}
     peerDependencies:
-      '@terrazzo/cli': ^2.10.0
-      '@terrazzo/parser': ^2.10.0
-      '@terrazzo/plugin-css': ^2.10.0
-      '@terrazzo/token-tools': ^2.10.0
+      '@terrazzo/cli': ^2.11.0
+      '@terrazzo/parser': ^2.11.0
+      '@terrazzo/plugin-css': ^2.11.0
+      '@terrazzo/token-tools': ^2.11.0
       tailwindcss: ^4.0.0
 
   '@terrazzo/token-tools@2.11.0':
@@ -13844,7 +13844,7 @@ snapshots:
       '@terrazzo/parser': 2.11.0(yaml-to-momoa@0.1.0)
       '@terrazzo/token-tools': 2.11.0
 
-  '@terrazzo/plugin-tailwind@2.10.0(@terrazzo/cli@2.11.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))(@terrazzo/parser@2.11.0(yaml-to-momoa@0.1.0))(@terrazzo/plugin-css@2.11.0(@terrazzo/cli@2.11.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))(@terrazzo/parser@2.11.0(yaml-to-momoa@0.1.0)))(@terrazzo/token-tools@2.11.0)(tailwindcss@4.3.5)':
+  '@terrazzo/plugin-tailwind@2.11.0(@terrazzo/cli@2.11.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))(@terrazzo/parser@2.11.0(yaml-to-momoa@0.1.0))(@terrazzo/plugin-css@2.11.0(@terrazzo/cli@2.11.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))(@terrazzo/parser@2.11.0(yaml-to-momoa@0.1.0)))(@terrazzo/token-tools@2.11.0)(tailwindcss@4.3.5)':
     dependencies:
       '@terrazzo/cli': 2.11.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)
       '@terrazzo/parser': 2.11.0(yaml-to-momoa@0.1.0)
