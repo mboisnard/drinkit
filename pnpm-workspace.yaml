@@ -41,7 +41,7 @@ catalog:
   '@playwright/test': 1.65.1
   '@redocly/openapi-core': 2.84.0
   '@stylistic/stylelint-config': 6.1.0
-  '@terrazzo/cli': 2.10.0
+  '@terrazzo/cli': 2.11.0
   '@terrazzo/plugin-css': 2.11.0
   '@terrazzo/plugin-tailwind': 2.10.0
   '@testing-library/vue': 8.1.0
