@@ -3,7 +3,7 @@
   "description": "The pnpm workspace of DrinkIt: the Nuxt apps, the frontend tech starters, the design system, the documentation site and the hooks' tests.",
   "license": "Apache-2.0",
   "private": true,
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.24.0",
   "devDependencies": {
     "eslint": "catalog:",
     "stylelint": "catalog:"
