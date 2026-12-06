@@ -1,12 +1,12 @@
 [versions]
 
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.7"
 graalvm-buildtools-native = "1.1.20"
 gradle-git-properties = "4.0.1"
 jooq = "3.21.10"
 konture = "1.0.4"
-kotlin = "2.4.21"
-ksp = "2.3.14"
+kotlin = "2.5.0"
+ksp = "2.3.15"
 openapi-generator = "7.28.0"
 spring-boot = "4.2.0"
 

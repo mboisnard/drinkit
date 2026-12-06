@@ -8,6 +8,7 @@ import java.io.IOException
 
 private val ADA = Recipient.user("ada")
 private val GRACE = Recipient.user("grace")
+private const val CELLAR_42 = """{"cellarId":"42"}"""
 
 internal class InMemoryStreamsTest {
 
@@ -47,11 +48,11 @@ internal class InMemoryStreamsTest {
         val secondTab = openedTab(ADA)
 
         // When
-        streams.send(ADA, "event-1", "cellar-updated", """{"cellarId":"42"}""")
+        streams.send(ADA, "event-1", "cellar-updated", CELLAR_42)
 
         // Then
-        firstTab.sent.last() shouldBe "id:event-1\nevent:cellar-updated\ndata: {\"cellarId\":\"42\"}\n\n"
-        secondTab.sent.last() shouldBe "id:event-1\nevent:cellar-updated\ndata: {\"cellarId\":\"42\"}\n\n"
+        firstTab.sent.last() shouldBe "id:event-1\nevent:cellar-updated\ndata: $CELLAR_42\n\n"
+        secondTab.sent.last() shouldBe "id:event-1\nevent:cellar-updated\ndata: $CELLAR_42\n\n"
     }
 
     @Test

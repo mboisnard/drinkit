@@ -6,7 +6,7 @@ import java.util.HexFormat
 
 /** The zero-width joiners stay: emojis such as a family and several scripts need them */
 @TechStarterTool
-val INVISIBLE_CHARS_REGEX = Regex("[\\p{Cc}\\p{Cf}&&[^\\u200C\\u200D]]")
+val INVISIBLE_CHARS_REGEX = Regex("""[\p{Cc}\p{Cf}&&[^\u200C\u200D]]""")
 
 @TechStarterTool
 val SPECIAL_CHAR_REGEX = Regex("[\\p{P}\\p{S}]")
@@ -17,8 +17,8 @@ val SPECIAL_CHAR_REGEX = Regex("[\\p{P}\\p{S}]")
  */
 @TechStarterTool
 val VALID_EMAIL_REGEX = Regex(
-    "(?<![a-zA-Z0-9_+&*-])(?<![a-zA-Z0-9_+&*-]\\.)" +
-        "[a-zA-Z0-9_+&*-]++(?:\\.[a-zA-Z0-9_+&*-]++)*+@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}",
+    """(?<![a-zA-Z0-9_+&*-])(?<![a-zA-Z0-9_+&*-]\.)""" +
+        """[a-zA-Z0-9_+&*-]++(?:\.[a-zA-Z0-9_+&*-]++)*+@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}""",
 )
 
 /** A French phone number, or an international one with its country code, as written in a text. */

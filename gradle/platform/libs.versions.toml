@@ -6,7 +6,7 @@ jdk = "25"
 squawk = "2.74.0"
 
 # BOM Versions
-aws-sdk-dependencies = "2.59.11"
+aws-sdk-dependencies = "2.60.0"
 cucumber-dependencies = "8.1.0"
 opentelemetry-dependencies = "1.68.0"
 opentelemetry-instrumentation-dependencies = "2.34.0-alpha"
@@ -18,7 +18,7 @@ bouncycastle = "1.87"
 icu4j = "79.1"
 jooq = "3.21.10"
 kotlin-logging = "8.0.7"
-ksp = "2.3.14"
+ksp = "2.3.15"
 meilisearch = "0.22.1"
 openfeature-sdk = "1.23.0"
 openfeature-flipt-provider = "0.1.4"
@@ -33,7 +33,7 @@ kotest = "6.2.7"
 kotlin-faker = "1.16.2"
 testcontainers-meilisearch = "2.0.0"
 # Its webauthn4j-core replaces, in the tests only, the one spring-security-webauthn pulls
-webauthn4j = "0.32.0.RELEASE"
+webauthn4j = "0.32.1.RELEASE"
 
 
 [libraries]

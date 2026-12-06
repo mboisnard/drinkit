@@ -57,6 +57,6 @@ class Mailpit(private val host: String, private val smtpPort: Int, private val a
     private fun request(path: String) = HttpRequest.newBuilder(URI("http://$host:$apiPort$path"))
 
     private companion object {
-        val MATCHES = Regex("\"messages_count\":(\\d+)")
+        val MATCHES = Regex(""""messages_count":(\d+)""")
     }
 }

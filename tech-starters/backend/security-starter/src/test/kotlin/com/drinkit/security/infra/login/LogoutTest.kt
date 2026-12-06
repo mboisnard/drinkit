@@ -32,6 +32,6 @@ internal class LogoutTest(mockMvc: MockMvc, accounts: InMemoryUserAccounts, code
         val expired = setCookies.map { it.split("; ") }.filter { it.containsAll(listOf("Path=/", "Max-Age=0")) }
         expired.map { it.first().substringBefore('=') } shouldContainExactlyInAnyOrder
             listOf("__Host-SESSION", XSRF_COOKIE, "__Host-remember-me")
-        logout.andExpect { header { string("Clear-Site-Data", "\"cache\", \"storage\"") } }
+        logout.andExpect { header { string("Clear-Site-Data", """"cache", "storage"""") } }
     }
 }

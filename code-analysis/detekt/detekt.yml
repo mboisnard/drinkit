@@ -14,12 +14,14 @@ naming:
     ignoreAnnotated: ['Test']
 
 performance:
-  CouldBeSequence:
-    active: true
   # runApplication<App>(*args), Spring Boot's own main, copies the arguments once at start. These excludes
   # replace detekt's, hence its tests again
   SpreadOperator:
     excludes: ['**/test/**', '**/*Application.kt']
+
+standard-library:
+  CouldBeSequence:
+    active: true
 
 potential-bugs:
   # A deprecated API, often marked for removal, breaks the next upgrade: the compiler only warns about it
@@ -34,6 +36,10 @@ style:
   # An enum entry's number is the domain value itself, not a magic one — bottle capacities in litres
   MagicNumber:
     ignoreEnums: true
+
+  # A line break reads better escaped than as a raw string's real one, in a protocol frame or a file header
+  StringShouldBeRawString:
+    ignoredCharacters: ['\n']
 
   # Rules detekt ships inactive that this project opts into
   ForbiddenAnnotation:
