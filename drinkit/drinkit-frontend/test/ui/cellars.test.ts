@@ -124,3 +124,23 @@ test.describe('with a sign-out that fails', () => {
     await expectAccessible(page);
   });
 });
+
+test.describe('with a backend that refuses the cellars during the server render', () => {
+  // The browser reports the status of the page it was served
+  test.use({ ignoredConsoleErrors: [/status of 503/] });
+
+  test('the error page keeps the status of the problem the backend sent', async ({ page, goto, fakeBackend }) => {
+    // Given
+    fakeBackend.use(http.get('/drinkit/api/cellars', () => HttpResponse.json(
+      { title: 'Service Unavailable', status: 503 },
+      { status: 503, headers: { 'content-type': 'application/problem+json' } },
+    )));
+
+    // When
+    await goto('/cellars', { waitUntil: 'hydration' });
+
+    // Then
+    await expect(page.getByText('503', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Service Unavailable' })).toBeVisible();
+  });
+});

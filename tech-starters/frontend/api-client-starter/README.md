@@ -77,8 +77,9 @@ It gives:
   paths, `Accept-Language` names the language of the page, such as `fr-FR`, not the browser's, so that the backend
   answers in the language the user reads.
 - **`ProblemError`**, from `@drinkit/api-client-starter/problem-error`, the error of a refused call: its `status`,
-  and the ProblemDetail of the backend in `data`, which the error page of `nuxt-starter` shows. Each one also goes
-  to the `drinkit:api:problem` hook.
+  and the ProblemDetail of the backend in `data`, which the error page of `nuxt-starter` shows, a server render's
+  included: it is an `H3Error`, which Nuxt never replaces with a bare 500. Each one also goes to the
+  `drinkit:api:problem` hook.
 - **`useSubmission()`**, from `@drinkit/api-client-starter/use-submission`, the sending of a form, with its
   `Idempotency-Key`, as [below](#a-form-sent-once) explains.
 - **The relay**, the API's path on the app's origin, `/drinkit/**` for DrinkIt, which forwards the call of the browser with only the headers the
