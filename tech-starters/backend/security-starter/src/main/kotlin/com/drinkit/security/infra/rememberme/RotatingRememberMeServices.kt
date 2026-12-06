@@ -40,7 +40,7 @@ internal class RotatingRememberMeServices(
     private val rememberMeTokens: RememberMeTokens,
     private val sessions: Sessions,
     private val events: SecurityEventLogger,
-    private val clock: Clock,
+    clock: Clock,
     private val validity: Duration,
     private val cookie: SecurityStarterProperties.Cookie,
 ) : AbstractRememberMeServices(randomToken(), users) {

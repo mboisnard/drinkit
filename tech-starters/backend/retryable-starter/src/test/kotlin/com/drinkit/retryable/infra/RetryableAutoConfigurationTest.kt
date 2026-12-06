@@ -172,7 +172,7 @@ internal class RetryableAutoConfigurationTest {
         private val FAILED_ATTEMPT_LOG = Regex("Attempt of \\S+FlakyCall\\.call failed")
         private val INFO_ATTEMPT_LOG = Regex("INFO.*Attempt of \\S+FlakyCall\\.call failed")
         private val WARN_STOPPED_LOG = Regex("WARN.*Retries of \\S+FlakyCall\\.call stopped")
-        private val STOPPED_RETRIES_LOG = Regex("Retries of \\S+FlakyCall\\.\\w+ stopped")
+        private val STOPPED_RETRIES_LOG = Regex("""Retries of \S+FlakyCall\.\w+ stopped""")
         private const val FAILURE_MESSAGE = "Personal data of attempt"
     }
 }
