@@ -37,6 +37,7 @@
     "@drinkit/eslint-config": "workspace:*",
     "@drinkit/stylelint-config": "workspace:*",
     "@drinkit/test-starter": "workspace:*",
+    "@nuxt/devtools": "catalog:",
     "@nuxt/test-utils": "catalog:",
     "@playwright/test": "catalog:",
     "@testing-library/vue": "catalog:",

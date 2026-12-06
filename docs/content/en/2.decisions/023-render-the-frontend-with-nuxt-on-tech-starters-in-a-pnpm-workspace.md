@@ -85,6 +85,10 @@ validator and CORS handler stay off: the backend rate limits and checks its inpu
 only. A script or a style runs only from the app's origin or with the nonce, except the styles under `nuxi dev`,
 which allow `'unsafe-inline'`: Nuxt DevTools adds its own without a nonce.
 
+**Nuxt DevTools declared by the app.** Since Nuxt 4.7, `nuxt` no longer installs `@nuxt/devtools`. The app lists it
+among its dev dependencies, its version in the catalog, so `nuxt dev` opens the panel of its components, state and
+routes. A production build leaves it out.
+
 ## Consequences
 
 - One `pnpm install` sets up every Node project, and Renovate bumps a version in one place.
@@ -105,6 +109,7 @@ which allow `'unsafe-inline'`: Nuxt DevTools adds its own without a nonce.
 - A test of a page needs no list of mocks kept in step with Nuxt, but runs in the Nuxt environment, slower than in
   Node.
 - Each pull request runs a browser, a few minutes of CI more.
+- Renovate bumps Nuxt DevTools apart from Nuxt, one more pull request to review.
 
 ## Alternatives
 
@@ -120,6 +125,8 @@ which allow `'unsafe-inline'`: Nuxt DevTools adds its own without a nonce.
   its headers in its `security-starter`. It offered one package fewer.
 - **The same strict styles in development.** Rejected because the panel of Nuxt DevTools then shows without its
   styles. It offered one policy in every environment.
+- **No Nuxt DevTools, as Nuxt 4.7 installs it.** Rejected because the app sets `devtools: { enabled: true }`, and
+  Nuxt then asks in the browser to install the panel instead of showing it. It offered one dependency fewer.
 - **A Nitro plugin of our own for the headers.** Rejected because adding the nonce to every script Nuxt renders is
   the hard part, and `nuxt-security` does it. It offered no dependency.
 - **The lint rules inside `nuxt-starter`.** Rejected because the app then listed the lint plugins among its
