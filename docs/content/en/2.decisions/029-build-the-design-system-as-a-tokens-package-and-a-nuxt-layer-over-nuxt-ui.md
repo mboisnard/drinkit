@@ -105,6 +105,14 @@ Chromium, and `addon-a11y` fails a story on any axe violation. A story imports a
 ignores the `*.stories.ts` files and leaves their `#components` unresolved, and the color mode reads in Storybook a
 stand-in for the script the server writes into each page.
 
+**Storybook as the documentation.** `addon-docs` gives each component a page: what it is for in DrinkIt, its props
+table and each story with its code, under Introduction and Guidelines pages written in MDX. The props table reads the
+types through `vue-component-meta`, which Storybook ships, since the default `vue-docgen-api` is deprecated. The Nuxt
+UI components the app uses have their page too, themed, in a section named Nuxt UI beside the `Dk*` ones: a
+contributor reads there which component answers which need, whichever library it comes from. Their props table comes
+from the types of Nuxt UI, which the compiler of TypeScript reads when Storybook starts, since its compiled components
+keep neither their types nor their comments: each prop has its category, its control and a description.
+
 **Open until its spike.** The color mode waits for a timeboxed trial, and this ADR records its outcome: a test proves
 that its script carries the nonce and raises no CSP violation, in light and in dark.
 
@@ -121,6 +129,8 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 - The color mode relies on Nuxt UI keeping the nonce on its script across upgrades, which the test of the spike watches.
 - Storybook draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of Nuxt,
   which Storybook does not run.
+- A page of documentation draws each story in a frame of a fixed height: the Nuxt framework of Storybook shares one
+  Nuxt app context across the stories of a page, which a plugin of the app reads.
 - Each origin a feature adds to the CSP costs a review, and the policy grows one commented line at a time.
 - Fonts and map tiles served by the app weigh on its build and its server.
 - A raw value or a ramp in a component fails the lint, so each color a user sees went through the contrast test. The
@@ -144,6 +154,8 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 - **`@storybook/vue3-vite` with the Vite plugin of Nuxt UI.** Kept as the fallback, if the Nuxt framework lags behind
   Storybook. It offered a Storybook that starts no Nuxt, at the cost of the plugins, the aliases and the color mode
   of the layer.
+- **Stories without `addon-docs`.** Rejected because a component would have no page saying when to use it, no props
+  table and no code beside its stories. It offered one dependency fewer.
 - **Geist from Google Fonts.** Rejected because each visit would send the visitor's address to Google. It offered
   nothing to install.
 - **Vercel's `geist` package with an `@font-face` of our own.** Rejected because the fallback metrics would be written

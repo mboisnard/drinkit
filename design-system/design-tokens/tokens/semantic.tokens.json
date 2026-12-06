@@ -396,6 +396,33 @@
         }
       }
     },
+    "secondary-soft": {
+      "$type": "color",
+      "$value": "{color.night.100}",
+      "$description": "A tonal fill of the secondary. Nuxt UI does not read it: the Nuxt layer of the design system maps it.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "A tonal badge or alert that informs.",
+          "doNotUseFor": "A page background.",
+          "contrast": "none"
+        }
+      }
+    },
+    "on-secondary-soft": {
+      "$type": "color",
+      "$value": "{color.night.800}",
+      "$description": "A text on the tonal fill of the secondary. Nuxt UI does not read it: the Nuxt layer of the design system maps it.",
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The label of a tonal badge or alert that informs.",
+          "doNotUseFor": "A text on a surface.",
+          "pairWith": [
+            "dk.secondary-soft"
+          ],
+          "contrast": "text"
+        }
+      }
+    },
     "ring": {
       "$type": "color",
       "$value": "{color.cognac.500}",
