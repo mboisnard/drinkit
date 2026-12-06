@@ -11,7 +11,10 @@ records why.
 - **Nuxt UI.** The layer registers the module, and its stylesheet imports Tailwind, Nuxt UI, then the `theme.css` of
   the tokens. The tokens declare each variable Nuxt UI reads, `--ui-primary` or `--ui-bg`, outside any cascade layer,
   so they win over the defaults of Nuxt UI, in light and in dark. No `app.config.ts` sets `ui.colors`: those colors
-  only feed the shade utilities, such as `bg-primary-500`, which the lint refuses in a component.
+  only feed the shade utilities, such as `bg-primary-500`, which the lint refuses in a component. The `app.config.ts`
+  of the layer gives the `soft` and `subtle` variants of a primary or secondary button, badge or alert the soft pairs
+  of the tokens, and an alert's description its full opacity: the defaults of Nuxt UI fall under 4.5:1 there in light.
+  A component of Nuxt UI that gets its story gets the same mapping when its tonal variants fail the check.
 - **Fonts.** `@nuxt/fonts` copies the WOFF2 files of the Fontsource packages of the layer into the build, asks no
   remote provider, and writes the fallback metrics that keep the page still while Geist loads. It looks for a package
   from the app's folder, where pnpm links none of a layer's packages, so the layer resolves them from its own.
@@ -56,15 +59,38 @@ own: a component reads the semantic tokens, as the lint checks.
 
 ## Stories
 
-Each component of the layer has its stories in a `<Component>.stories.ts` file of `app/`, which Storybook 10 renders
-in the Nuxt app of the layer, through `@storybook-vue/nuxt`. `pnpm --filter @drinkit/design-system storybook` opens it
-on port 6006, themed with the tokens, with a toolbar for the light or dark color mode and the mobile and desktop
-viewports.
+Storybook 10 renders the stories of `app/` in the Nuxt app of the layer, through `@storybook-vue/nuxt`.
+`pnpm --filter @drinkit/design-system storybook` opens it on port 6006, themed with the tokens, with a toolbar for the
+light or dark color mode and the mobile and desktop viewports. It reads like the documentation of the design system:
+
+- **Introduction** and **Guidelines**, two MDX pages of `app/stories/`: what the layer is, and which component answers
+  which need.
+- **Foundations**: the colors, read from `tokens.json` with what each one is for, and the drink icons.
+- **Nuxt UI**, by kind, Actions, Forms, Navigation, Feedback, Display and Overlays: a page per component of Nuxt UI,
+  themed by the tokens, from `addon-docs`, with what it is for in DrinkIt, its playground, its props table and a
+  story per facet, variants, colors, sizes or states, each with its code, and a link to its page on ui.nuxt.com. The
+  48 components a cellar app needs have their page; the marketing, dashboard, chat and editor ones wait for a screen
+  that uses them.
+
+The props table of a component of Nuxt UI comes from its types, which `.storybook/nuxt-ui-props.ts` reads with the
+compiler of TypeScript, since its compiled `.vue` keeps neither its types nor its comments. `.storybook/nuxt-ui-docs.ts`
+sorts each prop into a category, Content, Appearance, Icons, State, Behavior, Form, Link or Advanced, then the events
+and the slots, gives it the control its type calls for, and says what it does where Nuxt UI leaves it unsaid. A unit
+test fails on a prop, an event or a slot without a description, as an upgrade of Nuxt UI may bring one.
+
+Rules of a story:
 
 - **Typed.** A story is `satisfies Meta<typeof Component>`, and `typecheck` reads the stories and `.storybook/`: a prop
-  renamed without its stories fails it.
+  renamed without its stories fails it. A generic component of Nuxt UI, such as `UInput`, stands as its props type,
+  `DefineComponent<InputProps>`, which Storybook's types can take.
 - **Tested.** `pnpm --filter @drinkit/design-system test:ui` runs each story in Chromium through `addon-vitest`: its
-  `play` function, and `addon-a11y`, which fails the story on any axe violation.
+  `play` function, and `addon-a11y`, which fails the story on any axe violation. A twin `<Story>InDark` runs a story in
+  dark, tagged `!dev` and `!autodocs` to stay out of the tree and the pages. Storybook reads the tags in the source:
+  written by a helper, they are lost and the twin shows.
+- **Documented.** A component's description says when to use it and when not. `showcase()` of
+  `app/stories/nuxt-ui/showcase.ts` draws a story from a template that its page shows as code. A story of colors reads
+  them from `#build/ui/<component>`, the theme Nuxt UI builds, so a color added to the theme shows without touching
+  it, and its `play` checks that each `ui.<color>` token has its element.
 - **Imports.** A story imports a component by its path, such as `@nuxt/ui/components/Icon.vue`: Nuxt ignores the
   `*.stories.ts` files, so it leaves their `#components` unresolved.
 - **Names.** The lint refuses a `Dk` component named after one of Nuxt UI, such as `DkBadge.vue`: the layer themes
@@ -87,5 +113,10 @@ and that each mode holds across a reload, and `expectAccessible` the contrast of
 
 - Storybook draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of Nuxt,
   which Storybook does not run.
-- The `dk.*` tokens that Nuxt UI does not read, such as `dk.primary-hover` or `dk.primary-soft`, are not mapped onto
-  its components yet: that comes with the first page built on them.
+- A page of documentation draws each story in a frame of a fixed height, which a story sets when its content is
+  taller: the framework gives each story its Nuxt app, but a plugin that calls `useNuxtApp()` outside a component,
+  such as the locale head of `i18n-starter`, reads the last one created, and fails when the stories mount together.
+- Storybook lists the args of a story before the other rows of its props table, so the category of a story's first
+  arg, such as Advanced for `portal`, can come before the others.
+- The `dk.*` tokens that Nuxt UI does not read, such as `dk.primary-hover`, are not mapped onto its components yet:
+  that comes with the first page built on them.

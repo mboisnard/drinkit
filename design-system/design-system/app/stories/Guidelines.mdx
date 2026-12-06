@@ -1,0 +1,78 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines" />
+
+# Which component for which need
+
+Start from the need. A word of the domain takes its `Dk` component when it exists; anything else takes the component
+of Nuxt UI, with its theme as it is.
+
+## Act
+
+- **The main action of a screen**: [`UButton`](?path=/docs/nuxt-ui-actions-button--docs), `primary` `solid`, one per screen
+- **Another action**: [`UButton`](?path=/docs/nuxt-ui-actions-button--docs), `neutral` `outline` or `ghost`
+- **A deletion**: [`UButton`](?path=/docs/nuxt-ui-actions-button--docs) `error`, confirmed in a [`UModal`](?path=/docs/nuxt-ui-overlays-modal--docs)
+- **An action shown as an icon alone**: [`UButton`](?path=/docs/nuxt-ui-actions-button--docs) with an `aria-label`
+- **The secondary actions on an item**: [`UDropdownMenu`](?path=/docs/nuxt-ui-overlays-dropdownmenu--docs) behind a button, [`UContextMenu`](?path=/docs/nuxt-ui-overlays-contextmenu--docs) as a shortcut
+- **A search across the app and its actions**: [`UCommandPalette`](?path=/docs/nuxt-ui-overlays-commandpalette--docs), opened with ⌘K
+
+## Fill in a form
+
+- **The label, hint and error of any field**: [`UFormField`](?path=/docs/nuxt-ui-forms-formfield--docs), around the field
+- **The fields, their rules and their errors**: [`UForm`](?path=/docs/nuxt-ui-forms-form--docs), around the fields
+- **A free text of one line**: [`UInput`](?path=/docs/nuxt-ui-forms-input--docs); of several lines: [`UTextarea`](?path=/docs/nuxt-ui-forms-textarea--docs)
+- **A number, such as a vintage or a quantity**: [`UInputNumber`](?path=/docs/nuxt-ui-forms-inputnumber--docs)
+- **A date**: [`UInputDate`](?path=/docs/nuxt-ui-forms-inputdate--docs)
+- **Free words, such as aromas**: [`UInputTags`](?path=/docs/nuxt-ui-forms-inputtags--docs)
+- **A choice among a few known values**: [`USelect`](?path=/docs/nuxt-ui-forms-select--docs), or [`URadioGroup`](?path=/docs/nuxt-ui-forms-radiogroup--docs) to show them all
+- **A choice among many known values, with a search**: [`USelectMenu`](?path=/docs/nuxt-ui-forms-selectmenu--docs)
+- **A value suggested as the user types, or a new one**: [`UInputMenu`](?path=/docs/nuxt-ui-forms-inputmenu--docs)
+- **Several choices among a few options**: [`UCheckboxGroup`](?path=/docs/nuxt-ui-forms-checkboxgroup--docs)
+- **A value or a range along a scale**: [`USlider`](?path=/docs/nuxt-ui-forms-slider--docs)
+- **A photo or a file**: [`UFileUpload`](?path=/docs/nuxt-ui-forms-fileupload--docs)
+- **An option applied when the form is sent**: [`UCheckbox`](?path=/docs/nuxt-ui-forms-checkbox--docs)
+- **A setting applied at once**: [`USwitch`](?path=/docs/nuxt-ui-forms-switch--docs)
+
+## Find the way
+
+- **The sections of the app**: [`UNavigationMenu`](?path=/docs/nuxt-ui-navigation-navigationmenu--docs)
+- **Where a page sits, and the way back up**: [`UBreadcrumb`](?path=/docs/nuxt-ui-navigation-breadcrumb--docs)
+- **Views of one subject**: [`UTabs`](?path=/docs/nuxt-ui-navigation-tabs--docs)
+- **Steps done in order**: [`UStepper`](?path=/docs/nuxt-ui-navigation-stepper--docs)
+- **The pages of a long list**: [`UPagination`](?path=/docs/nuxt-ui-navigation-pagination--docs)
+- **A link inside a text**: [`ULink`](?path=/docs/nuxt-ui-navigation-link--docs)
+
+## Tell the user
+
+- **What happened after an action, briefly**: A [toast](?path=/docs/nuxt-ui-feedback-toast--docs), through `useToast()`
+- **A message about the content of the page, which stays**: [`UAlert`](?path=/docs/nuxt-ui-feedback-alert--docs)
+- **A list or a page with nothing in it yet**: [`UEmpty`](?path=/docs/nuxt-ui-feedback-empty--docs), with the action that fills it
+- **A short status beside what it qualifies**: [`UBadge`](?path=/docs/nuxt-ui-display-badge--docs)
+- **A message about the app itself, across its top**: [`UBanner`](?path=/docs/nuxt-ui-feedback-banner--docs)
+- **How far a task has gone**: [`UProgress`](?path=/docs/nuxt-ui-feedback-progress--docs); content that loads: [`USkeleton`](?path=/docs/nuxt-ui-feedback-skeleton--docs)
+- **A count or a dot on an icon**: [`UChip`](?path=/docs/nuxt-ui-display-chip--docs)
+- **A label of a few words on hover**: [`UTooltip`](?path=/docs/nuxt-ui-overlays-tooltip--docs); content beside its trigger: [`UPopover`](?path=/docs/nuxt-ui-overlays-popover--docs)
+
+## Lay out
+
+- **A block of content that belongs together**: [`UCard`](?path=/docs/nuxt-ui-display-card--docs)
+- **Rows compared column by column**: [`UTable`](?path=/docs/nuxt-ui-display-table--docs)
+- **The events of an item in time**: [`UTimeline`](?path=/docs/nuxt-ui-display-timeline--docs)
+- **Sections opened one by one**: [`UAccordion`](?path=/docs/nuxt-ui-display-accordion--docs); one block to show or hide: [`UCollapsible`](?path=/docs/nuxt-ui-display-collapsible--docs)
+- **A person**: [`UUser`](?path=/docs/nuxt-ui-display-user--docs), or [`UAvatar`](?path=/docs/nuxt-ui-display-avatar--docs) alone
+- **A key of the keyboard**: [`UKbd`](?path=/docs/nuxt-ui-display-kbd--docs)
+- **A break between two groups**: [`USeparator`](?path=/docs/nuxt-ui-display-separator--docs)
+- **A confirmation or a short form over the page**: [`UModal`](?path=/docs/nuxt-ui-overlays-modal--docs)
+- **A panel beside the page, on desktop**: [`USlideover`](?path=/docs/nuxt-ui-overlays-slideover--docs); a sheet from the bottom, on a phone: [`UDrawer`](?path=/docs/nuxt-ui-overlays-drawer--docs)
+
+## The words of the domain
+
+The family of a drink, its drinking window, the state of a bottle or a mention written by an AI each have a `Dk`
+component, which binds the word to its color and icon. A page never rebuilds one from a `UBadge` and a color: the
+binding would drift from one page to the next.
+
+## Colors
+
+`primary` is the accent of DrinkIt, for the main action and a selected state. `neutral` carries everything that
+needs no attention. `success`, `info`, `warning` and `error` say a status, never a decoration. `secondary` informs,
+it is no action. The [colors](?path=/docs/foundations-colors--docs) give each token what it is for.

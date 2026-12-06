@@ -62,7 +62,7 @@ function eachLiquidTakesItsFamily(theme: Theme): Story['play'] {
 export const Families: Story = { ...gallery(drinkFamilies, true), play: eachLiquidTakesItsFamily('light') };
 
 // Hidden from the sidebar, where the toolbar switches the theme, but run by the tests
-export const FamiliesInDark: Story = { ...Families, tags: ['!dev'], globals: { theme: 'dark' }, play: eachLiquidTakesItsFamily('dark') };
+export const FamiliesInDark: Story = { ...Families, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' }, play: eachLiquidTakesItsFamily('dark') };
 
 export const Drinks: Story = gallery(ICONS.filter((icon) => !TASTES.test(icon) && !OTHER_KINDS.has(icon)));
 

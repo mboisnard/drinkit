@@ -59,9 +59,11 @@ wins over the default of Nuxt UI whatever the order of the imports.
 - **Colors.** A color is written in `srgb`, which Terrazzo's `core/colorspace` rule checks, with its `hex` beside its
   components: the build fails when the two disagree, since the emails read the hex. DTCG makes the hex an optional
   fallback, so the agreement of the two is a rule of DrinkIt, not of the format.
-- **What Nuxt UI does not read.** `dk.primary-hover`, `dk.primary-active`, `dk.on-primary`, `dk.primary-soft`,
-  `dk.on-primary-soft`, `dk.ring` and `dk.focus-ring` take effect only once the Nuxt layer maps them onto the
-  components, as their `$description` says.
+- **What Nuxt UI does not read.** `dk.primary-hover`, `dk.primary-active`, `dk.on-primary`, `dk.ring` and
+  `dk.focus-ring` take effect only once the Nuxt layer maps them onto the components, as their `$description` says.
+  The layer already maps the soft pairs, `dk.primary-soft` with `dk.on-primary-soft` and `dk.secondary-soft` with
+  `dk.on-secondary-soft`, onto the tonal variants of Nuxt UI, since its 10 % tint leaves `ui.primary` and
+  `ui.secondary` under 4.5:1 in light.
 - **Left to Tailwind.** The spacing and the breakpoints keep the defaults of Tailwind, which the tokens do not repeat.
 - **Motion.** The tokens give the durations and the curves. Under `prefers-reduced-motion`, a transition keeps its
   opacity and drops its transform: no token can drop a transform, so the Nuxt layer of the design system applies that

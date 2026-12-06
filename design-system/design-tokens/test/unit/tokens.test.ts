@@ -264,7 +264,7 @@ describe('the contrast test', () => {
     }).map((color) => `ui.${color} in ${theme}`));
 
     // Then
-    // shortcut: these pairs stay under 4.5:1 until the layer of #685 maps the soft variants to dk.primary-soft
+    // The layer of the design system maps the tonal variants of these colors to their dk.*-soft pair
     expect(failures).toEqual(['ui.primary in light', 'ui.secondary in light']);
   });
 });
