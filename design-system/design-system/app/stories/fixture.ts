@@ -1,4 +1,5 @@
 // The data of every story, until the bottle API exists: its shape stays out of the API contract, which gets its own
+import type { RegionMapCountry, RegionMapMarker } from '../components/DkRegionMap/types.ts';
 import type { TrendPoint } from '../config/gauges.ts';
 import type { ScaleKind } from '../config/scales.ts';
 import type { AromaGroup, FoodGroup, PairingStrength } from '../config/taste.ts';
@@ -435,3 +436,28 @@ export const ginCocktails: Array<Pick<Cocktail, 'name'>> = [
 ];
 
 export const ginBottle = monkey47;
+
+/** The countries the bottles of a fuller cellar come from, with how many */
+export const cellarCountries: RegionMapCountry[] = [
+  { id: '250', label: 'France', count: 56 },
+  { id: '380', label: 'Italy', count: 8 },
+  { id: '724', label: 'Spain', count: 4 },
+  { id: '620', label: 'Portugal', count: 3 },
+];
+
+/** The appellations of those bottles, where they sit on the map */
+export const cellarPlaces: RegionMapMarker[] = [
+  { id: 'pauillac', label: 'Pauillac', family: 'wine', count: 3, longitude: -0.75, latitude: 45.2 },
+  { id: 'margaux', label: 'Margaux', family: 'wine', count: 2, longitude: -0.67, latitude: 45.04 },
+  { id: 'saint-emilion', label: 'Saint-Émilion', family: 'wine', count: 9, longitude: -0.16, latitude: 44.89 },
+  { id: 'meursault', label: 'Meursault', family: 'wine', count: 12, longitude: 4.77, latitude: 46.98 },
+  { id: 'champagne', label: 'Champagne', family: 'sparkling', count: 9, longitude: 4.02, latitude: 49.04 },
+  { id: 'chateauneuf', label: 'Châteauneuf-du-Pape', family: 'wine', count: 9, longitude: 4.83, latitude: 44.06 },
+  { id: 'bandol', label: 'Bandol', family: 'rose', count: 6, longitude: 5.75, latitude: 43.14 },
+  { id: 'vouvray', label: 'Vouvray', family: 'wine', count: 5, longitude: 0.8, latitude: 47.41 },
+  { id: 'bas-armagnac', label: 'Bas-Armagnac', family: 'cognac-armagnac', count: 1, longitude: -0.1, latitude: 43.9 },
+  { id: 'barolo', label: 'Barolo', family: 'wine', count: 5, longitude: 7.93, latitude: 44.61 },
+  { id: 'prosecco', label: 'Prosecco', family: 'sparkling', count: 3, longitude: 12.24, latitude: 45.86 },
+  { id: 'rioja', label: 'Rioja', family: 'wine', count: 4, longitude: -2.45, latitude: 42.47 },
+  { id: 'porto', label: 'Porto', family: 'wine', count: 3, longitude: -7.79, latitude: 41.16 },
+];

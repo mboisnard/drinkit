@@ -35,6 +35,9 @@ records why.
 
   `dk-line` drops the liquid and draws the line of its surface instead, for print, a disabled state or a button.
 
+- **Map.** `DkRegionMap` draws its SVG with `d3-geo` from the countries of `world-atlas`, Natural Earth in the
+  public domain, a file the app serves itself and fetches once a map shows. The Content Security Policy opens no
+  origin and no visitor's address reaches a map service.
 - **No text.** The layer translates nothing, and its lint refuses an import of `@drinkit/i18n-starter` or of vue-i18n:
   a `Dk` component takes each text it shows, an `aria-label` included, as a prop or a slot, which the app fills from
   its catalog, as [ADR 029](https://github.com/mboisnard/drinkit/blob/master/docs/content/en/2.decisions/029-build-the-design-system-as-a-tokens-package-and-a-nuxt-layer-over-nuxt-ui.md)

@@ -26,7 +26,10 @@
     "@fontsource-variable/geist-mono": "catalog:",
     "@nuxt/ui": "catalog:",
     "@vueuse/core": "catalog:",
-    "tailwindcss": "catalog:"
+    "d3-geo": "catalog:",
+    "tailwindcss": "catalog:",
+    "topojson-client": "catalog:",
+    "world-atlas": "catalog:"
   },
   "devDependencies": {
     "@drinkit/eslint-config": "workspace:*",
@@ -35,7 +38,9 @@
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-docs": "catalog:",
     "@storybook/addon-vitest": "catalog:",
+    "@types/d3-geo": "catalog:",
     "@types/node": "catalog:",
+    "@types/topojson-client": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "eslint": "catalog:",
     "happy-dom": "catalog:",
