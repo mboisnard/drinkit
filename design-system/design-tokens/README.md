@@ -74,26 +74,11 @@ wins over the default of Nuxt UI whatever the order of the imports.
 
 ## The contrast test
 
-Each color outside the primitives declares its kind in `contrast`: `text` asks for 4.5:1, `non-text` for 3:1, the WCAG
-2.2 AA ratios, and `none` marks a background or a hairline that only decorates. A `text` or `non-text` color lists in
-`pairWith` the backgrounds it is shown on. `pnpm --filter @drinkit/design-tokens test` builds the tokens, checks each
-pair in light and in dark, and fails on each pair under its ratio, and on a color without its kind or its backgrounds.
-The same test keeps `oak-500` away from any text, gives each drink family a dark color of its own, and keeps rosé
-apart from wine under each color blindness.
+Each color outside the primitives declares its kind in `contrast`, `text` for 4.5:1, `non-text` for 3:1 (WCAG 2.2
+AA) or `none` for a background or a hairline, and lists in `pairWith` the backgrounds it is shown on.
+`pnpm --filter @drinkit/design-tokens test` builds the tokens and fails on each pair under its ratio, in light and in
+dark. Terrazzo's own `a11y/min-contrast` rule reads only the default value of a token, so it cannot check the dark
+theme ([terrazzo#785](https://github.com/terrazzoapp/terrazzo/issues/785)).
 
-`ui.text-dimmed` is a text: Nuxt UI writes the placeholder of a field in it. `ui.border-accented` is the outline Nuxt
-UI draws around a field, so it reaches 3:1.
-
-The soft variant of a Nuxt UI component writes its color on a tenth of that color. `ui.primary` and `ui.secondary` fall
-under 4.5:1 there in light, which the test states: the Nuxt layer of
-[#685](https://github.com/mboisnard/drinkit/issues/685) gives the soft variant `dk.on-primary-soft` on `dk.primary-soft`
-instead.
-
-Several drink families look alike to a color blind reader, so a family color is never the only cue of its family: its
-name or its icon goes beside it, as WCAG 1.4.1 asks. The test holds each family's `doNotUseFor` to that while two
-families look alike.
-
-Terrazzo's own `a11y/min-contrast` rule reads only the default value of a token, so it cannot check the dark theme
-([terrazzo#785](https://github.com/terrazzoapp/terrazzo/issues/785)). Naming any lint rule in `terrazzo.config.ts`
-drops the rules Terrazzo applies by default, so the config names the `core/valid-*` rules that check each value
-against its type.
+A family color is never the only cue of its family, since several look alike to a color blind reader: its name or its
+icon goes beside it, as WCAG 1.4.1 asks.
