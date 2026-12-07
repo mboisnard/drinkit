@@ -487,6 +487,9 @@ importers:
       '@nuxt/ui':
         specifier: 'catalog:'
         version: 4.13.1(10110d0c6697175a90247cd697803f8f)
+      '@vueuse/core':
+        specifier: 'catalog:'
+        version: 15.1.0(vue@3.5.46(typescript@6.0.3))
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5

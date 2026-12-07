@@ -25,6 +25,7 @@
     "@fontsource-variable/geist": "catalog:",
     "@fontsource-variable/geist-mono": "catalog:",
     "@nuxt/ui": "catalog:",
+    "@vueuse/core": "catalog:",
     "tailwindcss": "catalog:"
   },
   "devDependencies": {
