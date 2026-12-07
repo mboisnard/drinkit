@@ -85,6 +85,11 @@ agent](https://github.com/mboisnard/drinkit/blob/master/.claude/agents/security-
 bundles comes from `'self'` and changes nothing. Serving the fonts and the map tiles from the app is a choice of privacy
 and speed, not a limit of the CSP.
 
+**Style attributes.** `style-src` keeps the nonce for every `style` element, and `style-src-attr` allows
+`'unsafe-inline'`: the server writes `style` attributes that no nonce can sign, an empty one on each `@nuxt/icon` icon
+drawn in `svg` mode and `pointer-events:none` on the value of a Reka UI Select, and the browser refuses them otherwise.
+An attribute styles its own element only, runs no script, and loads only what `default-src` allows.
+
 **The map.** The region map draws with MapLibre GL from vector tiles that the app serves as PMTiles, through the CSP
 build of MapLibre whose worker the app serves too, so it opens no directive. MapLibre joins the dependencies with the
 map.
@@ -132,6 +137,8 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 - A page of documentation draws each story in a frame of a fixed height: the Nuxt framework of Storybook shares one
   Nuxt app context across the stories of a page, which a plugin of the app reads.
 - Each origin a feature adds to the CSP costs a review, and the policy grows one commented line at a time.
+- Any `style` attribute applies, one an injection writes included: it can restyle or hide its element, as a fake
+  overlay would, but neither run a script nor read the page.
 - Fonts and map tiles served by the app weigh on its build and its server.
 - A raw value or a ramp in a component fails the lint, so each color a user sees went through the contrast test. The
   rule of our own matches the names of the Tailwind and Nuxt UI palettes, and a utility that a later Tailwind adds
@@ -167,6 +174,11 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 - **`eslint-plugin-better-tailwindcss` for the classes.** Rejected for now because it adds a dependency whose
   `no-restricted-classes` refuses class names by pattern, as the rule of our own does. It offered a maintained parser
   of classes and rules such as `no-unknown-classes`, and stays the fallback if our rule grows past a few patterns.
+- **`style-src-attr 'unsafe-hashes'` with the hash of each attribute.** Rejected because every Nuxt UI or Reka UI
+  upgrade that writes another value would break the pages until its hash is added. It offered a policy that applies
+  only the attributes known today.
+- **No style attribute, pages without icons nor Select.** Rejected because the icons and the Select of the design
+  system would stay out of the app. It offered the policy as it was.
 - **A CSP that never opens, every service served by the app.** Rejected because it rules out a service that only its
   vendor serves, such as a payment form. It offered a policy no feature can loosen.
 
