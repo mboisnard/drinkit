@@ -9,6 +9,8 @@ const TOKEN_COLORS = [...Object.keys(tokens.tokens).flatMap((name) => COLOR.exec
 
 interface ShowcaseOptions {
   setup?: () => object;
+  /** The theme of the component, whose colors and variants the template reads as `colors` and `variants` */
+  theme?: { variants: { color: object; variant?: object } };
   /** The classes that lay the elements out: in a row by default */
   layout?: string;
   /** The height of its frame in a page of documentation, which does not follow its content */
@@ -17,10 +19,18 @@ interface ShowcaseOptions {
 
 /** A story drawn from a template, whose documentation shows that template as its code */
 export function showcase(components: Record<string, Component>, template: string, options: ShowcaseOptions = {}) {
-  const { setup = () => ({}), layout = 'flex flex-wrap items-center gap-3', height } = options;
+  const { setup = () => ({}), theme, layout = 'flex flex-wrap items-center gap-3', height } = options;
+  const themed = theme && {
+    colors: Object.keys(theme.variants.color),
+    variants: Object.keys(theme.variants.variant ?? {}),
+  };
 
   return {
-    render: () => ({ components, setup, template: `<div class="${layout}">${template}</div>` }),
+    render: () => ({
+      components,
+      setup: () => ({ ...themed, ...setup() }),
+      template: `<div class="${layout}">${template}</div>`,
+    }),
     parameters: { docs: { source: { code: template.trim(), language: 'html' }, story: height ? { height } : {} } },
   };
 }

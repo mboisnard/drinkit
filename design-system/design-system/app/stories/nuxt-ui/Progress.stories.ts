@@ -38,7 +38,7 @@ export const Colors: Story = {
 <UFormField v-for="color in colors" :key="color" :label="color">
   <UProgress :color :model-value="60" class="w-80" />
 </UFormField>
-`, { height: '460px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '460px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 

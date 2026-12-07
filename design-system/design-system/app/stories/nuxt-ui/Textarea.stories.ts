@@ -47,7 +47,7 @@ export const Variants: Story = showcase({ UTextarea }, `
 export const Colors: Story = {
   ...showcase({ UTextarea }, `
 <UTextarea v-for="color in colors" :key="color" :color :aria-label="color" :placeholder="color" :rows="1" highlight />
-`, { height: '400px', layout: 'grid max-w-sm gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '400px', layout: 'grid max-w-sm gap-3', theme }),
   play: eachTokenColorShows,
 };
 

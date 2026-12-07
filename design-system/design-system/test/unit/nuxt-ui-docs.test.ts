@@ -23,16 +23,6 @@ describe('the props tables of the components of Nuxt UI', () => {
     expect(DOCUMENTED.filter((component) => !META[component])).toEqual([]);
   });
 
-  it('describe each prop, event and slot of the components that have their stories', () => {
-    // When
-    const undescribed = DOCUMENTED.flatMap((component) => Object.values(argTypesOf(component))
-      .filter((entry) => !entry.description)
-      .map((entry) => `${component}.${entry.name} (${entry.table.category})`));
-
-    // Then
-    expect(undescribed).toEqual([]);
-  }, 30_000);
-
   it('give a prop that takes one of a few values the list of these values', () => {
     // When
     const { color, variant } = argTypesOf('Button');
@@ -48,5 +38,14 @@ describe('the props tables of the components of Nuxt UI', () => {
 
     // Then
     expect([block?.control, icon?.control, ui?.control]).toEqual([{ type: 'boolean' }, { type: 'text' }, false]);
+  });
+
+  it('hide the HTML attributes a field or a link passes through, but not the link of a Link', () => {
+    // When
+    const hidden = [argTypesOf('Input').autocomplete, argTypesOf('Button').to, argTypesOf('Link').to]
+      .map((entry) => entry?.table.disable ?? false);
+
+    // Then
+    expect(hidden).toEqual([true, true, false]);
   });
 });

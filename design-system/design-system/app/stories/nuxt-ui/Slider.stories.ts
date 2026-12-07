@@ -41,7 +41,7 @@ export const Colors: Story = {
 <UFormField v-for="color in colors" :key="color" :label="color">
   <USlider :color :default-value="60" class="w-80" />
 </UFormField>
-`, { height: '340px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '340px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 

@@ -35,7 +35,7 @@ export const Colors: Story = {
 `, {
     height: '180px',
     layout: 'grid gap-3',
-    setup: () => ({ colors: Object.keys(theme.variants.color), variants: Object.keys(theme.variants.variant) }),
+    theme,
   }),
   play: eachTokenColorShows,
 };

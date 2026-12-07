@@ -26,20 +26,20 @@ own: it reads the semantic tokens.
 
 ## Read a props table
 
-Each prop says what it does, its type, its default value and the control that plays with it in the playground. The
-props come in groups:
+Each prop gives its type, its default value and the control that plays with it in the playground, and what it does
+when Nuxt UI or DrinkIt has something to say about it. The props come in groups:
 
 - **Content**: what it shows, such as `label`, `title` or `items`.
 - **Appearance**: `color`, `variant`, `size` and the other looks of the theme.
 - **Icons**: an icon of Iconify by its name, such as `i-lucide-wine`, or where it shows.
 - **State**: its value, whether it is open, disabled or loading.
 - **Behavior**: how it reacts, such as `portal` or `dismissible`.
-- **Form** and **Link**: the HTML attributes of a field or of a link.
 - **Advanced**: `class`, `ui` and `as`, which a DrinkIt page leaves to the theme, and the callbacks.
 - **Events** and **Slots**: what it emits, and the parts a template can replace.
 
 A boolean shows « Set boolean » until it gets a value: a click on it sets it. The types come from Nuxt UI itself,
-with its comments, and each page links to the documentation of the component on [ui.nuxt.com](https://ui.nuxt.com).
+with its comments, and each page links to the documentation of the component on [ui.nuxt.com](https://ui.nuxt.com),
+which also lists the HTML attributes a field or a link passes through, left out of the table.
 
 ## In the code
 

@@ -40,7 +40,7 @@ export const Colors: Story = {
 <div v-for="variant in variants" :key="variant" class="flex flex-wrap gap-3">
   <UBadge v-for="color in colors" :key="color" :color :variant :label="color" />
 </div>
-`, { height: '300px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color), variants: Object.keys(theme.variants.variant) }) }),
+`, { height: '300px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 

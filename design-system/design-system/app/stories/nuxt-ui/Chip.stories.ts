@@ -40,7 +40,7 @@ export const Colors: Story = {
 <UChip v-for="color in colors" :key="color" :color size="lg">
   <UButton :label="color" color="neutral" variant="outline" />
 </UChip>
-`, { setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { theme }),
   play: eachTokenColorShows,
 };
 

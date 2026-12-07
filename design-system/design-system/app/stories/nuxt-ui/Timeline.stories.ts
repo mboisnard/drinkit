@@ -43,7 +43,7 @@ export const Colors: Story = {
   ...showcase({ UTimeline }, `
 <UTimeline v-for="color in colors" :key="color" :color :default-value="1" orientation="horizontal" size="xs"
   :items="[{ title: color }, { title: 'Moved' }, { title: 'Tasted' }]" class="w-96" />
-`, { height: '560px', layout: 'grid gap-4', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '560px', layout: 'grid gap-4', theme }),
   play: eachTokenColorShows,
 };
 

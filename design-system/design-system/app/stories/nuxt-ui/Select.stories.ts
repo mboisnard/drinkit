@@ -39,7 +39,7 @@ export const Colors: Story = {
   ...showcase({ USelect }, `
 <USelect v-for="color in colors" :key="color" :color :aria-label="color" :items="['Bottle', 'Magnum']"
   default-value="Bottle" highlight class="w-48" />
-`, { height: '360px', layout: 'grid max-w-sm gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '360px', layout: 'grid max-w-sm gap-3', theme }),
   play: eachTokenColorShows,
 };
 

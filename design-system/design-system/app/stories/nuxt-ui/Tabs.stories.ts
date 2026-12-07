@@ -47,7 +47,7 @@ export const Colors: Story = {
   ...showcase({ UTabs }, `
 <UTabs v-for="color in colors" :key="color" :color :items="[{ label: color }, { label: 'Tastings' }]" :content="false"
   class="w-80" />
-`, { height: '420px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '420px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 

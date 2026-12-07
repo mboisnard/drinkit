@@ -40,7 +40,7 @@ export const Colors: Story = {
 <UFormField v-for="color in colors" :key="color" :label="color">
   <UInputDate :color highlight />
 </UFormField>
-`, { height: '560px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '560px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 
