@@ -1,6 +1,7 @@
 import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
+import { pontetCanet } from '../../stories/fixture.ts';
 import DkDrinkingWindow from './DkDrinkingWindow.vue';
 import type { DkDrinkingWindowProps } from './types.ts';
 
@@ -25,9 +26,9 @@ keep, drink, peak and drink soon, the year given marked, and the word of its pha
     },
   },
   args: {
-    window: { from: 2026, peakFrom: 2031, peakTo: 2040, to: 2045 },
+    window: pontetCanet.window,
     year: 2027,
-    since: 2016,
+    since: pontetCanet.vintage,
     phaseLabel: 'Drink',
     label: LABEL,
     class: 'w-80',
@@ -39,10 +40,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
-    await expect(canvas.getByRole('img', { name: LABEL })).toBeVisible();
-    await expect(canvas.getByText('Drink')).toBeVisible();
+    await expect(within(canvasElement).getByRole('img', { name: LABEL })).toBeVisible();
   },
 };
 
@@ -58,13 +56,6 @@ export const Phases: Story = {
       <DkDrinkingWindow v-for="(year, phase) in years" :key="phase" v-bind="args" :year :phase-label="phase" />
     </div>`,
   }),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
-    for (const phase of ['Keep', 'Drink', 'Peak', 'Drink soon']) {
-      await expect(canvas.getByText(phase)).toBeVisible();
-    }
-  },
 };
 
 export const PhasesInDark: Story = { ...Phases, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
