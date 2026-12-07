@@ -1,4 +1,5 @@
 import { expect, test } from '@drinkit/test-starter/playwright';
+import { cellarBackend, member } from './cellar-backend.ts';
 
 function directivesOf(policy: string | undefined): Map<string, string> {
   return new Map((policy ?? '').split(';').map((directive) => {
@@ -42,4 +43,20 @@ test('a page applies only its own styles and those its response signs', async ({
 
   // Then
   expect(directivesOf(page.headers()['content-security-policy']).get('style-src')).toMatch(/^'self' 'nonce-[^']+'$/);
+});
+
+test('a page applies the style attributes its server writes, which can run no script', async ({ page, goto, context, fakeBackend, baseURL }) => {
+  // Given
+  await cellarBackend(fakeBackend).openSession(context, baseURL, member());
+  await page.addInitScript(() => {
+    const violations: string[] = [];
+    Object.assign(window, { violations });
+    document.addEventListener('securitypolicyviolation', (event) => violations.push(event.violatedDirective));
+  });
+
+  // When
+  await goto('/cellars', { waitUntil: 'hydration' });
+
+  // Then
+  expect(await page.evaluate(() => Reflect.get(window, 'violations') as string[])).toStrictEqual([]);
 });

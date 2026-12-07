@@ -1,74 +1,84 @@
 <template>
-  <main>
-    <h1>{{ t('signIn.title') }}</h1>
+  <UContainer
+    as="main"
+    class="grid max-w-sm gap-6 pb-12"
+  >
+    <UPageHeader :title="t('signIn.title')" />
     <form
       v-if="!codeSent"
+      class="grid gap-4"
       @submit.prevent="sendCode"
     >
-      <label for="email">{{ t('signIn.email') }}</label>
-      <input
-        id="email"
-        v-model="email"
-        type="email"
-        autocomplete="email"
-        required
-      >
-      <button
+      <UFormField :label="t('signIn.email')">
+        <UInput
+          v-model="email"
+          type="email"
+          autocomplete="email"
+          required
+          class="w-full"
+        />
+      </UFormField>
+      <UButton
         type="submit"
+        block
+        :label="t('signIn.sendCode')"
         :disabled="pending"
-      >
-        {{ t('signIn.sendCode') }}
-      </button>
-      <button
+      />
+      <UButton
         v-if="canUsePasskey"
         type="button"
+        block
+        color="neutral"
+        variant="outline"
+        icon="i-lucide-fingerprint"
+        :label="t('signIn.withPasskey')"
         :disabled="pending"
         @click="signInWithPasskey"
-      >
-        {{ t('signIn.withPasskey') }}
-      </button>
+      />
     </form>
     <form
       v-else
+      class="grid gap-4"
       @submit.prevent="signIn"
     >
-      <p>{{ t('signIn.codeSent', { email }) }}</p>
-      <label for="code">{{ t('signIn.code') }}</label>
-      <input
-        id="code"
-        v-model="code"
-        inputmode="numeric"
-        autocomplete="one-time-code"
-        pattern="[0-9]{6}"
-        maxlength="6"
-        required
-      >
-      <input
-        id="remember-me"
+      <p class="text-muted">
+        {{ t('signIn.codeSent', { email }) }}
+      </p>
+      <UFormField :label="t('signIn.code')">
+        <UInput
+          v-model="code"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          pattern="[0-9]{6}"
+          maxlength="6"
+          required
+          class="w-full"
+        />
+      </UFormField>
+      <UCheckbox
         v-model="rememberMe"
-        type="checkbox"
-      >
-      <label for="remember-me">{{ t('signIn.rememberMe') }}</label>
-      <button
+        :label="t('signIn.rememberMe')"
+      />
+      <UButton
         type="submit"
+        block
+        :label="t('signIn.submit')"
         :disabled="pending"
-      >
-        {{ t('signIn.submit') }}
-      </button>
+      />
     </form>
-    <p
+    <ProblemAlert
       v-if="problem"
-      role="alert"
-    >
-      {{ problem }}
-    </p>
-  </main>
+      :problem="problem"
+    />
+  </UContainer>
 </template>
 
 <script setup lang="ts">
   import { useSeoMeta } from '#app';
+  import { UButton, UCheckbox, UContainer, UFormField, UInput, UPageHeader } from '#components';
   import { definePageMeta } from '#imports';
   import { useTranslate } from '@drinkit/i18n-starter/translate';
+  import ProblemAlert from '../components/ProblemAlert.vue';
   import { useSignInForm } from '../composables/useSignInForm';
 
   definePageMeta({ auth: 'public' });

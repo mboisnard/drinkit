@@ -1,14 +1,34 @@
 import { expect, expectAccessible, test } from '@drinkit/test-starter/playwright';
 import { BORDEAUX, EMAIL, cellarBackend, member, signInByCode } from './cellar-backend.ts';
 
-test('the sign-in page is accessible', async ({ page, goto, fakeBackend }) => {
-  // Given
-  cellarBackend(fakeBackend);
-  await goto('/sign-in', { waitUntil: 'hydration' });
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the sign-in page is accessible in ${colorScheme}`, async ({ page, goto, fakeBackend }) => {
+    // Given
+    cellarBackend(fakeBackend);
+    await page.emulateMedia({ colorScheme });
+    await goto('/sign-in', { waitUntil: 'hydration' });
 
-  // When & Then
-  await expectAccessible(page);
-});
+    // When & Then
+    await expectAccessible(page);
+  });
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the step of the code is accessible in ${colorScheme}`, async ({ page, goto, fakeBackend }) => {
+    // Given
+    cellarBackend(fakeBackend, member);
+    await page.emulateMedia({ colorScheme });
+    await goto('/sign-in', { waitUntil: 'hydration' });
+
+    // When
+    await page.getByLabel('Email').fill(EMAIL);
+    await page.getByRole('button', { name: 'Send me a code' }).click();
+
+    // Then
+    await expect(page.getByLabel('Code')).toBeVisible();
+    await expectAccessible(page);
+  });
+}
 
 test('the code sent by email signs the visitor in, and their cellars come in the first render', async ({ page, goto, fakeBackend }) => {
   // Given

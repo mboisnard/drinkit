@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { http, HttpResponse } from 'msw';
 import { expect, expectAccessible, test } from '@drinkit/test-starter/playwright';
 import { BORDEAUX, cellarBackend, member } from './cellar-backend.ts';
@@ -17,6 +18,83 @@ test('the cellars page is accessible', async ({ page, goto }) => {
   // When & Then
   await expectAccessible(page);
 });
+
+test('a cellar is deleted only once the member confirms it', async ({ page, goto }) => {
+  // Given
+  await goto('/cellars', { waitUntil: 'hydration' });
+
+  // When
+  await page.getByRole('button', { name: `Delete ${BORDEAUX.name}` }).click();
+
+  // Then
+  await expect(page.getByRole('dialog', { name: `Delete ${BORDEAUX.name}?` })).toBeVisible();
+  expect(backend.cellarDeletion.executions).toBe(0);
+});
+
+test('the confirmation of a deletion says what is lost', async ({ page, goto }) => {
+  // Given
+  await goto('/cellars', { waitUntil: 'hydration' });
+
+  // When
+  await page.getByRole('button', { name: `Delete ${BORDEAUX.name}` }).click();
+
+  // Then
+  await expect(page.getByRole('dialog')).toHaveAccessibleDescription('The cellar is deleted for good.');
+});
+
+test('a cancelled deletion keeps the cellar', async ({ page, goto }) => {
+  // Given
+  await goto('/cellars', { waitUntil: 'hydration' });
+  await page.getByRole('button', { name: `Delete ${BORDEAUX.name}` }).click();
+
+  // When
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+
+  // Then
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByText(BORDEAUX.name)).toBeVisible();
+  expect(backend.cellarDeletion.executions).toBe(0);
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the confirmation of a deletion is accessible in ${colorScheme}`, async ({ page, goto }) => {
+    // Given
+    await page.emulateMedia({ colorScheme });
+    await goto('/cellars', { waitUntil: 'hydration' });
+
+    // When
+    await page.getByRole('button', { name: `Delete ${BORDEAUX.name}` }).click();
+
+    // Then
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expectAccessible(page);
+  });
+}
+
+test('a member with no cellar is told so', async ({ page, goto, fakeBackend }) => {
+  // Given
+  fakeBackend.use(http.get('/drinkit/api/cellars', () => HttpResponse.json({ cellars: [] })));
+
+  // When
+  await goto('/cellars', { waitUntil: 'hydration' });
+
+  // Then
+  await expect(page.getByText('No cellar yet.')).toBeVisible();
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the cellars page with no cellar is accessible in ${colorScheme}`, async ({ page, goto, fakeBackend }) => {
+    // Given
+    fakeBackend.use(http.get('/drinkit/api/cellars', () => HttpResponse.json({ cellars: [] })));
+    await page.emulateMedia({ colorScheme });
+
+    // When
+    await goto('/cellars', { waitUntil: 'hydration' });
+
+    // Then
+    await expectAccessible(page);
+  });
+}
 
 test('after sign-out, the back button shows no cellar', async ({ page, goto }) => {
   // Given
@@ -51,8 +129,10 @@ test('a double click on delete deletes the cellar once, with no error', async ({
   // Given
   await goto('/cellars', { waitUntil: 'hydration' });
 
+  await page.getByRole('button', { name: `Delete ${BORDEAUX.name}` }).click();
+
   // When
-  await page.getByRole('button', { name: `Delete ${BORDEAUX.name}` }).dblclick();
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).dblclick();
 
   // Then
   await expect(page.getByText(BORDEAUX.name)).toHaveCount(0);
@@ -67,12 +147,11 @@ test.describe('with an answer lost on the way back', () => {
     // Given
     backend.cellarDeletion.loseNextAnswer();
     await goto('/cellars', { waitUntil: 'hydration' });
-    const deleteBordeaux = page.getByRole('button', { name: `Delete ${BORDEAUX.name}` });
-    await deleteBordeaux.click();
+    await deleteBordeaux(page);
     await expect(page.getByRole('alert')).toBeVisible();
 
     // When
-    await deleteBordeaux.click();
+    await deleteBordeaux(page);
 
     // Then
     await expect(page.getByText(BORDEAUX.name)).toHaveCount(0);
@@ -124,6 +203,12 @@ test.describe('with a sign-out that fails', () => {
     await expectAccessible(page);
   });
 });
+
+/** Deletes the Bordeaux cellar and confirms it. */
+async function deleteBordeaux(page: Page): Promise<void> {
+  await page.getByRole('button', { name: `Delete ${BORDEAUX.name}` }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
+}
 
 test.describe('with a backend that refuses the cellars during the server render', () => {
   // The browser reports the status of the page it was served

@@ -4,24 +4,38 @@
       v-for="cellar in cellars"
       :key="cellar.id"
     >
-      {{ t('cellars.item', { cellarName: cellar.name, city: cellar.location.city }) }}
-      <button
-        type="button"
-        :aria-label="t('cellars.deleteLabel', { cellarName: cellar.name })"
-        :disabled="deleting"
-        @click="emit('delete', cellar.id)"
-      >
-        {{ t('cellars.delete') }}
-      </button>
+      <DkListRow>
+        <template #title>
+          {{ cellar.name }}
+        </template>
+        <template #meta>
+          {{ cellar.location.city }}
+        </template>
+        <template #action>
+          <ConfirmButton
+            :label="t('cellars.delete')"
+            :accessible-name="t('cellars.deleteLabel', { cellarName: cellar.name })"
+            :title="t('cellars.deleteTitle', { cellarName: cellar.name })"
+            :description="t('cellars.deleteDescription')"
+            :cancel-label="t('cellars.cancel')"
+            :disabled="deleting"
+            @confirm="emit('delete', cellar.id)"
+          />
+        </template>
+      </DkListRow>
     </li>
   </ul>
-  <p v-else>
-    {{ t('cellars.empty') }}
-  </p>
+  <UEmpty
+    v-else
+    icon="i-lucide-warehouse"
+    :title="t('cellars.empty')"
+  />
 </template>
 
 <script setup lang="ts">
+  import { DkListRow, UEmpty } from '#components';
   import { useTranslate } from '@drinkit/i18n-starter/translate';
+  import ConfirmButton from './ConfirmButton.vue';
   import type { CellarResponse } from '#api';
 
   defineProps<{ cellars: CellarResponse[]; deleting: boolean }>();

@@ -1,48 +1,64 @@
 <template>
-  <main>
-    <h1>{{ t('passkeys.title') }}</h1>
+  <UContainer
+    as="main"
+    class="grid max-w-2xl gap-4 pb-8"
+  >
+    <UPageHeader :title="t('passkeys.title')" />
     <ul v-if="passkeys?.length">
       <li
         v-for="passkey in passkeys"
         :key="passkey.id"
       >
-        {{ passkey.label }}
-        <span>{{ t('passkeys.item', { created: dateOf(passkey.created), lastUsed: dateOf(passkey.lastUsed) }) }}</span>
-        <button
-          type="button"
-          :aria-label="t('passkeys.removeLabel', { label: passkey.label })"
-          :disabled="pending"
-          @click="remove(passkey.id)"
-        >
-          {{ t('passkeys.remove') }}
-        </button>
+        <DkListRow>
+          <template #title>
+            {{ passkey.label }}
+          </template>
+          <template #meta>
+            {{ t('passkeys.item', { created: dateOf(passkey.created), lastUsed: dateOf(passkey.lastUsed) }) }}
+          </template>
+          <template #action>
+            <ConfirmButton
+              :label="t('passkeys.remove')"
+              :accessible-name="t('passkeys.removeLabel', { label: passkey.label })"
+              :title="t('passkeys.removeTitle', { label: passkey.label })"
+              :description="t('passkeys.removeDescription')"
+              :cancel-label="t('passkeys.cancel')"
+              :disabled="pending"
+              @confirm="remove(passkey.id)"
+            />
+          </template>
+        </DkListRow>
       </li>
     </ul>
-    <p v-else>
-      {{ t('passkeys.empty') }}
-    </p>
-    <button
+    <UEmpty
+      v-else
+      icon="i-lucide-key-round"
+      :title="t('passkeys.empty')"
+    />
+    <UButton
       v-if="canCreate"
       type="button"
+      icon="i-lucide-plus"
+      class="justify-self-start"
+      :label="t('passkeys.add')"
       @click="create"
-    >
-      {{ t('passkeys.add') }}
-    </button>
-    <p
+    />
+    <ProblemAlert
       v-if="problem"
-      role="alert"
-    >
-      {{ problem }}
-    </p>
-  </main>
+      :problem="problem"
+    />
+  </UContainer>
 </template>
 
 <script setup lang="ts">
   import { onMounted, ref } from 'vue';
   import { useSeoMeta } from '#app';
+  import { DkListRow, UButton, UContainer, UEmpty, UPageHeader } from '#components';
   import { definePageMeta } from '#imports';
   import { useTranslate } from '@drinkit/i18n-starter/translate';
   import { usePasskeys } from '@drinkit/security-starter/use-passkeys';
+  import ConfirmButton from '../components/ConfirmButton.vue';
+  import ProblemAlert from '../components/ProblemAlert.vue';
   import { usePasskeyCreation } from '../composables/usePasskeyCreation';
   import { usePasskeyList } from '../composables/usePasskeyList';
   import { usePasskeyRemoval } from '../composables/usePasskeyRemoval';

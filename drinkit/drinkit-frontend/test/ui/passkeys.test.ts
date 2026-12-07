@@ -69,6 +69,35 @@ test.describe('on the My passkeys page', () => {
     await expectAccessible(page);
   });
 
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`the page with a passkey is accessible in ${colorScheme}`, async ({ page, goto, context, fakeBackend, baseURL }) => {
+      // Given
+      await cellarBackend(fakeBackend).openSession(context, baseURL, member());
+      await page.emulateMedia({ colorScheme });
+      await goto('/passkeys', { waitUntil: 'hydration' });
+
+      // When
+      await page.getByRole('button', { name: 'Add a passkey' }).click();
+
+      // Then
+      await expect(page.getByRole('button', { name: /^Remove Passkey of / })).toBeVisible();
+      await expectAccessible(page);
+    });
+  }
+
+  test('the confirmation of a removal says what is lost', async ({ page, goto, context, fakeBackend, baseURL }) => {
+    // Given
+    await cellarBackend(fakeBackend).openSession(context, baseURL, member());
+    await goto('/passkeys', { waitUntil: 'hydration' });
+    await page.getByRole('button', { name: 'Add a passkey' }).click();
+
+    // When
+    await page.getByRole('button', { name: /^Remove Passkey of / }).click();
+
+    // Then
+    await expect(page.getByRole('dialog')).toHaveAccessibleDescription('It no longer signs you in, on any device.');
+  });
+
   test.describe('with a removed passkey', () => {
     test.use({ ignoredConsoleErrors: [/status of 401/] });
 
@@ -78,6 +107,7 @@ test.describe('on the My passkeys page', () => {
       await goto('/passkeys', { waitUntil: 'hydration' });
       await page.getByRole('button', { name: 'Add a passkey' }).click();
       await page.getByRole('button', { name: /^Remove Passkey of / }).click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Remove' }).click();
       await expect(page.getByText('You have no passkey yet.')).toBeVisible();
       await context.clearCookies();
       await goto('/sign-in', { waitUntil: 'hydration' });
