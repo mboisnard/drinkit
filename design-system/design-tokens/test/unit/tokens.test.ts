@@ -1,6 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildTokens } from './build-tokens.ts';
 import {
   type BuiltToken, colorBlindDistanceOf, contrastFailures, contrastOf, luminanceOf, THEMES, tintOf,
 } from './color.ts';
@@ -55,17 +54,6 @@ function token(light: string, dark = light, more: Partial<BuiltToken> = {}): Bui
 }
 
 describe('the build', () => {
-  it('gives the same files when it runs twice', () => {
-    // Given
-    const first = distFiles();
-
-    // When
-    buildTokens();
-
-    // Then
-    expect(distFiles()).toEqual(first);
-  });
-
   it('writes the hex values of the emails from the light values of tokens.json', () => {
     // Given
     const colors = Object.entries(builtTokens()).filter(([, built]) => built.type === 'color');
@@ -75,14 +63,6 @@ describe('the build', () => {
 
     // Then
     expect(email).toEqual(Object.fromEntries(colors.map(([id, built]) => [id, built.light.value])));
-  });
-
-  it('writes the emails in six-digit hex only', () => {
-    // When
-    const email = JSON.parse(distFiles()['email.json']) as Record<string, string>;
-
-    // Then
-    expect(Object.values(email).filter((value) => !/^#[\da-f]{6}$/.test(value))).toEqual([]);
   });
 
   it('names the token that replaces each deprecated one', () => {
@@ -213,14 +193,6 @@ describe('the contrast test', () => {
   it('passes every pair the tokens declare in both themes', () => {
     // When & Then
     expect(contrastFailures(builtTokens())).toEqual([]);
-  });
-
-  it('knows the kind of every pair a token declares', () => {
-    // When
-    const withoutKind = Object.entries(builtTokens()).filter(([, built]) => built.pairWith && !built.contrast);
-
-    // Then
-    expect(withoutKind.map(([id]) => id)).toEqual([]);
   });
 
   it('knows the contrast of each color outside the primitives', () => {

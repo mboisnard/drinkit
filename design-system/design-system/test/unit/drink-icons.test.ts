@@ -58,7 +58,7 @@ describe('the drink icons', () => {
   it('give each drink family its glass and its tint', () => {
     // When
     const missing = drinkFamilies.filter((family) => !(family in icons())
-      || !TINTS.includes(`.dk-fam-${family} {\n  --dk-icon-accent: var(--drink-${family});`));
+      || !new RegExp(String.raw`\.dk-fam-${family}\s*\{[^}]*--dk-icon-accent:\s*var\(--drink-${family}\)`).test(TINTS));
 
     // Then
     expect(missing).toEqual([]);

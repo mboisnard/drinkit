@@ -14,7 +14,7 @@
     "build": "tz build",
     "lint": "eslint --max-warnings 0 .",
     "lint:fix": "eslint --fix --max-warnings 0 .",
-    "test": "vitest run",
+    "test": "tz build --quiet && vitest run",
     "typecheck": "tsc",
     "postinstall": "tz build --quiet"
   },
