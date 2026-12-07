@@ -24,10 +24,10 @@ export type DrinkType = typeof drinkTypes[number];
 /** Where a bottle stands in its drinking window, named as its token `dk.status.<phase>`: its word always goes with this
  * color of Nuxt UI and this icon */
 export const drinkingWindowPhases = {
-  'keep': { color: 'neutral', icon: 'i-lucide-lock' },
+  'keep': { color: 'info', icon: 'i-lucide-lock' },
   'drink': { color: 'success', icon: 'i-lucide-check' },
-  'peak': { color: 'warning', icon: 'i-lucide-star' },
-  'drink-soon': { color: 'error', icon: 'i-lucide-hourglass' },
+  'peak': { color: 'primary', icon: 'i-lucide-star' },
+  'drink-soon': { color: 'warning', icon: 'i-lucide-hourglass' },
 } as const satisfies Record<string, { color: Color; icon: string }>;
 export type DrinkingWindowPhase = keyof typeof drinkingWindowPhases;
 
@@ -52,12 +52,8 @@ export function drinkingWindowPhaseOf(window: DrinkingWindow, year: number): Dri
 }
 
 /** What is left of one bottle */
-export const bottleStates = {
-  sealed: { color: 'neutral' },
-  opened: { color: 'info' },
-  finished: { color: 'neutral' },
-} as const satisfies Record<string, { color: Color }>;
-export type BottleState = keyof typeof bottleStates;
+export const bottleStates = ['sealed', 'opened', 'finished'] as const;
+export type BottleState = typeof bottleStates[number];
 
 /** The named sizes of a bottle of wine, in litres, from the vial to the Melchizedek */
 export const bottleFormats = {

@@ -1,7 +1,9 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import tokens from '@drinkit/design-tokens/tokens.json' with { type: 'json' };
-import { drinkFamilies, drinkingWindowPhaseOf, drinkTypes, reactions } from '../../app/config/vocabulary.ts';
+import { drinkFamilies, drinkingWindowPhaseOf, drinkingWindowPhases, drinkTypes, reactions } from '../../app/config/vocabulary.ts';
+
+const SEMANTIC = readFileSync(new URL(import.meta.resolve('@drinkit/design-tokens/semantic.css')), 'utf8');
 
 describe('the vocabulary of the design system', () => {
   it('names the drink families of the tokens', () => {
@@ -10,6 +12,15 @@ describe('the vocabulary of the design system', () => {
 
     // Then
     expect(drinkFamilies.toSorted()).toEqual(families.toSorted());
+  });
+
+  it('colors the word of each drinking phase as its status token', () => {
+    // When
+    const colors = Object.keys(drinkingWindowPhases)
+      .map((phase) => new RegExp(String.raw`--dk-status-${phase}: var\(--ui-(?<color>\w+)\)`).exec(SEMANTIC)?.groups?.color);
+
+    // Then
+    expect(Object.values(drinkingWindowPhases).map((phase) => phase.color)).toEqual(colors);
   });
 
   it('draws each reaction with its icon', () => {
