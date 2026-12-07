@@ -262,7 +262,7 @@ export const tempierRose = {
   abv: 13.5,
   quantity: 3,
   window: { from: 2024, peakFrom: 2025, peakTo: 2027, to: 2029 },
-  price: { paid: 32, paidOn: '2024-06-15' },
+  price: { paid: 32, paidOn: '2024-06-15', quote: 29, quotedOn: '2026-11-02', source: 'Wine-Searcher' },
   rating: { community: 4.1, reviews: 300 },
   characteristics: { abv: 13.5 },
   taste: [{ axis: 'acidity', bottle: 62 }],
@@ -296,3 +296,5 @@ export const cocktails = [
   { name: 'Kir Royal', missing: [], strength: 12 },
   { name: 'Mai Tai', missing: ['Orgeat syrup'], strength: 24 },
 ] satisfies Cocktail[];
+
+/** What a scan read on a label: each field with how sure the reading is, from 0 to 1 */
