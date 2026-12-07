@@ -1,11 +1,55 @@
-import { watchEffect } from 'vue';
+import { ref, watchEffect } from 'vue';
 import { useColorMode } from '#imports';
 import UApp from '@nuxt/ui/components/App.vue';
 import type { Preview } from '@storybook-vue/nuxt';
+import { UPDATE_GLOBALS } from 'storybook/internal/core-events';
+import { addons } from 'storybook/preview-api';
 import nuxtUiMeta from 'virtual:nuxt-ui-meta';
 import { nuxtUiArgTypes } from './nuxt-ui-docs.ts';
 
 type ArgTypesEnhancer = NonNullable<Preview['argTypesEnhancers']>[number];
+
+function themeIn(search: string): string | undefined {
+  return /theme:(\w+)/.exec(new URLSearchParams(search).get('globals') ?? '')?.[1];
+}
+
+// An attribute set to undefined holds the text "undefined": only a theme the URL or a change names is kept
+function keepDocsTheme(theme: string | undefined): void {
+  if (theme) {
+    document.documentElement.dataset.docsTheme = theme;
+  }
+}
+
+/**
+ * A page of documentation draws each story in a frame of its own, which the toolbar never reaches and which the page
+ * draws again at each change: the page keeps its theme on its root, and a story in one of its frames follows it.
+ */
+function docsPageTheme() {
+  const theme = ref<string>();
+
+  if (new URLSearchParams(location.search).get('viewMode') === 'docs') {
+    keepDocsTheme(themeIn(location.search));
+    addons.getChannel().on(UPDATE_GLOBALS, ({ globals }: { globals: { theme?: string } }) => {
+      keepDocsTheme(globals.theme);
+    });
+
+    return theme;
+  }
+
+  try {
+    const page = window.parent.document.documentElement;
+    theme.value = page.dataset.docsTheme;
+    new MutationObserver(() => {
+      theme.value = page.dataset.docsTheme;
+    }).observe(page, { attributeFilter: ['data-docs-theme'] });
+  } catch {
+    // A parent of another origin, such as the runner of the tests: no page of documentation around
+  }
+
+  return theme;
+}
+
+const docsTheme = docsPageTheme();
 
 /**
  * The compiled components of Nuxt UI keep neither their types nor their comments: their rows come from their types.
@@ -60,7 +104,7 @@ export default {
       setup() {
         const colorMode = useColorMode();
         watchEffect(() => {
-          colorMode.preference = context.globals.theme as string;
+          colorMode.preference = docsTheme.value ?? context.globals.theme as string;
         });
       },
       template: '<UApp :toaster="null"><story /></UApp>',
