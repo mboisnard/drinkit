@@ -9,6 +9,18 @@ export const drinkFamilies = [
 ] as const;
 export type DrinkFamily = typeof drinkFamilies[number];
 
+/** The types of drink drawn by an icon `i-drinkit-<type>`: the glass of their family with the mark of the type */
+export const drinkTypes = [
+  'absinthe', 'agricole-rum', 'amaro', 'amber-rum', 'anise', 'aquavit', 'armagnac', 'baijiu', 'benedictine', 'bitter',
+  'blended-whisky', 'blonde-beer', 'bourbon', 'calvados', 'champagne', 'chartreuse', 'chouchen', 'cider', 'clairet',
+  'coffee-liqueur', 'cognac', 'cream-liqueur', 'cremant', 'fruit-brandy', 'fruit-liqueur', 'genepi', 'gin', 'highball',
+  'ipa', 'liqueur', 'madeira', 'marc-grappa', 'martini', 'mead', 'mezcal', 'muscat', 'nut-liqueur', 'old-fashioned',
+  'orange-liqueur', 'orange-wine', 'perry', 'pet-nat', 'port', 'prosecco', 'ready-to-drink', 'red-wine', 'rose-wine',
+  'sake', 'sherry', 'single-malt', 'soju', 'spritz', 'stout', 'sweet-wine', 'tequila', 'vodka', 'wheat-beer',
+  'white-rum', 'white-wine', 'wine-aperitif',
+] as const;
+export type DrinkType = typeof drinkTypes[number];
+
 /** Where a bottle stands in its drinking window, named as its token `dk.status.<phase>`: its word always goes with this
  * color of Nuxt UI and this icon */
 export const drinkingWindowPhases = {
@@ -18,6 +30,26 @@ export const drinkingWindowPhases = {
   'drink-soon': { color: 'error', icon: 'i-lucide-hourglass' },
 } as const satisfies Record<string, { color: Color; icon: string }>;
 export type DrinkingWindowPhase = keyof typeof drinkingWindowPhases;
+
+/** The years a bottle is drunk in: from its opening, through its peak, until its end */
+export interface DrinkingWindow {
+  from: number;
+  peakFrom: number;
+  peakTo: number;
+  to: number;
+}
+
+/** The phase of a year in a window: past its end, a bottle is still to drink soon rather than lost */
+export function drinkingWindowPhaseOf(window: DrinkingWindow, year: number): DrinkingWindowPhase {
+  if (year < window.from) {
+    return 'keep';
+  }
+  if (year < window.peakFrom) {
+    return 'drink';
+  }
+
+  return year <= window.peakTo ? 'peak' : 'drink-soon';
+}
 
 /** What is left of one bottle */
 export const bottleStates = {

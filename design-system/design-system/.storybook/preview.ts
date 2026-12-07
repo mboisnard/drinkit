@@ -25,7 +25,11 @@ export default {
   parameters: {
     options: {
       storySort: {
-        order: ['Introduction', 'Guidelines', 'Foundations', 'Nuxt UI', ['Actions', 'Forms', 'Navigation', 'Feedback', 'Display', 'Overlays']],
+        order: [
+          'Introduction', 'Guidelines', 'Foundations', 'DrinkIt',
+          ['Identity', 'Characteristics and taste', 'Time and value', 'Cellar', 'Scan and AI', 'Search and media', 'Cooking and alerts'],
+          'Nuxt UI', ['Actions', 'Forms', 'Navigation', 'Feedback', 'Display', 'Overlays'],
+        ],
       },
     },
     // Each story of a page of documentation in its own frame: the framework gives each story its Nuxt app, but a plugin

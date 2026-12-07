@@ -55,3 +55,22 @@ export type ScaleKind = keyof typeof scales;
 
 /** A step of a scale, named by its kind and its key, such as `dosage.brut` */
 export type ScaleStep = { [Kind in ScaleKind]: `${Kind}.${typeof scales[Kind]['steps'][number]['key']}` }[ScaleKind];
+
+// A scale without steps, such as the ABV, is drawn in tenths of its max
+const TENTHS = 10;
+
+/** The segments a gauge of this scale draws: one per step */
+export function segmentsOf(kind: ScaleKind): number {
+  return scales[kind].steps.length || TENTHS;
+}
+
+/** The segment a value falls in, from 0: a value under the first threshold sits on the first step */
+export function segmentOf(kind: ScaleKind, value: number): number {
+  const { steps, max = 0 } = scales[kind] as Scale;
+
+  if (!steps.length) {
+    return Math.min(TENTHS - 1, Math.max(0, Math.ceil((value / max) * TENTHS) - 1));
+  }
+
+  return Math.max(0, steps.findLastIndex((step) => value >= step.from));
+}

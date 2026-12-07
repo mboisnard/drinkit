@@ -51,6 +51,18 @@ records why.
   `@drinkit/design-system/use-density` gives the Dk components below a page its density, `regular` on a phone or
   `compact` in a dense desktop list.
 
+## Dk components
+
+`app/components/` holds the `Dk` components, which Nuxt registers for an app that extends the layer. The `DrinkIt`
+section of Storybook lists them, each with what it is for. A component has a folder of its own: its `.vue`, its story
+and its props type in `types.ts`, apart from the `.vue`, which the type-aware lint of a story cannot read. Nuxt
+registers only the `.vue`.
+
+Each one draws a datum of the domain. It composes components of Nuxt UI, such as `UBadge` or `UPopover`, but never
+wraps one under a name of its own, as a `DkBadge` would. It takes its texts as props or slots, and a gauge, such as a
+scale or a timeline, is an image named by a sentence the app gives. The logic it shares with the app, such as
+`segmentOf` or `drinkingWindowPhaseOf`, lives in `app/config/`, tested as functions.
+
 ## Usage
 
 An app lists `@drinkit/design-system` in its `dependencies` as `workspace:*` and in the `extends` of its
@@ -66,6 +78,8 @@ light or dark color mode and the mobile and desktop viewports. It reads like the
 - **Introduction** and **Guidelines**, two MDX pages of `app/stories/`: what the layer is, and which component answers
   which need.
 - **Foundations**: the colors, read from `tokens.json` with what each one is for, and the drink icons.
+- **DrinkIt**, by kind, in the order of `.storybook/preview.ts`: a page per `Dk` component, with what it is for, its
+  props table read from its types, and a story per state, light and dark.
 - **Nuxt UI**, by kind, Actions, Forms, Navigation, Feedback, Display and Overlays: a page per component of Nuxt UI,
   themed by the tokens, from `addon-docs`, with what it is for in DrinkIt, its playground, its props table and a
   story per facet, variants, colors, sizes or states, each with its code, and a link to its page on ui.nuxt.com. The
