@@ -1,6 +1,7 @@
 // The data of every story, until the bottle API exists: its shape stays out of the API contract, which gets its own
 import type { TrendPoint } from '../config/gauges.ts';
 import type { ScaleKind } from '../config/scales.ts';
+import type { AromaGroup, FoodGroup, PairingStrength } from '../config/taste.ts';
 import type { BottleFormat, DrinkFamily, DrinkingWindow, DrinkType } from '../config/vocabulary.ts';
 
 export interface Price {
@@ -362,3 +363,60 @@ export const pontetCanetQuotes = [
 export const laubadeXoQuotes = [
   { at: '2023', value: 95 }, { at: '2024', value: 93 }, { at: '2025', value: 90 }, { at: '2026', value: 89 },
 ] satisfies TrendPoint[];
+
+export interface RecipeStep {
+  text: string;
+  /** Written as the app says it, such as 30 s */
+  duration?: string;
+}
+
+export interface Dish {
+  id: string;
+  name: string;
+  food: FoodGroup;
+  strength: PairingStrength;
+}
+
+/** The group of each aroma the bottles of the fixture name, whose pictogram it takes */
+export const aromaGroupOf: Record<string, AromaGroup> = {
+  'blackcurrant': 'black-fruit',
+  'cedar': 'woody',
+  'graphite': 'mineral',
+  'tobacco': 'tobacco-leather',
+  'violet': 'floral',
+  'peat smoke': 'smoky',
+  'iodine': 'iodine',
+  'dried fruit': 'dried-fruit',
+  'juniper': 'herbaceous',
+  'lingonberry': 'red-fruit',
+  'brioche': 'yeast',
+  'lemon': 'citrus',
+  'almond': 'dried-fruit',
+};
+
+export const oldFashionedSteps: RecipeStep[] = [
+  { text: 'Pour the sugar and the bitters into the glass.', duration: '10 s' },
+  { text: 'Add a dash of water and stir until the sugar dissolves.', duration: '30 s' },
+  { text: 'Add the bourbon and one large ice cube.', duration: '15 s' },
+  { text: 'Stir, then twist an orange zest over the glass.' },
+];
+
+/** The dishes that go with the reference bottle, in no order */
+export const pontetCanetDishes: Dish[] = [
+  { id: 'cheese', name: 'Aged Comté', food: 'cheese', strength: 'strong' },
+  { id: 'lamb', name: 'Roast lamb', food: 'red-meat', strength: 'clear' },
+  { id: 'mushrooms', name: 'Mushroom risotto', food: 'vegetarian', strength: 'subtle' },
+];
+
+/** The bottles of the cellar that go with roast lamb */
+export const lambBottles: Array<{ bottle: Bottle; strength: PairingStrength }> = [
+  { bottle: lagavulin16, strength: 'subtle' },
+  { bottle: pontetCanet, strength: 'clear' },
+];
+
+/** The cocktails the gin of the fixture makes possible */
+export const ginCocktails: Array<Pick<Cocktail, 'name'>> = [
+  { name: 'Negroni' }, { name: 'Gin Tonic' }, { name: 'Martini' }, { name: 'Gimlet' },
+];
+
+export const ginBottle = monkey47;
