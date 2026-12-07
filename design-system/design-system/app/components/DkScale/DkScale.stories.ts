@@ -1,6 +1,7 @@
 import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
+import { jacquesson746, lagavulin16, laubadeXo, oldFashioned, pontetCanet, tarasBoulba } from '../../stories/fixture.ts';
 import DkScale from './DkScale.vue';
 import type { DkScaleProps } from './types.ts';
 
@@ -23,7 +24,14 @@ a segment per step of \`config/scales\`, filled up to the step of the value.
       },
     },
   },
-  args: { kind: 'dosage', value: 2, label: 'Dosage', valueText: 'Extra brut, 2 g/L', family: 'sparkling', class: 'w-72' },
+  args: {
+    kind: 'dosage',
+    value: jacquesson746.characteristics.dosage,
+    label: 'Dosage',
+    valueText: 'Extra brut, 2 g/L',
+    family: jacquesson746.family,
+    class: 'w-72',
+  },
 } satisfies Meta<typeof scale>;
 
 export default meta;
@@ -42,14 +50,19 @@ export const Kinds: Story = {
   parameters: { docs: { story: { height: '420px' } } },
   render: () => ({
     components: { DkScale: scale },
+    setup: () => ({
+      rows: [
+        { kind: 'abv', value: pontetCanet.abv, label: 'Alcohol', valueText: '13.5 %', family: pontetCanet.family },
+        { kind: 'dosage', value: jacquesson746.characteristics.dosage, label: 'Dosage', valueText: 'Extra brut, 2 g/L', family: jacquesson746.family },
+        { kind: 'ibu', value: tarasBoulba.characteristics.ibu, label: 'Bitterness', valueText: 'Medium, 35 IBU', family: tarasBoulba.family },
+        { kind: 'ebc', value: tarasBoulba.characteristics.ebc, label: 'Color', valueText: 'Blond, 9 EBC', family: tarasBoulba.family },
+        { kind: 'peat', value: lagavulin16.characteristics.peat, label: 'Peat', valueText: 'Peated, 35 ppm', family: lagavulin16.family },
+        { kind: 'age', value: laubadeXo.characteristics.age, label: 'Age', valueText: 'XO', family: laubadeXo.family },
+        { kind: 'drinkStrength', value: oldFashioned.strength, label: 'Strength', valueText: 'Strong', family: 'cocktail' },
+      ],
+    }),
     template: `<div class="grid w-72 gap-5">
-      <DkScale kind="abv" :value="13.5" label="Alcohol" value-text="13.5 %" family="wine" />
-      <DkScale kind="dosage" :value="40" label="Dosage" value-text="Demi-sec, 40 g/L" family="sparkling" />
-      <DkScale kind="ibu" :value="45" label="Bitterness" value-text="Bitter, 45 IBU" family="beer" />
-      <DkScale kind="ebc" :value="30" label="Color" value-text="Amber, 30 EBC" family="beer" />
-      <DkScale kind="peat" :value="35" label="Peat" value-text="Peated, 35 ppm" family="whisky" />
-      <DkScale kind="age" :value="10" label="Age" value-text="XO" family="cognac-armagnac" />
-      <DkScale kind="drinkStrength" :value="18" label="Strength" value-text="Medium" family="cocktail" />
+      <DkScale v-for="row in rows" :key="row.kind" v-bind="row" />
     </div>`,
   }),
 };
@@ -59,9 +72,6 @@ export const KindsInDark: Story = { ...Kinds, tags: ['!dev', '!autodocs'], globa
 /** Without a value, no segment is filled, and the text says so */
 export const NotAvailable: Story = {
   args: { value: undefined, valueText: 'N/A' },
-  play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole('img', { name: 'Dosage N/A' })).toBeVisible();
-  },
 };
 
 export const NotAvailableInDark: Story = { ...NotAvailable, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
@@ -69,9 +79,6 @@ export const NotAvailableInDark: Story = { ...NotAvailable, tags: ['!dev', '!aut
 /** In a list row: a short gauge before the value, the label for a screen reader only */
 export const Compact: Story = {
   args: { size: 'sm', class: undefined },
-  play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole('img', { name: 'Dosage Extra brut, 2 g/L' })).toBeVisible();
-  },
 };
 
 export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

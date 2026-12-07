@@ -1,0 +1,298 @@
+// The data of every story, until the bottle API exists: its shape stays out of the API contract, which gets its own
+import type { ScaleKind } from '../config/scales.ts';
+import type { BottleFormat, DrinkFamily, DrinkingWindow, DrinkType } from '../config/vocabulary.ts';
+
+export interface Price {
+  /** What one bottle cost, in euros */
+  paid: number;
+  paidOn: string;
+  /** What one bottle is worth today, unknown for a bottle no market quotes */
+  quote?: number;
+  quotedOn?: string;
+  source?: string;
+}
+
+export interface Rating {
+  /** Out of 5, as every rating of DrinkIt */
+  mine?: number;
+  community?: number;
+  reviews: number;
+}
+
+/** One line of a taste profile, out of 100: the bottle, the user's own taste and the range of the community */
+export interface TasteLine {
+  axis: 'body' | 'tannin' | 'sweetness' | 'acidity' | 'peat' | 'smoke' | 'wood' | 'bitterness';
+  bottle: number;
+  mine?: number;
+  community?: { from: number; to: number };
+}
+
+export interface Bottle {
+  id: string;
+  name: string;
+  producer: string;
+  family: DrinkFamily;
+  type: DrinkType;
+  region: string;
+  appellation?: string;
+  /** Absent for a blend of years, such as a non-vintage champagne */
+  vintage?: number;
+  format: BottleFormat;
+  abv: number;
+  /** How many the user holds, in every cellar */
+  quantity: number;
+  /** Absent for a drink with no window, such as a sealed spirit */
+  window?: DrinkingWindow;
+  price: Price;
+  rating?: Rating;
+  characteristics: Partial<Record<ScaleKind, number>>;
+  taste: TasteLine[];
+  aromas: string[];
+}
+
+export interface Cellar {
+  id: string;
+  name: string;
+  places: string[];
+  bottles: number;
+  /** What its bottles are worth today, in euros */
+  value: number;
+}
+
+export interface Moment {
+  name: string;
+  date: string;
+  place: string;
+  friends: string[];
+  /** Ids of the bottles drunk */
+  bottles: string[];
+  photos: number;
+}
+
+export interface Cocktail {
+  name: string;
+  /** The ingredients the cellar lacks: none, and the cocktail can be made tonight */
+  missing: string[];
+  /** Its strength, in % of alcohol */
+  strength: number;
+}
+
+/** The bottle every story shows first */
+export const pontetCanet = {
+  id: 'pontet-canet-2016',
+  name: 'Château Pontet-Canet',
+  producer: 'Château Pontet-Canet',
+  family: 'wine',
+  type: 'red-wine',
+  region: 'Bordeaux',
+  appellation: 'Pauillac',
+  vintage: 2016,
+  format: 'bottle',
+  abv: 13.5,
+  quantity: 3,
+  window: { from: 2026, peakFrom: 2031, peakTo: 2040, to: 2045 },
+  price: { paid: 118, paidOn: '2019-03-14', quote: 214, quotedOn: '2026-11-02', source: 'Wine-Searcher' },
+  rating: { mine: 4.5, community: 4.4, reviews: 2310 },
+  characteristics: { abv: 13.5 },
+  taste: [
+    { axis: 'body', bottle: 82, mine: 70, community: { from: 72, to: 88 } },
+    { axis: 'tannin', bottle: 74, mine: 60, community: { from: 65, to: 80 } },
+    { axis: 'sweetness', bottle: 5, mine: 10, community: { from: 2, to: 10 } },
+    { axis: 'acidity', bottle: 58, mine: 55, community: { from: 50, to: 66 } },
+  ],
+  aromas: ['blackcurrant', 'cedar', 'graphite', 'tobacco', 'violet'],
+} satisfies Bottle;
+
+export const jacquesson746 = {
+  id: 'jacquesson-746',
+  name: 'Cuvée 746',
+  producer: 'Jacquesson',
+  family: 'sparkling',
+  type: 'champagne',
+  region: 'Champagne',
+  appellation: 'Champagne',
+  format: 'bottle',
+  abv: 12.5,
+  quantity: 2,
+  window: { from: 2024, peakFrom: 2026, peakTo: 2030, to: 2034 },
+  price: { paid: 62, paidOn: '2024-12-02', quote: 68, quotedOn: '2026-11-02', source: 'Wine-Searcher' },
+  rating: { community: 4.3, reviews: 640 },
+  characteristics: { abv: 12.5, dosage: 2 },
+  taste: [{ axis: 'acidity', bottle: 72, community: { from: 64, to: 78 } }],
+  aromas: ['brioche', 'lemon', 'almond'],
+} satisfies Bottle;
+
+export const huetLeMont = {
+  id: 'huet-le-mont-2019',
+  name: 'Le Mont Sec',
+  producer: 'Domaine Huet',
+  family: 'wine',
+  type: 'white-wine',
+  region: 'Loire',
+  appellation: 'Vouvray',
+  vintage: 2019,
+  format: 'bottle',
+  abv: 13,
+  quantity: 4,
+  window: { from: 2023, peakFrom: 2027, peakTo: 2035, to: 2040 },
+  price: { paid: 34, paidOn: '2021-06-20', quote: 41, quotedOn: '2026-11-02', source: 'Wine-Searcher' },
+  rating: { mine: 4, community: 4.2, reviews: 410 },
+  characteristics: { abv: 13 },
+  taste: [{ axis: 'acidity', bottle: 80 }, { axis: 'sweetness', bottle: 8 }],
+  aromas: ['quince', 'honey', 'chalk'],
+} satisfies Bottle;
+
+export const rougeardLeBourg = {
+  id: 'rougeard-le-bourg-2014',
+  name: 'Le Bourg',
+  producer: 'Clos Rougeard',
+  family: 'wine',
+  type: 'red-wine',
+  region: 'Loire',
+  appellation: 'Saumur-Champigny',
+  vintage: 2014,
+  format: 'bottle',
+  abv: 13,
+  quantity: 1,
+  window: { from: 2020, peakFrom: 2022, peakTo: 2026, to: 2028 },
+  price: { paid: 190, paidOn: '2017-10-05', quote: 420, quotedOn: '2026-11-02', source: 'Wine-Searcher' },
+  rating: { community: 4.6, reviews: 180 },
+  characteristics: { abv: 13 },
+  taste: [{ axis: 'body', bottle: 70 }, { axis: 'tannin', bottle: 66 }],
+  aromas: ['raspberry', 'graphite'],
+} satisfies Bottle;
+
+export const lagavulin16 = {
+  id: 'lagavulin-16',
+  name: 'Lagavulin 16 years',
+  producer: 'Lagavulin',
+  family: 'whisky',
+  type: 'single-malt',
+  region: 'Islay',
+  format: 'bottle',
+  abv: 43,
+  quantity: 1,
+  price: { paid: 79, paidOn: '2025-02-11', quote: 85, quotedOn: '2026-11-02', source: 'Whisky Auctioneer' },
+  rating: { mine: 4.5, community: 4.5, reviews: 5120 },
+  characteristics: { abv: 43, peat: 35 },
+  taste: [
+    { axis: 'peat', bottle: 90, mine: 70 },
+    { axis: 'smoke', bottle: 85, mine: 65 },
+    { axis: 'sweetness', bottle: 30, mine: 40 },
+    { axis: 'wood', bottle: 60, mine: 55 },
+  ],
+  aromas: ['peat smoke', 'iodine', 'dried fruit'],
+} satisfies Bottle;
+
+export const jmBlanc = {
+  id: 'jm-blanc-50',
+  name: 'Rhum Blanc 50°',
+  producer: 'J.M',
+  family: 'rum',
+  type: 'agricole-rum',
+  region: 'Martinique',
+  format: 'bottle',
+  abv: 50,
+  quantity: 1,
+  price: { paid: 32, paidOn: '2025-07-30' },
+  characteristics: { abv: 50 },
+  taste: [],
+  aromas: ['sugar cane', 'pepper'],
+} satisfies Bottle;
+
+export const laubadeXo = {
+  id: 'laubade-xo',
+  name: 'XO',
+  producer: 'Château de Laubade',
+  family: 'cognac-armagnac',
+  type: 'armagnac',
+  region: 'Gascony',
+  appellation: 'Bas-Armagnac',
+  format: 'bottle',
+  abv: 40,
+  quantity: 1,
+  price: { paid: 95, paidOn: '2023-12-18' },
+  characteristics: { abv: 40, age: 10 },
+  taste: [{ axis: 'wood', bottle: 70 }],
+  aromas: ['prune', 'vanilla'],
+} satisfies Bottle;
+
+export const monkey47 = {
+  id: 'monkey-47',
+  name: 'Monkey 47',
+  producer: 'Black Forest Distillers',
+  family: 'clear-spirits',
+  type: 'gin',
+  region: 'Black Forest',
+  format: 'demi',
+  abv: 47,
+  quantity: 1,
+  price: { paid: 39, paidOn: '2024-05-04' },
+  characteristics: { abv: 47 },
+  taste: [],
+  aromas: ['juniper', 'lingonberry'],
+} satisfies Bottle;
+
+export const tarasBoulba = {
+  id: 'taras-boulba',
+  name: 'Taras Boulba',
+  producer: 'Brasserie de la Senne',
+  family: 'beer',
+  type: 'blonde-beer',
+  region: 'Brussels',
+  format: 'demi',
+  abv: 4.5,
+  quantity: 4,
+  price: { paid: 3.2, paidOn: '2026-10-08' },
+  characteristics: { abv: 4.5, ibu: 35, ebc: 9 },
+  taste: [{ axis: 'bitterness', bottle: 65 }],
+  aromas: ['hops', 'citrus'],
+} satisfies Bottle;
+
+export const tempierRose = {
+  id: 'tempier-rose-2023',
+  name: 'Bandol rosé',
+  producer: 'Domaine Tempier',
+  family: 'rose',
+  type: 'rose-wine',
+  region: 'Provence',
+  appellation: 'Bandol',
+  vintage: 2023,
+  format: 'bottle',
+  abv: 13.5,
+  quantity: 3,
+  window: { from: 2024, peakFrom: 2025, peakTo: 2027, to: 2029 },
+  price: { paid: 32, paidOn: '2024-06-15' },
+  rating: { community: 4.1, reviews: 300 },
+  characteristics: { abv: 13.5 },
+  taste: [{ axis: 'acidity', bottle: 62 }],
+  aromas: ['peach', 'garrigue'],
+} satisfies Bottle;
+
+export const bottles: Bottle[] = [
+  pontetCanet, jacquesson746, huetLeMont, rougeardLeBourg, lagavulin16, jmBlanc, laubadeXo, monkey47, tarasBoulba,
+  tempierRose,
+];
+
+export const cellars = [
+  { id: 'paris', name: 'Paris', places: ['Vaulted room', 'Pantry'], bottles: 86, value: 9240 },
+  { id: 'south', name: 'South', places: ['Mas'], bottles: 31, value: 3410 },
+] satisfies Cellar[];
+
+export const dinnerAtCamille = {
+  name: 'Dinner at Camille\'s',
+  date: '2026-11-22',
+  place: 'Lyon',
+  friends: ['Camille', 'Hugo', 'Marc'],
+  bottles: ['pontet-canet-2016', 'jacquesson-746'],
+  photos: 6,
+} satisfies Moment;
+
+export const oldFashioned = { name: 'Old Fashioned', missing: [], strength: 32 } satisfies Cocktail;
+
+export const cocktails = [
+  oldFashioned,
+  { name: 'Gin Tonic', missing: [], strength: 10 },
+  { name: 'Kir Royal', missing: [], strength: 12 },
+  { name: 'Mai Tai', missing: ['Orgeat syrup'], strength: 24 },
+] satisfies Cocktail[];

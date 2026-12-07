@@ -13,7 +13,7 @@ function catalogTexts(): Array<[string, string]> {
 }
 
 function storyTexts(): Array<[string, string]> {
-  return globSync('app/**/*.{stories.ts,mdx}', { cwd: fileURLToPath(LAYER) })
+  return globSync(['app/**/*.{stories.ts,mdx}', 'app/stories/fixture.ts'], { cwd: fileURLToPath(LAYER) })
     .map((file): [string, string] => [file, readFileSync(new URL(file, LAYER), 'utf8')]);
 }
 
@@ -30,7 +30,7 @@ describe('the Evin law check', () => {
   });
 });
 
-it('the catalog of the app, the stories and the pages of Storybook hold no word the Evin law forbids', () => {
+it('the catalog of the app, the stories, their fixture and the pages of Storybook hold no word the Evin law forbids', () => {
   // When & Then
   expect(evinLawProblems(Object.fromEntries([...catalogTexts(), ...storyTexts()]))).toEqual([]);
 });
