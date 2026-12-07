@@ -37,6 +37,11 @@ again after a wait, `useTextOverflow` for a text cut by an ellipsis. It never wr
 which would hide their documentation behind ours. `@vueuse/nuxt` is not installed, since its only gain is
 auto-imports.
 
+The design system layer, [ADR 029](./029-build-the-design-system-as-a-tokens-package-and-a-nuxt-layer-over-nuxt-ui.md),
+depends on `@vueuse/core` too, at the same catalog version, rather than extending `utils-starter`: a component of the
+layer takes a function of VueUse, such as `createReusableTemplate` for a block a template shows in two places, and
+the layer keeps no helper of its own for it.
+
 ## Consequences
 
 - A developer looks up a need in one table before writing code, and most needs cost an import.

@@ -1,4 +1,5 @@
 // The data of every story, until the bottle API exists: its shape stays out of the API contract, which gets its own
+import type { TrendPoint } from '../config/gauges.ts';
 import type { ScaleKind } from '../config/scales.ts';
 import type { BottleFormat, DrinkFamily, DrinkingWindow, DrinkType } from '../config/vocabulary.ts';
 
@@ -335,3 +336,29 @@ export const huetLeMontBlurredScan = {
     { id: 'format', value: '75 cl', confidence: 0.91 },
   ],
 } satisfies LabelScan;
+
+export interface Serving {
+  /** In °C */
+  temperature: { min: number; max: number };
+  glass: DrinkType;
+  /** How long it breathes in a decanter, none without it */
+  decantMinutes?: number;
+}
+
+export const pontetCanetServing = {
+  temperature: { min: 16, max: 18 },
+  glass: 'red-wine',
+  decantMinutes: 60,
+} satisfies Serving;
+
+export const jacquesson746Serving = { temperature: { min: 8, max: 10 }, glass: 'champagne' } satisfies Serving;
+
+/** One quote a year since the purchase, in euros */
+export const pontetCanetQuotes = [
+  { at: '2019', value: 118 }, { at: '2020', value: 126 }, { at: '2021', value: 139 }, { at: '2022', value: 158 },
+  { at: '2023', value: 171 }, { at: '2024', value: 186 }, { at: '2025', value: 201 }, { at: '2026', value: 214 },
+] satisfies TrendPoint[];
+
+export const laubadeXoQuotes = [
+  { at: '2023', value: 95 }, { at: '2024', value: 93 }, { at: '2025', value: 90 }, { at: '2026', value: 89 },
+] satisfies TrendPoint[];

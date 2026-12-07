@@ -18,10 +18,10 @@
           <span
             v-if="way && gapText"
             class="inline-flex items-center gap-0.5 self-center text-sm font-medium"
-            :class="WAYS[way].class"
+            :class="trendStyles[way].class"
           >
             <UIcon
-              :name="WAYS[way].icon"
+              :name="trendStyles[way].icon"
               class="size-4"
             />
             {{ gapText }}
@@ -36,6 +36,7 @@
 <script setup lang="ts">
   import { computed } from 'vue';
   import { UIcon } from '#components';
+  import { trendStyles } from '../../config/gauges.ts';
   import type { DkPriceProps } from './types.ts';
 
   const { paid, quote } = defineProps<DkPriceProps>();
@@ -44,12 +45,6 @@
     /** Under the amounts: the gap in words with the source and date of the quote, or the action that estimates it */
     default?: () => unknown;
   }>();
-
-  const WAYS = {
-    up: { icon: 'i-lucide-trending-up', class: 'text-(--dk-gain)' },
-    down: { icon: 'i-lucide-trending-down', class: 'text-(--dk-loss)' },
-    flat: { icon: 'i-lucide-arrow-right', class: 'text-muted' },
-  };
 
   const way = computed(() => {
     if (quote === undefined) {
