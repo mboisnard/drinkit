@@ -100,10 +100,11 @@ It gives:
   `X-Content-Type-Options` and the module's other defaults, and `Cache-Control: no-store` on every page. The rate
   limiter, XSS validator, request size limiter and CORS handler of `nuxt-security` are off: the backend rate limits,
   checks its input and the size of a body, the relay streams the body without holding it, and the app answers its
-  own origin only. Its removal of `console` calls is off too: Vite ignores it. A style that a script adds in the
-  browser, or that the server writes in a `style` attribute, carries no nonce and is refused: the icons of
-  `@nuxt/icon` are drawn in `svg` mode, and a component or library that injects its CSS, such as the Select or
-  ScrollArea of Reka UI, needs the nonce. A page rendered in the browser only, `ssr: false`, or prerendered has none.
+  own origin only. Its removal of `console` calls is off too: Vite ignores it. A `style` element that a script adds in
+  the browser carries no nonce and is refused: the icons of `@nuxt/icon` are drawn in `svg` mode, and a component or
+  library that injects its CSS, such as the ScrollArea of Reka UI, needs the nonce. A `style` attribute, which runs no
+  script, is applied through `style-src-attr 'unsafe-inline'`: the server writes one on an `svg` icon and on the value
+  of a Reka UI Select. A page rendered in the browser only, `ssr: false`, or prerendered has none.
   In development, `style-src` allows `'unsafe-inline'` instead of the nonce: Nuxt DevTools adds its styles without one.
 
 ## Configuration

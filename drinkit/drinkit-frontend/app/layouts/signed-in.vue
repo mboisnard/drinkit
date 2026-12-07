@@ -1,68 +1,79 @@
 <template>
   <div>
-    <header>
-      <NuxtLinkLocale to="/">
-        {{ t('layout.home') }}
-      </NuxtLinkLocale>
-      <span v-if="user?.firstname">{{ user.firstname }}</span>
-      <NuxtLink to="/passkeys">
-        {{ t('layout.passkeys') }}
-      </NuxtLink>
-      <label>
-        {{ t('layout.language') }}
-        <select
-          :value="user?.locale"
-          :disabled="pending"
-          @change="choose(($event.target as HTMLSelectElement).value)"
-        >
-          <option
-            v-for="language in languages"
-            :key="language.code"
-            :value="language.code"
-          >
-            {{ language.name }}
-          </option>
-        </select>
-      </label>
-      <label>
-        {{ t('layout.colorMode') }}
-        <select v-model="colorMode.preference">
-          <option
-            v-for="mode in colorModes"
-            :key="mode.value"
-            :value="mode.value"
-          >
-            {{ mode.name }}
-          </option>
-        </select>
-      </label>
-      <button
-        type="button"
-        @click="signOut"
-      >
-        {{ t('layout.signOut') }}
-      </button>
-    </header>
-    <p
-      v-if="problem"
-      role="alert"
+    <UHeader
+      :title="t('layout.home')"
+      :to="localePath('/')"
+      :ui="{ center: 'gap-3', body: 'grid justify-items-start gap-4' }"
     >
-      {{ problem }}
-    </p>
+      <template #right>
+        <span v-if="user?.firstname">{{ user.firstname }}</span>
+      </template>
+      <!-- The same settings in the bar on a wide screen and in the menu of a narrow one -->
+      <template
+        v-for="place in ['default', 'body']"
+        :key="place"
+        #[place]
+      >
+        <UButton
+          to="/passkeys"
+          color="neutral"
+          variant="ghost"
+          :label="t('layout.passkeys')"
+        />
+        <UFormField
+          :label="t('layout.language')"
+          orientation="horizontal"
+        >
+          <USelect
+            :model-value="user?.locale ?? locale"
+            :items="languages"
+            value-key="code"
+            label-key="name"
+            :disabled="pending"
+            @update:model-value="choose"
+          />
+        </UFormField>
+        <UFormField
+          :label="t('layout.colorMode')"
+          orientation="horizontal"
+        >
+          <USelect
+            v-model="colorMode.preference"
+            :items="colorModes"
+            value-key="value"
+            label-key="name"
+          />
+        </UFormField>
+        <UButton
+          type="button"
+          color="neutral"
+          variant="outline"
+          :label="t('layout.signOut')"
+          @click="signOut"
+        />
+      </template>
+    </UHeader>
+    <ProblemAlert
+      v-if="problem"
+      :problem="problem"
+    />
     <slot />
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed } from 'vue';
-  import { NuxtLink, NuxtLinkLocale } from '#components';
+  import { UButton, UFormField, UHeader, USelect } from '#components';
   import { useColorMode } from '#imports';
   import { useTranslate } from '@drinkit/i18n-starter/translate';
   import { withErrorMessage } from '@drinkit/observability-starter/error-message';
   import { useCurrentUser } from '@drinkit/security-starter/use-current-user';
+  import ProblemAlert from '../components/ProblemAlert.vue';
   import { useLanguageChoice } from '../composables/useLanguageChoice';
+  import { useLocalePath } from '#i18n';
 
-  const { t } = useTranslate();
+  const { t, locale } = useTranslate();
+  const localePath = useLocalePath();
   const { user, signOut: signOutOfBackend } = useCurrentUser();
   const signOut = withErrorMessage(signOutOfBackend, t('layout.signOutFailed'));
   const { pending, problem, languages, choose } = useLanguageChoice();

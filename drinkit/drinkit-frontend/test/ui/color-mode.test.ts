@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, expectAccessible, test } from '@drinkit/test-starter/playwright';
-import { cellarBackend, member } from './cellar-backend.ts';
+import { cellarBackend, member, pick } from './cellar-backend.ts';
 
 const LIGHT = 'var(--color-oak-25)';
 const DARK = 'var(--color-oak-975)';
@@ -19,16 +19,19 @@ test('the color mode script of a page carries the nonce of its response', async 
   expect(script).toContain(`nonce="${nonce ?? 'missing'}"`);
 });
 
-test('the server renders the theme the user chose, so the browser has nothing to correct', async ({ page, context, baseURL }) => {
-  // Given
-  await context.addCookies([{ name: 'nuxt-color-mode', value: 'dark', url: baseURL }]);
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
 
-  // When
-  const response = await page.request.get('/cellars');
+  test('the server renders the theme the user chose, so the browser has nothing to correct', async ({ page, context, baseURL }) => {
+    // Given
+    await context.addCookies([{ name: 'nuxt-color-mode', value: 'dark', url: baseURL }]);
 
-  // Then
-  const theme = /Theme\s*<select[^>]*>([\s\S]*?)<\/select>/.exec(await response.text())?.[1] ?? '';
-  expect(/<option[^>]*value="(\w+)"[^>]*selected/.exec(theme)?.[1]).toBe('dark');
+    // When
+    await page.goto('/cellars');
+
+    // Then
+    await expect(page.getByLabel('Theme')).toHaveText('Dark');
+  });
 });
 
 test('a page on a dark system turns dark through a color mode script the policy does not refuse', async ({ page, goto }) => {
@@ -45,35 +48,35 @@ test('a page on a dark system turns dark through a color mode script the policy 
 test('a user who picks dark keeps it after a reload', async ({ page, goto }) => {
   // Given
   await goto('/cellars', { waitUntil: 'hydration' });
-  await page.getByLabel('Theme').selectOption('Dark');
+  await pick(page, 'Theme', 'Dark');
 
   // When
   await page.reload();
 
   // Then
   await expect(page.locator('body')).toHaveCSS('background-color', await colorOf(page, DARK));
-  await expect(page.getByLabel('Theme')).toHaveValue('dark');
+  await expect(page.getByLabel('Theme')).toHaveText('Dark');
 });
 
 test('a user who picks light keeps it after a reload, on a dark system', async ({ page, goto }) => {
   // Given
   await page.emulateMedia({ colorScheme: 'dark' });
   await goto('/cellars', { waitUntil: 'hydration' });
-  await page.getByLabel('Theme').selectOption('Light');
+  await pick(page, 'Theme', 'Light');
 
   // When
   await page.reload();
 
   // Then
   await expect(page.locator('body')).toHaveCSS('background-color', await colorOf(page, LIGHT));
-  await expect(page.getByLabel('Theme')).toHaveValue('light');
+  await expect(page.getByLabel('Theme')).toHaveText('Light');
 });
 
 test('a user who picks auto follows the system after a reload', async ({ page, goto }) => {
   // Given
   await goto('/cellars', { waitUntil: 'hydration' });
-  await page.getByLabel('Theme').selectOption('Dark');
-  await page.getByLabel('Theme').selectOption('Auto');
+  await pick(page, 'Theme', 'Dark');
+  await pick(page, 'Theme', 'Auto');
   await page.emulateMedia({ colorScheme: 'dark' });
 
   // When
@@ -81,7 +84,7 @@ test('a user who picks auto follows the system after a reload', async ({ page, g
 
   // Then
   await expect(page.locator('body')).toHaveCSS('background-color', await colorOf(page, DARK));
-  await expect(page.getByLabel('Theme')).toHaveValue('system');
+  await expect(page.getByLabel('Theme')).toHaveText('Auto');
 });
 
 test('the themes are named in the language the member picks', async ({ page, goto }) => {
@@ -89,10 +92,11 @@ test('the themes are named in the language the member picks', async ({ page, got
   await goto('/cellars', { waitUntil: 'hydration' });
 
   // When
-  await page.getByLabel('Language').selectOption('fr');
+  await pick(page, 'Language', 'Français');
+  await page.getByLabel('Thème').click();
 
   // Then
-  await expect(page.getByLabel('Thème').getByRole('option')).toHaveText(['Auto', 'Clair', 'Sombre']);
+  await expect(page.getByRole('option')).toHaveText(['Auto', 'Clair', 'Sombre']);
 });
 
 test('a signed-in page stays accessible in dark', async ({ page, goto }) => {

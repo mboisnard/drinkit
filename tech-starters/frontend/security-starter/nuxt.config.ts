@@ -44,6 +44,9 @@ export default defineNuxtConfig({
         'style-src': process.env.NODE_ENV === 'development'
           ? ['\'self\'', '\'unsafe-inline\'']
           : ['\'self\'', '\'nonce-{{nonce}}\''],
+        // The server writes style attributes, such as the empty one of an @nuxt/icon svg or the pointer-events of a
+        // Reka UI Select, which carry no nonce. An attribute runs no script and loads only what default-src allows
+        'style-src-attr': ['\'unsafe-inline\''],
       },
       xFrameOptions: 'DENY',
       // For a year as the backend sends it, where the module gives 180 days: RFC 6797 6.1, OWASP ASVS 5.0 V3.4.1

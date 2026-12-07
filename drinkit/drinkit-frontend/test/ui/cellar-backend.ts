@@ -134,6 +134,12 @@ export async function signInByCode(page: Page, backend: AuthBackendDouble<User>,
   await page.getByRole('button', { name: 'Sign in' }).click();
 }
 
+/** Picks an option of a select of the design system, which the browser does not draw as a native one. */
+export async function pick(page: Page, label: string, option: string): Promise<void> {
+  await page.getByLabel(label).click();
+  await page.getByRole('option', { name: option }).click();
+}
+
 function problem(status: number, title: string): Response {
   return HttpResponse.json({ title, status }, { status, headers: { 'content-type': 'application/problem+json' } });
 }

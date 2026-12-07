@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { expect, expectAccessible, expectSameServerRender, test } from '@drinkit/test-starter/playwright';
-import { CURRENT_USER_PATH, EMAIL, cellarBackend, member } from './cellar-backend.ts';
+import { CURRENT_USER_PATH, EMAIL, cellarBackend, member, pick } from './cellar-backend.ts';
 
 function langOf(html: string): string | undefined {
   return /<html[^>]* lang="([^"]+)"/.exec(html)?.[1];
@@ -118,7 +118,7 @@ test('a member who picks another language reads the pages without a prefix in it
   await goto('/cellars', { waitUntil: 'hydration' });
 
   // When
-  await page.getByLabel('Langue').selectOption('en');
+  await pick(page, 'Langue', 'English');
 
   // Then
   await expect(page.getByRole('heading', { level: 1, name: 'My cellars' })).toBeVisible();

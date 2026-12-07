@@ -5,13 +5,16 @@ test.beforeEach(async ({ context, fakeBackend, baseURL }) => {
   await cellarBackend(fakeBackend).openSession(context, baseURL, { roles: ['ROLE_REGISTRATION_IN_PROGRESS'] });
 });
 
-test('the registration page is accessible', async ({ page, goto }) => {
-  // Given
-  await goto('/registration', { waitUntil: 'hydration' });
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the registration page is accessible in ${colorScheme}`, async ({ page, goto }) => {
+    // Given
+    await page.emulateMedia({ colorScheme });
+    await goto('/registration', { waitUntil: 'hydration' });
 
-  // When & Then
-  await expectAccessible(page);
-});
+    // When & Then
+    await expectAccessible(page);
+  });
+}
 
 test('a user still registering who opens the cellars goes to the registration', async ({ page, goto }) => {
   // When
