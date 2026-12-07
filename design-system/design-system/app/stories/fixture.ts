@@ -298,3 +298,40 @@ export const cocktails = [
 ] satisfies Cocktail[];
 
 /** What a scan read on a label: each field with how sure the reading is, from 0 to 1 */
+
+export interface LabelScan {
+  bottleId: string;
+  fields: Array<{ id: 'producer' | 'vintage' | 'appellation' | 'format'; value?: string; confidence: number }>;
+}
+
+export const pontetCanetScan = {
+  bottleId: pontetCanet.id,
+  fields: [
+    { id: 'producer', value: pontetCanet.producer, confidence: 0.98 },
+    { id: 'vintage', value: String(pontetCanet.vintage), confidence: 0.96 },
+    { id: 'appellation', value: pontetCanet.appellation, confidence: 0.97 },
+    { id: 'format', value: '75 cl', confidence: 0.94 },
+  ],
+} satisfies LabelScan;
+
+/** Its vintage read with a low confidence: to verify */
+export const huetLeMontScan = {
+  bottleId: huetLeMont.id,
+  fields: [
+    { id: 'producer', value: huetLeMont.producer, confidence: 0.97 },
+    { id: 'vintage', value: String(huetLeMont.vintage), confidence: 0.72 },
+    { id: 'appellation', value: huetLeMont.appellation, confidence: 0.95 },
+    { id: 'format', value: '75 cl', confidence: 0.93 },
+  ],
+} satisfies LabelScan;
+
+/** Its vintage hidden under a fold of the label: unread, left empty */
+export const huetLeMontBlurredScan = {
+  bottleId: huetLeMont.id,
+  fields: [
+    { id: 'producer', value: huetLeMont.producer, confidence: 0.95 },
+    { id: 'vintage', confidence: 0.3 },
+    { id: 'appellation', value: huetLeMont.appellation, confidence: 0.92 },
+    { id: 'format', value: '75 cl', confidence: 0.91 },
+  ],
+} satisfies LabelScan;
