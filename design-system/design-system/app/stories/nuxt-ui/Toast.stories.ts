@@ -46,7 +46,7 @@ export const Colors: Story = {
   ...showcase({ UToast, UToaster }, inToaster(`
 <UToast v-for="color in colors" :key="color" :color :title="color" description="Bottle added to the cellar." icon="i-lucide-info"
   :progress="false" class="relative shrink-0" />
-`), { height: '620px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`), { height: '620px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 

@@ -43,7 +43,7 @@ export const Colors: Story = {
   ...showcase({ UStepper }, `
 <UStepper v-for="color in colors" :key="color" :color :default-value="1" size="xs" class="w-96"
   :items="[{ title: color, icon: 'i-lucide-scan-line' }, { title: 'Wine', icon: 'i-lucide-wine' }]" />
-`, { height: '520px', layout: 'grid gap-4', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '520px', layout: 'grid gap-4', theme }),
   play: eachTokenColorShows,
 };
 

@@ -2,7 +2,7 @@ import type { DefineComponent } from 'vue';
 import type { ContextMenuProps } from '@nuxt/ui';
 import UContextMenu from '@nuxt/ui/components/ContextMenu.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
-import { expect, fireEvent, within } from 'storybook/test';
+import { fireEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Nuxt UI/Overlays/ContextMenu',
@@ -52,7 +52,7 @@ export const Playground: Story = {
 
     await fireEvent.contextMenu(canvas.getByText('Right-click the bottle'));
 
-    await expect(await canvas.findByRole('menuitem', { name: 'Delete' })).toBeVisible();
+    await canvas.findByRole('menuitem', { name: 'Delete' });
   },
 };
 

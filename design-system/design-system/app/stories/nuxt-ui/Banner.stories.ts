@@ -36,7 +36,7 @@ export const Playground: Story = {};
 export const Colors: Story = {
   ...showcase({ UBanner }, `
 <UBanner v-for="color in colors" :key="color" :id="'story-' + color" :color :title="color" icon="i-lucide-info" />
-`, { height: '420px', layout: 'grid gap-2', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '420px', layout: 'grid gap-2', theme }),
   play: eachTokenColorShows,
 };
 

@@ -52,7 +52,7 @@ export const Colors: Story = {
   ...showcase({ UCheckboxGroup }, `
 <UCheckboxGroup v-for="color in colors" :key="color" :color :legend="color" orientation="horizontal"
   :default-value="['red']" :items="[{ label: 'Red', value: 'red' }, { label: 'White', value: 'white' }]" />
-`, { height: '460px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '460px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 

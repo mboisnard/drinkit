@@ -88,9 +88,9 @@ light or dark color mode and the mobile and desktop viewports. It reads like the
 
 The props table of a component of Nuxt UI comes from its types, which `.storybook/nuxt-ui-props.ts` reads with the
 compiler of TypeScript, since its compiled `.vue` keeps neither its types nor its comments. `.storybook/nuxt-ui-docs.ts`
-sorts each prop into a category, Content, Appearance, Icons, State, Behavior, Form, Link or Advanced, then the events
-and the slots, gives it the control its type calls for, and says what it does where Nuxt UI leaves it unsaid. A unit
-test fails on a prop, an event or a slot without a description, as an upgrade of Nuxt UI may bring one.
+sorts each prop into a category, Content, Appearance, Icons, State, Behavior or Advanced, then the events and the
+slots, hides the HTML attributes a field or a link passes through, which ui.nuxt.com lists, gives each prop the
+control its type calls for, and says what a prop that a DrinkIt page sets does where Nuxt UI leaves it unsaid.
 
 Rules of a story:
 
@@ -112,16 +112,9 @@ Rules of a story:
 
 ## Tests
 
-`pnpm --filter @drinkit/design-system test` checks that each drink icon stays on the grid of Lucide, carries no `style`
-attribute, which the CSP refuses, and reads no variable other than a token, and that each drink family of the tokens
-has its glass and its tint, that the vocabulary follows the tokens and the icons, and that neither the catalog of the
-app nor a story holds a word the Evin law forbids about alcohol, such as « meilleur » or "best". The lint names the
-`Dk` components. Each story runs as a UI test, as
-[Stories](#stories) says.
-
-The UI tests of the app prove the layer: `theme.test.ts` that a page takes the tokens, `fonts.test.ts` that the fonts
-come from the app's origin and do not move the page, `color-mode.test.ts` that the color mode script carries the nonce
-and that each mode holds across a reload, and `expectAccessible` the contrast of each page.
+`pnpm --filter @drinkit/design-system test` runs the rules of `test/unit/`, each named after what it guards, and
+`test:ui` runs each story in a browser, as [Stories](#stories) says. The UI tests of the app prove the layer in a real
+page: the tokens, the fonts, the color mode and the contrast of each page.
 
 ## Limits
 

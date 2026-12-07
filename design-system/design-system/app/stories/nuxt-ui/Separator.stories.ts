@@ -30,7 +30,7 @@ export const Playground: Story = {};
 export const Colors: Story = {
   ...showcase({ USeparator }, `
 <USeparator v-for="color in colors" :key="color" :color :label="color" class="w-80" />
-`, { height: '300px', layout: 'grid gap-4', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '300px', layout: 'grid gap-4', theme }),
   play: eachTokenColorShows,
 };
 

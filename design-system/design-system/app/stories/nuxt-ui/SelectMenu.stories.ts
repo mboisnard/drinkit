@@ -47,7 +47,7 @@ export const Colors: Story = {
   ...showcase({ USelectMenu }, `
 <USelectMenu v-for="color in colors" :key="color" :color :aria-label="color" :placeholder="color"
   :items="['Alsace', 'Loire']" highlight class="w-56" />
-`, { height: '400px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '400px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 

@@ -51,7 +51,7 @@ export const Colors: Story = {
   ...showcase({ URadioGroup }, `
 <URadioGroup v-for="color in colors" :key="color" :color :legend="color" orientation="horizontal"
   default-value="wine" :items="[{ label: 'Wine', value: 'wine' }, { label: 'Spirit', value: 'spirit' }]" />
-`, { height: '460px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '460px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 

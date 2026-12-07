@@ -40,7 +40,7 @@ export const States: Story = showcase({ UCheckbox }, `
 export const Colors: Story = {
   ...showcase({ UCheckbox }, `
 <UCheckbox v-for="color in colors" :key="color" :color :label="color" default-value />
-`, { height: '240px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '240px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 

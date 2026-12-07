@@ -45,7 +45,7 @@ export const Colors: Story = {
   ...showcase({ UInputNumber }, `
 <UInputNumber v-for="color in colors" :key="color" :color :aria-label="color" :placeholder="color" highlight
   class="w-40" />
-`, { height: '400px', layout: 'grid gap-3', setup: () => ({ colors: Object.keys(theme.variants.color) }) }),
+`, { height: '400px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
 
