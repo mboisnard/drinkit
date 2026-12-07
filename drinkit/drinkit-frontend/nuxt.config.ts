@@ -15,6 +15,11 @@ export default defineNuxtConfig({
   components: { dirs: [] },
   devtools: { enabled: true },
   compatibilityDate: '2025-07-15',
+  // The apps of the UI tests that extend this one, type-checked and linted with it
+  typescript: {
+    tsConfig: { include: ['../test/fixtures/*/app/**/*'] },
+    nodeTsConfig: { include: ['../test/fixtures/*/nuxt.config.ts'] },
+  },
   apiClient: {
     contract: '../drinkit-api-contract/contract/api-definition.yaml',
     path: '/drinkit',

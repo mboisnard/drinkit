@@ -258,12 +258,18 @@ catalogs:
     '@testing-library/vue':
       specifier: 8.1.0
       version: 8.1.0
+    '@types/d3-geo':
+      specifier: 3.1.1
+      version: 3.1.1
     '@types/estree':
       specifier: 1.0.11
       version: 1.0.11
     '@types/node':
       specifier: 26.6.11
       version: 26.6.11
+    '@types/topojson-client':
+      specifier: 3.1.5
+      version: 3.1.5
     '@vitest/browser-playwright':
       specifier: 5.1.2
       version: 5.1.2
@@ -288,6 +294,9 @@ catalogs:
     consola:
       specifier: 3.4.2
       version: 3.4.2
+    d3-geo:
+      specifier: 3.1.2
+      version: 3.1.2
     docus:
       specifier: 5.15.1
       version: 5.15.1
@@ -348,6 +357,9 @@ catalogs:
     tailwindcss:
       specifier: 4.3.5
       version: 4.3.5
+    topojson-client:
+      specifier: 3.1.0
+      version: 3.1.0
     typescript:
       specifier: 6.0.3
       version: 6.0.3
@@ -372,6 +384,9 @@ catalogs:
     web-vitals:
       specifier: 6.2.3
       version: 6.2.3
+    world-atlas:
+      specifier: 2.0.2
+      version: 2.0.2
 
 overrides:
   '@hey-api/json-schema-ref-parser>js-yaml': 5.5.0
@@ -490,9 +505,18 @@ importers:
       '@vueuse/core':
         specifier: 'catalog:'
         version: 15.1.0(vue@3.5.46(typescript@6.0.3))
+      d3-geo:
+        specifier: 'catalog:'
+        version: 3.1.2
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
+      topojson-client:
+        specifier: 'catalog:'
+        version: 3.1.0
+      world-atlas:
+        specifier: 'catalog:'
+        version: 2.0.2
     devDependencies:
       '@drinkit/eslint-config':
         specifier: workspace:*
@@ -512,9 +536,15 @@ importers:
       '@storybook/addon-vitest':
         specifier: 'catalog:'
         version: 10.6.9(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(msw@3.0.8(@types/node@26.6.11)(graphql@16.15.0)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(react@19.3.1))(vitest@5.1.2)
+      '@types/d3-geo':
+        specifier: 'catalog:'
+        version: 3.1.1
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/topojson-client':
+        specifier: 'catalog:'
+        version: 3.1.5
       '@vitest/browser-playwright':
         specifier: 'catalog:'
         version: 5.1.2(msw@3.0.8(@types/node@26.6.11)(graphql@16.15.0)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.2)
@@ -5027,6 +5057,12 @@ packages:
 
   '@types/set-cookie-parser@2.4.10':
     resolution: {integrity: sha512-GGmQVGpQWUe5qglJozEjZV/5dyxbOOZ0LHe/lqyWssB88Y4svNfst0uqBVscdDeIKl5Jy5+aPSvy7mI9tYRguw==}
+
+  '@types/topojson-client@3.1.5':
+    resolution: {integrity: sha512-C79rySTyPxnQNNguTZNI1Ct4D7IXgvyAs3p9HPecnl6mNrJ5+UhvGNYcZfpROYV2lMHI48kJPxwR+F9C6c7nmw==}
+
+  '@types/topojson-specification@1.0.5':
+    resolution: {integrity: sha512-C7KvcQh+C2nr6Y2Ub4YfgvWvWCgP2nOQMtfhlnwsRL4pYmmwzBS7HclGiS87eQfDOU/DLQpX6GEscviaz4yLIQ==}
 
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
@@ -9689,6 +9725,10 @@ packages:
   token-stream@1.0.0:
     resolution: {integrity: sha512-VSsyNPPW74RpHwR8Fc21uubwHY7wMDeJLys2IX5zJNih+OnAnaifKHo+1LHT7DAdloQ7apeaaWg8l7qnf/TnEg==}
 
+  topojson-client@3.1.0:
+    resolution: {integrity: sha512-605uxS6bcYxGXw9qi62XyrV6Q3xwbndjachmNxu8HWTtVPxZfEJN9fd/SZS1Q54Sn2y0TMyMxFj/cJINqGHrKw==}
+    hasBin: true
+
   tosource@2.0.0-alpha.3:
     resolution: {integrity: sha512-KAB2lrSS48y91MzFPFuDg4hLbvDiyTjOVgaK7Erw+5AmZXNq4sFRVn8r6yxSLuNs15PaokrDRpS61ERY9uZOug==}
     engines: {node: '>=10'}
@@ -10458,6 +10498,9 @@ packages:
   word-wrap@1.2.5:
     resolution: {integrity: sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==}
     engines: {node: '>=0.10.0'}
+
+  world-atlas@2.0.2:
+    resolution: {integrity: sha512-IXfV0qwlKXpckz1FhwXVwKRjiIhOnWttOskm5CtxMsjgE/MXAYRHWJqgXOpM8IkcPBoXnyTU5lFHcYa5ChG0LQ==}
 
   wrap-ansi@9.0.2:
     resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
@@ -15904,6 +15947,15 @@ snapshots:
   '@types/set-cookie-parser@2.4.10':
     dependencies:
       '@types/node': 26.6.11
+
+  '@types/topojson-client@3.1.5':
+    dependencies:
+      '@types/geojson': 7946.0.16
+      '@types/topojson-specification': 1.0.5
+
+  '@types/topojson-specification@1.0.5':
+    dependencies:
+      '@types/geojson': 7946.0.16
 
   '@types/trusted-types@2.0.7':
     optional: true
@@ -22313,6 +22365,10 @@ snapshots:
 
   token-stream@1.0.0: {}
 
+  topojson-client@3.1.0:
+    dependencies:
+      commander: 2.20.3
+
   tosource@2.0.0-alpha.3: {}
 
   totalist@3.0.1: {}
@@ -23277,6 +23333,8 @@ snapshots:
       babel-walk: 3.0.0-canary-5
 
   word-wrap@1.2.5: {}
+
+  world-atlas@2.0.2: {}
 
   wrap-ansi@9.0.2:
     dependencies:

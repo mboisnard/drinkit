@@ -82,17 +82,17 @@ to the components.
 [policy of the security starter](https://github.com/mboisnard/drinkit/blob/master/tech-starters/frontend/security-starter/nuxt.config.ts)
 commented with its reason, and the pull request that adds it goes through the [`security-reviewer`
 agent](https://github.com/mboisnard/drinkit/blob/master/.claude/agents/security-reviewer.md). A library that Vite
-bundles comes from `'self'` and changes nothing. Serving the fonts and the map tiles from the app is a choice of privacy
-and speed, not a limit of the CSP.
+bundles comes from `'self'` and changes nothing. Serving the fonts and the countries of the map from the app is a
+choice of privacy and speed, not a limit of the CSP.
 
 **Style attributes.** `style-src` keeps the nonce for every `style` element, and `style-src-attr` allows
 `'unsafe-inline'`: the server writes `style` attributes that no nonce can sign, an empty one on each `@nuxt/icon` icon
 drawn in `svg` mode and `pointer-events:none` on the value of a Reka UI Select, and the browser refuses them otherwise.
 An attribute styles its own element only, runs no script, and loads only what `default-src` allows.
 
-**The map.** The region map draws with MapLibre GL from vector tiles that the app serves as PMTiles, through the CSP
-build of MapLibre whose worker the app serves too, so it opens no directive. MapLibre joins the dependencies with the
-map.
+**The map.** The region map draws an SVG with `d3-geo`, in the colors of the theme, from the countries of Natural
+Earth that `world-atlas` holds and the app serves, so it opens no directive. `d3-geo`, `topojson-client` and
+`world-atlas` join the dependencies with the map.
 
 **The token tool.** Terrazzo builds the tokens, as its spike showed on Terrazzo 2.10: a DTCG resolver whose `theme`
 modifier gives the dark values, and its Tailwind plugin for the `@theme static` of the utilities. A plugin of the
@@ -139,7 +139,7 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 - Each origin a feature adds to the CSP costs a review, and the policy grows one commented line at a time.
 - Any `style` attribute applies, one an injection writes included: it can restyle or hide its element, as a fake
   overlay would, but neither run a script nor read the page.
-- Fonts and map tiles served by the app weigh on its build and its server.
+- Fonts and the countries of the map served by the app weigh on its build and its server.
 - A raw value or a ramp in a component fails the lint, so each color a user sees went through the contrast test. The
   rule of our own matches the names of the Tailwind and Nuxt UI palettes, and a utility that a later Tailwind adds
   passes until the rule learns it.
@@ -179,6 +179,10 @@ that its script carries the nonce and raises no CSP violation, in light and in d
   only the attributes known today.
 - **No style attribute, pages without icons nor Select.** Rejected because the icons and the Select of the design
   system would stay out of the app. It offered the policy as it was.
+- **MapLibre GL with PMTiles of the wine regions of the INAO.** Rejected because a cellar needs countries and pins the
+  world over, not streets, and it took generated tiles, a handler for range requests, a worker loaded through a blob
+  for the Cross-Origin-Embedder-Policy and a style rebuilt at each change of theme. It offered the wine regions of
+  France as polygons, and a free pan and zoom.
 - **A CSP that never opens, every service served by the app.** Rejected because it rules out a service that only its
   vendor serves, such as a payment form. It offered a policy no feature can loosen.
 
