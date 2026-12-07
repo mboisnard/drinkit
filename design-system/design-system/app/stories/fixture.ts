@@ -2,9 +2,9 @@
 import type { TrendPoint } from '../config/gauges.ts';
 import type { ScaleKind } from '../config/scales.ts';
 import type { AromaGroup, FoodGroup, PairingStrength } from '../config/taste.ts';
-import type { BottleFormat, DrinkFamily, DrinkingWindow, DrinkType } from '../config/vocabulary.ts';
+import type { AlertKind, BottleFormat, DrinkFamily, DrinkingWindow, DrinkType } from '../config/vocabulary.ts';
 
-export interface Price {
+interface Price {
   /** What one bottle cost, in euros */
   paid: number;
   paidOn: string;
@@ -14,7 +14,7 @@ export interface Price {
   source?: string;
 }
 
-export interface Rating {
+interface Rating {
   /** Out of 5, as every rating of DrinkIt */
   mine?: number;
   community?: number;
@@ -52,7 +52,7 @@ export interface Bottle {
   aromas: string[];
 }
 
-export interface Cellar {
+interface Cellar {
   id: string;
   name: string;
   places: string[];
@@ -61,17 +61,7 @@ export interface Cellar {
   value: number;
 }
 
-export interface Moment {
-  name: string;
-  date: string;
-  place: string;
-  friends: string[];
-  /** Ids of the bottles drunk */
-  bottles: string[];
-  photos: number;
-}
-
-export interface Cocktail {
+interface Cocktail {
   name: string;
   /** The ingredients the cellar lacks: none, and the cocktail can be made tonight */
   missing: string[];
@@ -281,15 +271,6 @@ export const cellars = [
   { id: 'south', name: 'South', places: ['Mas'], bottles: 31, value: 3410 },
 ] satisfies Cellar[];
 
-export const dinnerAtCamille = {
-  name: 'Dinner at Camille\'s',
-  date: '2026-11-22',
-  place: 'Lyon',
-  friends: ['Camille', 'Hugo', 'Marc'],
-  bottles: ['pontet-canet-2016', 'jacquesson-746'],
-  photos: 6,
-} satisfies Moment;
-
 export const oldFashioned = { name: 'Old Fashioned', missing: [], strength: 32 } satisfies Cocktail;
 
 export const cocktails = [
@@ -338,12 +319,24 @@ export const huetLeMontBlurredScan = {
   ],
 } satisfies LabelScan;
 
-export interface Serving {
+interface Serving {
   /** In °C */
   temperature: { min: number; max: number };
   glass: DrinkType;
   /** How long it breathes in a decanter, none without it */
   decantMinutes?: number;
+}
+
+interface Photo {
+  src: string;
+  alt: string;
+}
+
+interface Alert {
+  kind: AlertKind;
+  /** The id of the bottle it is about */
+  bottle: string;
+  unread: boolean;
 }
 
 export const pontetCanetServing = {
@@ -364,13 +357,35 @@ export const laubadeXoQuotes = [
   { at: '2023', value: 95 }, { at: '2024', value: 93 }, { at: '2025', value: 90 }, { at: '2026', value: 89 },
 ] satisfies TrendPoint[];
 
-export interface RecipeStep {
+// Drawn in place, since the stories fetch nothing from the network
+function photo(sky: string, ground: string): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="${sky}"/>`
+    + `<circle cx="84" cy="34" r="14" fill="#f4e4c1"/><rect y="78" width="120" height="42" fill="${ground}"/></svg>`;
+
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+export const dinnerPhotos = [
+  { src: photo('#6b2737', '#3b1d1a'), alt: 'The table set for six, two bottles open' },
+  { src: photo('#8a5a2b', '#4a2f1b'), alt: 'Camille pouring the Pontet-Canet' },
+  { src: photo('#2f4858', '#1d2b35'), alt: 'The label of the Cuvée 746' },
+  { src: photo('#7d6b3d', '#3f3520'), alt: 'Hugo and Marc at the end of the dinner' },
+] satisfies Photo[];
+
+export const alerts = [
+  { kind: 'drinkSoon', bottle: 'rougeard-le-bourg-2014', unread: true },
+  { kind: 'windowEnd', bottle: 'tempier-rose-2023', unread: false },
+  { kind: 'priceUp', bottle: 'pontet-canet-2016', unread: true },
+  { kind: 'lastBottle', bottle: 'lagavulin-16', unread: false },
+] satisfies Alert[];
+
+interface RecipeStep {
   text: string;
   /** Written as the app says it, such as 30 s */
   duration?: string;
 }
 
-export interface Dish {
+interface Dish {
   id: string;
   name: string;
   food: FoodGroup;
