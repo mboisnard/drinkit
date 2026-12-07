@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import tokens from '@drinkit/design-tokens/tokens.json' with { type: 'json' };
-import { drinkFamilies, reactions } from '../../app/config/vocabulary.ts';
+import { drinkFamilies, drinkingWindowPhaseOf, drinkTypes, reactions } from '../../app/config/vocabulary.ts';
 
 describe('the vocabulary of the design system', () => {
   it('names the drink families of the tokens', () => {
@@ -18,5 +18,42 @@ describe('the vocabulary of the design system', () => {
 
     // Then
     expect(missing).toEqual([]);
+  });
+
+  it('draws each drink type with its icon', () => {
+    // When
+    const missing = drinkTypes.filter((type) => !existsSync(new URL(`../../app/assets/icons/${type}.svg`, import.meta.url)));
+
+    // Then
+    expect(missing).toEqual([]);
+  });
+});
+
+describe('the phase of a drinking window', () => {
+  const window = { from: 2026, peakFrom: 2031, peakTo: 2040, to: 2045 };
+
+  it('keeps a bottle before its window opens', () => {
+    // When & Then
+    expect(drinkingWindowPhaseOf(window, 2025)).toBe('keep');
+  });
+
+  it('drinks a bottle from the year its window opens', () => {
+    // When & Then
+    expect(drinkingWindowPhaseOf(window, 2026)).toBe('drink');
+  });
+
+  it('holds a bottle at its peak through the years of its peak', () => {
+    // When & Then
+    expect([drinkingWindowPhaseOf(window, 2031), drinkingWindowPhaseOf(window, 2040)]).toEqual(['peak', 'peak']);
+  });
+
+  it('drinks a bottle soon past its peak', () => {
+    // When & Then
+    expect(drinkingWindowPhaseOf(window, 2041)).toBe('drink-soon');
+  });
+
+  it('still drinks a bottle soon once its window is over', () => {
+    // When & Then
+    expect(drinkingWindowPhaseOf(window, 2050)).toBe('drink-soon');
   });
 });

@@ -1,11 +1,13 @@
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { defineNuxtConfig } from 'nuxt/config';
 
 export default defineNuxtConfig({
   extends: ['@drinkit/nuxt-starter'],
   modules: ['@nuxt/ui'],
-  css: [fileURLToPath(new URL('app/assets/css/main.css', import.meta.url))],
+  // A Dk component sits in its folder beside its story and its props type: only its .vue is a component
+  components: [{ path: join(import.meta.dirname, 'app/components'), extensions: ['vue'] }],
+  css: [join(import.meta.dirname, 'app/assets/css/main.css')],
   colorMode: {
     // Nuxt UI pauses the transitions while the mode changes with a style added without a nonce, which the CSP refuses
     disableTransition: false,
@@ -26,7 +28,7 @@ export default defineNuxtConfig({
     // Inline SVG: the CSS mode draws an icon as a mask, which drops the liquid of a drink icon, and one shown after
     // hydration injects a style without a nonce, which the CSP refuses
     mode: 'svg',
-    customCollections: [{ prefix: 'drinkit', dir: fileURLToPath(new URL('app/assets/icons', import.meta.url)) }],
+    customCollections: [{ prefix: 'drinkit', dir: join(import.meta.dirname, 'app/assets/icons') }],
   },
 });
 
