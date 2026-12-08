@@ -1,8 +1,11 @@
+import { cpSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook-vue/nuxt';
 import { readNuxtUiMeta } from './nuxt-ui-props.ts';
 
 const NUXT_UI_META = 'virtual:nuxt-ui-meta';
+const NUXT_FONTS = fileURLToPath(new URL('../node_modules/.cache/nuxt/.nuxt/cache/fonts', import.meta.url));
 
 export default {
   stories: ['../app/**/*.mdx', '../app/**/*.stories.ts'],
@@ -20,6 +23,12 @@ export default {
         name: 'drinkit:nuxt-ui-meta',
         resolveId: (id: string) => (id === NUXT_UI_META ? `\0${NUXT_UI_META}` : undefined),
         load: (id: string) => (id === `\0${NUXT_UI_META}` ? `export default ${JSON.stringify(readNuxtUiMeta())}` : undefined),
+      },
+      // A static build leaves out the fonts @nuxt/fonts writes to its cache, which the CSS loads from _nuxt/fonts
+      {
+        name: 'drinkit:nuxt-fonts',
+        apply: 'build',
+        closeBundle() { cpSync(NUXT_FONTS, join(config.build?.outDir ?? '', '_nuxt/fonts'), { recursive: true }); },
       },
     ],
   }),
