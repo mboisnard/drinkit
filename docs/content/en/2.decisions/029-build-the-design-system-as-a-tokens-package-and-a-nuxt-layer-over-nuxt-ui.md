@@ -137,8 +137,9 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 - A page passes every text of a component as a prop, which makes its template longer, and the component renders in a
   story with no catalog.
 - The color mode relies on Nuxt UI keeping the nonce on its script across upgrades, which the test of the spike watches.
-- Storybook draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of Nuxt,
-  which Storybook does not run.
+- Storybook in dev draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of
+  Nuxt, which Storybook does not run. Its build copies them from the cache of `@nuxt/fonts`, a path a release of either
+  can move.
 - A new story has its page in the site without a line of Markdown, and the site builds only after Storybook.
 - The controls of a docs page change no story, which renders in a frame of its own: the Story view of Storybook keeps
   them.

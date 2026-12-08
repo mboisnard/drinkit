@@ -123,8 +123,8 @@ page: the tokens, the fonts, the color mode and the contrast of each page.
 
 ## Limits
 
-- Storybook draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of Nuxt,
-  which Storybook does not run.
+- Storybook in dev draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of
+  Nuxt, which Storybook does not run. `build-storybook` copies them from the cache of `@nuxt/fonts`.
 - The controls of a docs page change no story, which renders in a frame of its own: the Story view keeps them.
 - A page of documentation draws each story in a frame of a fixed height, which a story sets when its content is
   taller: the framework gives each story its Nuxt app, but a plugin that calls `useNuxtApp()` outside a component,
