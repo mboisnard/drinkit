@@ -3,3 +3,6 @@ content/en/3.reference/3.resources/*/
 
 # Written by modules/skill-pages.ts from .claude/skills
 content/en/1.engineering/6.coding-assistants/3.skills/*/
+
+# Written by modules/storybook-pages.ts from the Storybook build
+content/en/4.design-system/

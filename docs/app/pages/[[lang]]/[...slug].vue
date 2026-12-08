@@ -4,7 +4,7 @@
 <template>
   <UPage
     v-if="page"
-    :ui="isOpen ? { center: 'lg:col-span-10' } : undefined"
+    :ui="wide ? { center: 'lg:col-span-10' } : undefined"
   >
     <UPageHeader
       :title="record ? page.title.replace(/^\d{3}\.\s*/, '') : page.title"
@@ -81,7 +81,7 @@
     </UPageBody>
 
     <template
-      v-if="!isOpen"
+      v-if="!wide"
       #right
     >
       <DocsAsideRight
@@ -156,6 +156,8 @@
     throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true });
   }
 
+  // A page that embeds a wide frame, such as a Storybook page, takes the column of the table of contents
+  const wide = computed(() => isOpen.value || page.value?.meta.wide === true);
   const title = page.value.seo.title ?? page.value.title;
   const description = page.value.seo.description ?? page.value.description;
 

@@ -19,6 +19,8 @@ case /$file in
         how="generated from the code annotations. Change the annotations, then run ./gradlew kspKotlin --rerun" ;;
     */docs/content/en/1.engineering/6.coding-assistants/3.skills/*/*)
         how="copied from .claude/skills when the site builds. Change the skill instead" ;;
+    */docs/content/en/4.design-system/*)
+        how="written from the Storybook build when the site builds. Change the story or the MDX page of design-system/design-system/app instead" ;;
     */.env.example | */.env.sample)
         exit 0 ;;
     */.env | */.env.*)

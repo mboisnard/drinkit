@@ -6,4 +6,5 @@ export interface Facts {
   supersededBy?: string;
   readingTime?: number;
   updatedAt?: string;
+  wide?: boolean;
 }

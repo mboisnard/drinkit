@@ -85,6 +85,7 @@ docs: &docs
   - 'code-analysis/eslint/**' # the lint rules of the site
   - 'code-analysis/stylelint/**'
   - 'docs/**'
+  - 'design-system/**' # its Storybook is published by the site, with a page for each of its docs pages
   - 'tech-starters/backend/*/README.md' # copied into the tech starter pages
   - '.claude/skills/**' # published by the site
 

@@ -118,6 +118,11 @@ contributor reads there which component answers which need, whichever library it
 from the types of Nuxt UI, which the compiler of TypeScript reads when Storybook starts, since its compiled components
 keep neither their types nor their comments: each prop has its category, its control and a description.
 
+**Storybook published with the site.** The docs job builds Storybook before the site, which serves it under
+`/drinkit/storybook/` and writes, from its `index.json`, a page for each of its docs pages under a Design system tab. A
+page shows the docs page of Storybook in a frame as tall as its content, with a link that opens it in Storybook, whose
+logo leads back to the site. The site imports no component of the layer: it shows what Storybook built.
+
 **Open until its spike.** The color mode waits for a timeboxed trial, and this ADR records its outcome: a test proves
 that its script carries the nonce and raises no CSP violation, in light and in dark.
 
@@ -134,6 +139,9 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 - The color mode relies on Nuxt UI keeping the nonce on its script across upgrades, which the test of the spike watches.
 - Storybook draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of Nuxt,
   which Storybook does not run.
+- A new story has its page in the site without a line of Markdown, and the site builds only after Storybook.
+- The controls of a docs page change no story, which renders in a frame of its own: the Story view of Storybook keeps
+  them.
 - A page of documentation draws each story in a frame of a fixed height: the Nuxt framework of Storybook shares one
   Nuxt app context across the stories of a page, which a plugin of the app reads.
 - Each origin a feature adds to the CSP costs a review, and the policy grows one commented line at a time.
@@ -161,6 +169,11 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 - **`@storybook/vue3-vite` with the Vite plugin of Nuxt UI.** Kept as the fallback, if the Nuxt framework lags behind
   Storybook. It offered a Storybook that starts no Nuxt, at the cost of the plugins, the aliases and the color mode
   of the layer.
+- **Stories that the site renders with `composeStories`.** Rejected for now because the site would import the
+  components of the layer and run them in its own Nuxt app, which nothing has tried. It offered controls that change
+  the story, and no frame.
+- **A link from the site to Storybook only.** Rejected because Storybook would stay out of the search and the tabs of
+  the site. It offered ten lines and no generated page.
 - **Stories without `addon-docs`.** Rejected because a component would have no page saying when to use it, no props
   table and no code beside its stories. It offered one dependency fewer.
 - **Geist from Google Fonts.** Rejected because each visit would send the visitor's address to Google. It offered
