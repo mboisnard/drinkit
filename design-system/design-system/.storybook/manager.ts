@@ -6,6 +6,9 @@ addons.setConfig({
   theme: create({
     base: 'light',
     brandTitle: 'DrinkIt design system',
+    // Published under /drinkit/storybook/ by the docs site: the brand goes back to its Design system tab
+    brandUrl: '../en/design-system/introduction',
+    brandTarget: '_self',
     colorPrimary: email['ui.primary'],
     colorSecondary: email['ui.primary'],
     appBg: email['ui.bg-muted'],

@@ -26,11 +26,15 @@ jobs:
       - name: Generate the living documentation
         run: ./gradlew kspKotlin --rerun
 
-      # The site and the lint rules of code-analysis it runs
+      # The site and the lint rules of code-analysis it runs, and the design system whose Storybook it publishes
       - name: Set up pnpm and install
         uses: $/.github/actions/setup-pnpm
         with:
-          filter: '{docs}...'
+          filter: '{docs}... @drinkit/design-system...'
+
+      # Before the site: its build serves Storybook under /storybook and writes a page for each of its docs pages
+      - name: Build Storybook
+        run: pnpm --filter @drinkit/design-system build-storybook
 
       - name: Lint
         working-directory: docs

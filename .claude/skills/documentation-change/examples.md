@@ -28,6 +28,7 @@ From the root:
 ```bash
 ./gradlew kspKotlin --rerun
 pnpm install --frozen-lockfile
+pnpm --filter @drinkit/design-system build-storybook   # without it, the site builds without its Design system tab
 pnpm --filter drinkit-docs build
 pnpm --filter drinkit-docs dev
 ```

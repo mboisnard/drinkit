@@ -76,7 +76,9 @@ own: a component reads the semantic tokens, as the lint checks.
 
 Storybook 10 renders the stories of `app/` in the Nuxt app of the layer, through `@storybook-vue/nuxt`.
 `pnpm --filter @drinkit/design-system storybook` opens it on port 6006, themed with the tokens, with a toolbar for the
-light or dark color mode and the mobile and desktop viewports. It reads like the documentation of the design system:
+light or dark color mode and the mobile and desktop viewports. `build-storybook` writes it to `storybook-static/`, which
+the docs site publishes under `/drinkit/storybook/`, with a page for each docs page under its Design system tab. It
+reads like the documentation of the design system:
 
 - **Introduction** and **Guidelines**, two MDX pages of `app/stories/`: what the layer is, and which component answers
   which need.
@@ -123,6 +125,7 @@ page: the tokens, the fonts, the color mode and the contrast of each page.
 
 - Storybook draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of Nuxt,
   which Storybook does not run.
+- The controls of a docs page change no story, which renders in a frame of its own: the Story view keeps them.
 - A page of documentation draws each story in a frame of a fixed height, which a story sets when its content is
   taller: the framework gives each story its Nuxt app, but a plugin that calls `useNuxtApp()` outside a component,
   such as the locale head of `i18n-starter`, reads the last one created, and fails when the stories mount together.

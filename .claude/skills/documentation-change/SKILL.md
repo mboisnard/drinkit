@@ -9,10 +9,11 @@ paths:
 # Writing a documentation page
 
 The site under `docs/content/en` tells people how DrinkIt is built and why: the architecture, the database, the
-harness, the security measures, the technologies chosen. Its three top folders are the tabs of the site:
+harness, the security measures, the technologies chosen. Its top folders are the tabs of the site:
 `1.engineering` holds the path through the documentation, one folder per step in reading order, `2.decisions` the
-ADR, and `3.reference` what a reader looks up, such as the tech radars, security and the generated pages. A
-folder's `.navigation.yml` gives its title, icon and `tile` color. This skill gives the order to write a page in and
+ADR, `3.reference` what a reader looks up, such as the tech radars, security and the generated pages, and
+`4.design-system`, generated whole, the docs pages of Storybook. A folder's `.navigation.yml` gives its title, icon
+and `tile` color. This skill gives the order to write a page in and
 what proves that it reads well. [style.md](style.md) holds the style rules, each tic with a before and an after, and
 [examples.md](examples.md) the commands and a rewritten page.
 
@@ -143,14 +144,15 @@ highlights a language only once `docs/nuxt.config.ts` loads it into Shiki.
 ## 7. Leave the generated pages alone
 
 `./gradlew kspKotlin` writes `docs/content/en/3.reference/3.resources` from the `documentation-starter` annotations and
-the starters' READMEs, and the site copies each skill of `.claude/skills` under the Skills page when it builds.
-Change the annotation, the README or the skill instead: a Claude Code hook refuses a hand edit of a generated page.
+the starters' READMEs. When it builds, the site copies each skill of `.claude/skills` under the Skills page, and writes
+`4.design-system` from the Storybook that `build-storybook` built. Change the annotation, the README, the skill or the
+story instead: a Claude Code hook refuses a hand edit of a generated page.
 
 ## Before you finish
 
 - [ ] The tics command of [examples.md](examples.md#tics) prints nothing for the page.
-- [ ] `./gradlew kspKotlin --rerun`, then `pnpm --filter drinkit-docs build`, passes. The build fails on a dead
-  link between pages.
+- [ ] `./gradlew kspKotlin --rerun`, `pnpm --filter @drinkit/design-system build-storybook`, then
+  `pnpm --filter drinkit-docs build`, passes. The build fails on a dead link between pages.
 - [ ] A fresh agent given only the page and the [fresh reader prompt](examples.md#fresh-reader) reports no DrinkIt
   term used before its definition, no rule without its reason, no passage that teaches what it already knows and
   none it could skip without losing a reason.

@@ -38,6 +38,8 @@ allowed() {
 @test "the pnpm lock file is refused" { refused "$repo/pnpm-lock.yaml"; }
 @test "a generated documentation page is refused" { refused "$repo/docs/content/en/3.reference/3.resources/domains/cellar.md"; }
 @test "a page copied from a skill is refused" { refused "$repo/docs/content/en/1.engineering/6.coding-assistants/3.skills/caveman/index.md"; }
+@test "a page written from Storybook is refused" { refused "$repo/docs/content/en/4.design-system/006.drinkit/018.cellar/019.dkstockstepper.md"; }
+@test "the title of the Design system tab is refused" { refused "$repo/docs/content/en/4.design-system/.navigation.yml" Write; }
 @test "a .env file is refused" { refused "$repo/deployment/local/.env"; }
 @test "a .env file in a new folder is refused" { refused "$repo/deployment/staging/.env" Write; }
 @test "a .env variant is refused" { refused "$repo/deployment/local/.env.local"; }

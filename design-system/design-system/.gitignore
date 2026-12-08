@@ -1,0 +1,2 @@
+# The static build of Storybook, which the docs site serves under /storybook
+storybook-static
