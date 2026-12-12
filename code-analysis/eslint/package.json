@@ -5,7 +5,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./index.ts"
+    ".": "./index.ts",
+    "./rules": "./rules/index.ts",
+    "./README.md": "./README.md"
   },
   "scripts": {
     "lint": "eslint --max-warnings 0 .",

@@ -1,0 +1,7 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+import readme from '@drinkit/eslint-config/README.md?raw';
+
+<Meta title="Lint/ESLint/Overview" />
+
+{/* The README of the package, its diagram aside, which Storybook would show as code */}
+<Markdown>{readme.replace(/```mermaid[\s\S]*?```\n\n/, '')}</Markdown>

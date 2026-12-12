@@ -91,6 +91,8 @@ page under its Design system tab. It reads like the documentation of the design 
   story per facet, variants, colors, sizes or states, each with its code, and a link to its page on ui.nuxt.com. The
   48 components a cellar app needs have their page; the marketing, dashboard, chat and editor ones wait for a screen
   that uses them.
+- **Lint**: the README of `@drinkit/eslint-config` and of `@drinkit/stylelint-config`, and a page per rule of their own,
+  read from the meta of the rule or from the config, so a rule changed changes its page.
 
 A docs page follows `.storybook/DocsPage.mdx`: its first story drawn in the page, which the controls under it drive,
 then the others, each in a frame of its own.

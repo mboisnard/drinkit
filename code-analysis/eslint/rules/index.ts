@@ -5,6 +5,7 @@ import { noUnguardedBrowserGlobal } from './no-unguarded-browser-global.ts';
 import { semanticTokensOnly } from './semantic-tokens-only.ts';
 import { templateDisableHasReason } from './template-disable-has-reason.ts';
 
+// The rules of the drinkit plugin, by name: the config enables them, Storybook documents them from their meta
 export const drinkitRules = {
   'composable-uses-reactivity': composableUsesReactivity,
   'no-async-composable': noAsyncComposable,

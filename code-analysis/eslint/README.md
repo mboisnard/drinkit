@@ -99,7 +99,9 @@ Each `lint` script and the hooks run ESLint with `--max-warnings 0`, so a rule a
 
 ## Own rules
 
-Under `rules/`, each with its test under `test/unit/rules/`, on Vitest and ESLint's `RuleTester`.
+Under `rules/`, each with its test under `test/unit/rules/`, on Vitest and ESLint's `RuleTester`. `rules/index.ts`
+lists them, exported as `@drinkit/eslint-config/rules`: the Storybook of the design system gives each its page from
+its meta, and this README as its overview.
 
 | Rule | What it refuses |
 |---|---|

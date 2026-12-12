@@ -116,8 +116,9 @@ through `vue-component-meta`, in the docgen that Storybook 11 runs on its server
 its story's meta names: a story names the component itself, never an alias. The type-aware lint reads no `.vue` file, so
 Nuxt writes a `*.vue` shim for it, while `vue-tsc` keeps reading the props. A docs page draws its first story in the
 page, under the controls that drive it, and the others each in a frame, from the template `.storybook/DocsPage.mdx`.
-Foundations hold the logo and its variants, SVGs of the layer that the site serves too. The Nuxt UI components the app
-uses have their page too, themed, in a section named Nuxt UI beside the `Dk*` ones: a contributor reads there which
+Foundations hold the logo and its variants, SVGs of the layer that the site serves too. A Lint section holds the README
+and the own rules of the ESLint and Stylelint configs, read from their meta and their config. The Nuxt UI components the
+app uses have their page too, themed, in a section named Nuxt UI beside the `Dk*` ones: a contributor reads there which
 component answers which need, whichever library it comes from. Their props table comes from the types of Nuxt UI, which
 the compiler of TypeScript reads when Storybook starts, since its compiled components keep neither their types nor their
 comments: each prop has its category, its control and a description.
