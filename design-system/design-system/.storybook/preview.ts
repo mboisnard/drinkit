@@ -5,6 +5,8 @@ import type { Preview } from '@storybook-vue/nuxt';
 import { UPDATE_GLOBALS } from 'storybook/internal/core-events';
 import { addons } from 'storybook/preview-api';
 import nuxtUiMeta from 'virtual:nuxt-ui-meta';
+import DocsPage from './DocsPage.mdx';
+import './docs-page.css';
 import { nuxtUiArgTypes } from './nuxt-ui-docs.ts';
 
 type ArgTypesEnhancer = NonNullable<Preview['argTypesEnhancers']>[number];
@@ -76,9 +78,10 @@ export default {
         ],
       },
     },
-    // Each story of a page of documentation in its own frame: the framework gives each story its Nuxt app, but a plugin
-    // reads the last one created, such as the locale head of i18n-starter, which fails when the stories mount together
-    docs: { story: { inline: false, height: '100px' } },
+    // Each story of a page of documentation in its own frame, but the first, which the page draws for its controls: the
+    // framework gives each story its Nuxt app, but a plugin reads the last one created, such as the locale head of
+    // i18n-starter, which fails when two stories mount in the same page
+    docs: { page: DocsPage, story: { inline: false, height: '100px' } },
     // An axe violation fails the story, in Storybook as in its Vitest run
     a11y: { test: 'error' },
     viewport: {

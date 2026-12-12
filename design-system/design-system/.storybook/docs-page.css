@@ -1,0 +1,4 @@
+/* The primary story of a docs page is drawn in the page, whose light background stays: its canvas takes the mode's */
+.dark .docs-story {
+  background-color: var(--ui-bg);
+}

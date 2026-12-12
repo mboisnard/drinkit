@@ -91,6 +91,9 @@ reads like the documentation of the design system:
   48 components a cellar app needs have their page; the marketing, dashboard, chat and editor ones wait for a screen
   that uses them.
 
+A docs page follows `.storybook/DocsPage.mdx`: its first story drawn in the page, which the controls under it drive,
+then the others, each in a frame of its own.
+
 The props table of a component of Nuxt UI comes from its types, which `.storybook/nuxt-ui-props.ts` reads with the
 compiler of TypeScript, since its compiled `.vue` keeps neither its types nor its comments. `.storybook/nuxt-ui-docs.ts`
 sorts each prop into a category, Content, Appearance, Icons, State, Behavior or Advanced, then the events and the
@@ -125,10 +128,12 @@ page: the tokens, the fonts, the color mode and the contrast of each page.
 
 - Storybook in dev draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of
   Nuxt, which Storybook does not run. `build-storybook` copies them from the cache of `@nuxt/fonts`.
-- The controls of a docs page change no story, which renders in a frame of its own: the Story view keeps them.
-- A page of documentation draws each story in a frame of a fixed height, which a story sets when its content is
-  taller: the framework gives each story its Nuxt app, but a plugin that calls `useNuxtApp()` outside a component,
-  such as the locale head of `i18n-starter`, reads the last one created, and fails when the stories mount together.
+- The controls of a docs page drive its first story only: the others render in a frame each, which the Story view
+  drives.
+- A page of documentation draws each story but the first in a frame of a fixed height, which a story sets when its
+  content is taller: the framework gives each story its Nuxt app, but a plugin that calls `useNuxtApp()` outside a
+  component, such as the locale head of `i18n-starter`, reads the last one created, and fails when two stories mount
+  in the same page.
 - Storybook lists the args of a story before the other rows of its props table, so the category of a story's first
   arg, such as Advanced for `portal`, can come before the others.
 - The `dk.*` tokens that Nuxt UI does not read, such as `dk.primary-hover`, are not mapped onto its components yet:
