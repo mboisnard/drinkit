@@ -1,17 +1,8 @@
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
-import tokens from '@drinkit/design-tokens/tokens.json' with { type: 'json' };
+import { tokensMatching } from './tokens.ts';
 
-interface ColorToken {
-  type: string;
-  cssVariable: string;
-  useFor?: string;
-  doNotUseFor?: string;
-}
-
-const TOKENS: Record<string, ColorToken> = tokens.tokens;
-const COLORS = Object.entries(TOKENS)
-  .filter(([name, token]) => /^(?:ui|dk)\./.test(name) && token.type === 'color')
-  .map(([name, token]) => ({ name, ...token }))
+const COLORS = tokensMatching(/^(?:ui|dk)\./)
+  .filter((token) => token.type === 'color')
   .sort((first, second) => Number(first.name.startsWith('dk.')) - Number(second.name.startsWith('dk.')));
 
 const meta = {
