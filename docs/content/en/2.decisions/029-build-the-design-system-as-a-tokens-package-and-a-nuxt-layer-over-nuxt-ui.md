@@ -149,7 +149,8 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 - The controls of a docs page drive its first story only: the Story view of Storybook keeps them for the others.
 - A page of documentation draws each story but the first in a frame of a fixed height: the Nuxt framework of Storybook
   shares one Nuxt app context across the stories of a page, which a plugin of the app reads.
-- A generic component of Nuxt UI whose props Storybook's types cannot infer stands in its story as its props type.
+- `Table` and `CommandPalette` of Nuxt UI stand in their story as a `DefineComponent` of their props: the slots Nuxt UI
+  types for them fit no component type of Vue.
 - Each origin a feature adds to the CSP costs a review, and the policy grows one commented line at a time.
 - Any `style` attribute applies, one an injection writes included: it can restyle or hide its element, as a fake
   overlay would, but neither run a script nor read the page.

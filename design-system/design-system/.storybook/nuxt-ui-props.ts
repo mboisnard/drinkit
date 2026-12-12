@@ -116,7 +116,9 @@ export function readNuxtUiMeta(): Record<string, ComponentMeta> {
       const [name = '', kind = 'props'] = statement.name.text.split('__');
       const members = checker.getPropertiesOfType(checker.getTypeAtLocation(statement.name));
       const component = (meta[name] ??= { props: [], events: [], slots: [] });
-      component[kind as keyof ComponentMeta] = members.map((member) => describe(member, checker, kind === 'slots'));
+      if (kind === 'props' || kind === 'events' || kind === 'slots') {
+        component[kind] = members.map((member) => describe(member, checker, kind === 'slots'));
+      }
     }
   }
 

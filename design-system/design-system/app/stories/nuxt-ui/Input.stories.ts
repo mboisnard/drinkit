@@ -1,4 +1,3 @@
-import type { DefineComponent } from 'vue';
 import type { InputProps } from '@nuxt/ui';
 import UFormField from '@nuxt/ui/components/FormField.vue';
 import UInput from '@nuxt/ui/components/Input.vue';
@@ -8,8 +7,7 @@ import theme from '#build/ui/input';
 
 const meta = {
   title: 'Nuxt UI/Forms/Input',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UInput as unknown as DefineComponent<InputProps>,
+  component: UInput,
   parameters: {
     docs: {
       description: {
@@ -30,7 +28,7 @@ const meta = {
     setup: () => ({ args }),
     template: '<UFormField label="Cellar name"><UInput v-bind="args" /></UFormField>',
   }),
-} satisfies Meta<DefineComponent<InputProps>>;
+} satisfies Meta<InputProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

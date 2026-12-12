@@ -1,5 +1,4 @@
 import { reactive } from 'vue';
-import type { DefineComponent } from 'vue';
 import type { FormError, FormProps } from '@nuxt/ui';
 import UButton from '@nuxt/ui/components/Button.vue';
 import UForm from '@nuxt/ui/components/Form.vue';
@@ -21,8 +20,7 @@ function validate(bottle: Partial<Bottle>): FormError[] {
 
 const meta = {
   title: 'Nuxt UI/Forms/Form',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UForm as unknown as DefineComponent<FormProps<Partial<Bottle>>>,
+  component: UForm,
   parameters: {
     docs: {
       story: { height: '330px' },
@@ -50,7 +48,7 @@ const meta = {
       <UButton type="submit" label="Add the bottle" class="justify-self-start" />
     </UForm>`,
   }),
-} satisfies Meta<DefineComponent<FormProps<Partial<Bottle>>>>;
+} satisfies Meta<FormProps<Partial<Bottle>>>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
