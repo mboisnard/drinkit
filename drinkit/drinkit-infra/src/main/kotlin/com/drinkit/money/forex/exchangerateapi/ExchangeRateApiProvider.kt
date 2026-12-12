@@ -1,7 +1,5 @@
 package com.drinkit.money.forex.exchangerateapi
 
-import com.drinkit.configuration.Configurations
-import com.drinkit.configuration.configurationKey
 import com.drinkit.money.core.Currency
 import com.drinkit.money.core.ExchangeRate
 import com.drinkit.money.forex.spi.ExchangeRateProvider
@@ -14,11 +12,9 @@ import kotlinx.coroutines.runBlocking
 import org.springframework.stereotype.Service
 import org.springframework.web.client.RestClientException
 
-internal val exchangeRateApiKey = configurationKey<String?>("currency.exchangerate-api.key", default = null)
-
 @Service
 internal class ExchangeRateApiProvider(
-    private val configurations: Configurations,
+    private val properties: ExchangeRateApiProperties,
     private val exchangeRateApiClient: ExchangeRateApiClient,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ExchangeRateProvider {
@@ -30,7 +26,7 @@ internal class ExchangeRateApiProvider(
             return emptyList()
         }
 
-        val apiKey = getApiKey() ?: run {
+        if (!isAvailable()) {
             logger.warn { "ExchangeRate API key not found, returning no rates" }
             return emptyList()
         }
@@ -42,7 +38,7 @@ internal class ExchangeRateApiProvider(
                 async {
                     try {
                         val apiResponse = exchangeRateApiClient.fetchLatestRates(
-                            apiKey = apiKey,
+                            apiKey = properties.apiKey,
                             baseCurrency = baseCurrency.code,
                         )
 
@@ -81,9 +77,7 @@ internal class ExchangeRateApiProvider(
         return allRates
     }
 
-    override fun isAvailable(): Boolean = getApiKey() != null
+    override fun isAvailable(): Boolean = properties.apiKey.isNotBlank()
 
     override fun priority(): Int = 1 // Higher priority than ECB
-
-    private fun getApiKey(): String? = configurations[exchangeRateApiKey]
 }
