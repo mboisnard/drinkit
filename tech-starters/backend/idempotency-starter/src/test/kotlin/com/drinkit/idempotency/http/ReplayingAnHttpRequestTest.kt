@@ -26,10 +26,10 @@ import java.util.UUID
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
 
-@JooqIntegrationTest(schemas = [DrinkitSecurity::class, DrinkitStarters::class])
 // Passkeys need a relying party, which this test has no use for
-@SpringBootTest(classes = [IdempotencyTestApplication::class], properties = ["starters.security.passkey.enabled=false"])
 // The database of the class is dropped after it, so no other class can reuse the context that points at it
+@JooqIntegrationTest(schemas = [DrinkitSecurity::class, DrinkitStarters::class])
+@SpringBootTest(classes = [IdempotencyTestApplication::class], properties = ["starters.security.passkey.enabled=false"])
 @DirtiesContext
 @AutoConfigureMockMvc
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)

@@ -19,10 +19,10 @@ import java.io.IOException
 import java.nio.file.Path
 import java.time.Duration
 
-@JooqIntegrationTest(schemas = [DrinkitStarters::class])
 // Out of a web environment, no test runs in a request: the backend uploads, keeps and deletes the files
-@SpringBootTest(classes = [FileStorageTestContext::class], webEnvironment = SpringBootTest.WebEnvironment.NONE)
 // The database of the class is dropped after it, so no other class can reuse the context that points at it
+@JooqIntegrationTest(schemas = [DrinkitStarters::class])
+@SpringBootTest(classes = [FileStorageTestContext::class], webEnvironment = SpringBootTest.WebEnvironment.NONE)
 @DirtiesContext
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 internal class FileCleanUpTest(
