@@ -108,8 +108,10 @@ Rules of a story:
 - **Typed.** A story is `satisfies Meta<typeof Component>`, and `typecheck` reads the stories and `.storybook/`: a prop
   renamed without its stories fails it. The type-aware lint reads no `.vue` file: the `*.vue` shim that Nuxt writes for
   it, `typescript.shim`, types a component there, while `vue-tsc` keeps reading its props. A generic component of Nuxt
-  UI whose props Storybook's types cannot infer, such as `UInput`, stands as its props type, `DefineComponent<InputProps>`.
-  A story binds a `v-model` on its args, such as `v-model="args.modelValue"`: the args of a Vue story are reactive.
+  UI, such as `UInput`, is typed by its props, `satisfies Meta<InputProps>`. A story casts nothing: `Table` and
+  `CommandPalette` alone stand as `DefineComponent` of their props, since the slots Nuxt UI types for them fit no
+  component type of Vue. A story binds a `v-model` on its args, such as `v-model="args.modelValue"`: the args of a Vue
+  story are reactive.
 - **Tested.** `pnpm --filter @drinkit/design-system test:ui` runs each story in Chromium through `addon-vitest`: its
   `play` function, and `addon-a11y`, which fails the story on any axe violation. A twin `<Story>InDark` runs a story in
   dark, tagged `!dev` and `!autodocs` to stay out of the tree and the pages. Storybook reads the tags in the source:

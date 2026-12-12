@@ -1,4 +1,3 @@
-import type { DefineComponent } from 'vue';
 import type { InputMenuProps } from '@nuxt/ui';
 import UFormField from '@nuxt/ui/components/FormField.vue';
 import UInputMenu from '@nuxt/ui/components/InputMenu.vue';
@@ -8,8 +7,7 @@ import theme from '#build/ui/input-menu';
 
 const meta = {
   title: 'Nuxt UI/Forms/InputMenu',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UInputMenu as unknown as DefineComponent<InputMenuProps>,
+  component: UInputMenu,
   parameters: {
     docs: {
       story: { height: '120px' },
@@ -36,7 +34,7 @@ const meta = {
       <UInputMenu v-bind="args" :content="{ 'aria-label': 'Estates' }" class="w-64" />
     </UFormField>`,
   }),
-} satisfies Meta<DefineComponent<InputMenuProps>>;
+} satisfies Meta<InputMenuProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

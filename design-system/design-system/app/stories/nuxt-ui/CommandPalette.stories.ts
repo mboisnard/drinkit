@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
 const meta = {
   title: 'Nuxt UI/Overlays/CommandPalette',
-  // Storybook's types cannot take a generic component: its props type stands for it
+  // The slots Nuxt UI types for this generic component fit no component type of Vue: its props type stands for it
   component: UCommandPalette as unknown as DefineComponent<CommandPaletteProps>,
   parameters: {
     docs: {

@@ -1,4 +1,3 @@
-import type { DefineComponent } from 'vue';
 import type { TextareaProps } from '@nuxt/ui';
 import UFormField from '@nuxt/ui/components/FormField.vue';
 import UTextarea from '@nuxt/ui/components/Textarea.vue';
@@ -8,8 +7,7 @@ import theme from '#build/ui/textarea';
 
 const meta = {
   title: 'Nuxt UI/Forms/Textarea',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UTextarea as unknown as DefineComponent<TextareaProps>,
+  component: UTextarea,
   parameters: {
     docs: {
       story: { height: '140px' },
@@ -30,7 +28,7 @@ const meta = {
     setup: () => ({ args }),
     template: '<UFormField label="Tasting notes"><UTextarea v-bind="args" class="w-80" /></UFormField>',
   }),
-} satisfies Meta<DefineComponent<TextareaProps>>;
+} satisfies Meta<TextareaProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

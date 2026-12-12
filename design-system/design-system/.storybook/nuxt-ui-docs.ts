@@ -199,7 +199,7 @@ function describeMember(component: string, member: MemberMeta, docs: Record<stri
 }
 
 function order(entry: ArgType): number {
-  return CATEGORIES.indexOf(entry.table.category as Category);
+  return CATEGORIES.findIndex((category) => category === entry.table.category);
 }
 
 /** The entries of the props table of a component of Nuxt UI, in the order of its categories */

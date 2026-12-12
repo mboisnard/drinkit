@@ -1,4 +1,3 @@
-import type { DefineComponent } from 'vue';
 import type { SelectMenuProps } from '@nuxt/ui';
 import UFormField from '@nuxt/ui/components/FormField.vue';
 import USelectMenu from '@nuxt/ui/components/SelectMenu.vue';
@@ -8,8 +7,7 @@ import theme from '#build/ui/select-menu';
 
 const meta = {
   title: 'Nuxt UI/Forms/SelectMenu',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: USelectMenu as unknown as DefineComponent<SelectMenuProps>,
+  component: USelectMenu,
   parameters: {
     docs: {
       story: { height: '320px' },
@@ -36,7 +34,7 @@ const meta = {
     setup: () => ({ args }),
     template: '<UFormField label="Region"><USelectMenu v-bind="args" class="w-56" /></UFormField>',
   }),
-} satisfies Meta<DefineComponent<SelectMenuProps>>;
+} satisfies Meta<SelectMenuProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -57,9 +57,8 @@ const docsTheme = docsPageTheme();
  * The compiled components of Nuxt UI keep neither their types nor their comments: their rows come from their types.
  * Storybook lists the args of a story first, then the other rows by category.
  */
-function nuxtUiRows({ component, argTypes }: Parameters<ArgTypesEnhancer>[0]): ReturnType<ArgTypesEnhancer> {
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- the name Vue gives a compiled component
-  const name = (component as { __name?: string } | undefined)?.__name?.replace(/^U(?=[A-Z])/, '');
+function nuxtUiRows({ title, argTypes }: Parameters<ArgTypesEnhancer>[0]): ReturnType<ArgTypesEnhancer> {
+  const name = title.startsWith('Nuxt UI/') ? title.split('/').at(-1) : undefined;
   const meta = name ? nuxtUiMeta[name] : undefined;
 
   return name && meta ? nuxtUiArgTypes(name, meta) : argTypes;
@@ -98,7 +97,7 @@ export default {
       setup() {
         const colorMode = useColorMode();
         watchEffect(() => {
-          colorMode.preference = docsTheme.value ?? context.globals.theme as string;
+          colorMode.preference = docsTheme.value ?? String(context.globals.theme);
         });
       },
       template: '<UApp :toaster="null"><story /></UApp>',

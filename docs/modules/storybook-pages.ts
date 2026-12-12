@@ -2,7 +2,19 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { join, resolve } from 'node:path';
 import { defineNuxtModule, useLogger } from 'nuxt/kit';
 
-interface Entry { id: string; title: string; type: 'docs' | 'story' }
+interface DocsEntry { id: string; title: string }
+
+function isDocsEntry(entry: unknown): entry is DocsEntry {
+  return typeof entry === 'object' && entry !== null && 'type' in entry && entry.type === 'docs'
+    && 'id' in entry && typeof entry.id === 'string' && 'title' in entry && typeof entry.title === 'string';
+}
+
+// The docs pages of the index that build-storybook writes
+function docsOf(index: unknown): DocsEntry[] {
+  const entries: unknown = typeof index === 'object' && index !== null && 'entries' in index ? index.entries : {};
+
+  return Object.values(typeof entries === 'object' && entries !== null ? entries : {}).filter(isDocsEntry);
+}
 
 // Serves the built Storybook under /storybook and gives each of its docs pages a page of the site, under the Design
 // system tab, that embeds it. The pages are gitignored and written at each start, from the index of the build.
@@ -29,8 +41,7 @@ export default defineNuxtModule({
       cpSync(build, join(nitro.options.output.publicDir, 'storybook'), { recursive: true });
     });
 
-    const { entries } = JSON.parse(readFileSync(join(build, 'index.json'), 'utf8')) as { entries: Record<string, Entry> };
-    const docs = Object.values(entries).filter((entry) => entry.type === 'docs');
+    const docs = docsOf(JSON.parse(readFileSync(join(build, 'index.json'), 'utf8')));
     const orders = new Map<string, number>();
 
     write(join(pages, '.navigation.yml'), 'title: Design system\nicon: i-lucide-palette\nstep: 8\ntile: pink\n');

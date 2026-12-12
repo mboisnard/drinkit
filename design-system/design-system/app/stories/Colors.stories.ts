@@ -8,7 +8,8 @@ interface ColorToken {
   doNotUseFor?: string;
 }
 
-const COLORS = Object.entries(tokens.tokens as Record<string, ColorToken>)
+const TOKENS: Record<string, ColorToken> = tokens.tokens;
+const COLORS = Object.entries(TOKENS)
   .filter(([name, token]) => /^(?:ui|dk)\./.test(name) && token.type === 'color')
   .map(([name, token]) => ({ name, ...token }))
   .sort((first, second) => Number(first.name.startsWith('dk.')) - Number(second.name.startsWith('dk.')));

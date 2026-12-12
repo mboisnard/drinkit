@@ -6,7 +6,7 @@ import { drinkFamilies } from '../config/vocabulary.ts';
 
 type Theme = 'light' | 'dark';
 
-const TOKENS = tokens.tokens as Record<string, Record<Theme, { value: string }>>;
+const TOKENS: Record<string, Partial<Record<Theme, { value: string }>>> = tokens.tokens;
 const ICONS = Object.keys(import.meta.glob('../assets/icons/*.svg')).map((path) => path.replace(/.*\/|\.svg$/g, ''));
 // No prefix tells an object of the cellar from a drink
 const OBJECTS = ['bottle', 'cask', 'cellar', 'corkscrew', 'decanter', 'label-scan', 'rack'];
@@ -54,7 +54,7 @@ function eachLiquidTakesItsFamily(theme: Theme): Story['play'] {
       const liquids = drinkFamilies.map((family) => canvasElement.querySelector(`.dk-fam-${family} [mask]`));
 
       await expect(liquids.map((liquid) => liquid && getComputedStyle(liquid).fill))
-        .toEqual(drinkFamilies.map((family) => rgbOf(TOKENS[`drink.${family}`]?.[theme].value)));
+        .toEqual(drinkFamilies.map((family) => rgbOf(TOKENS[`drink.${family}`]?.[theme]?.value)));
     });
   };
 }

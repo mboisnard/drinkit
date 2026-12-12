@@ -1,11 +1,10 @@
 import { computed, ref } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { DrinkFamily } from '../../config/vocabulary.ts';
 import { bottles } from '../../stories/fixture.ts';
 import DkFilters from './DkFilters.vue';
 
-const FAMILY_WORDS: Partial<Record<DrinkFamily, string>> = {
+const FAMILY_WORDS: Partial<Record<string, string>> = {
   'wine': 'Wine', 'rose': 'Rosé', 'sparkling': 'Sparkling', 'whisky': 'Whisky', 'rum': 'Rum',
   'cognac-armagnac': 'Cognac and armagnac', 'clear-spirits': 'Clear spirits', 'beer': 'Beer',
 };
@@ -26,7 +25,7 @@ function facetOf(id: 'family' | 'region', label: string, wordOf: (value: string)
 }
 
 const FACETS = [
-  facetOf('family', 'Family', (family) => FAMILY_WORDS[family as DrinkFamily] ?? family),
+  facetOf('family', 'Family', (family) => FAMILY_WORDS[family] ?? family),
   facetOf('region', 'Region', (region) => region),
 ];
 
@@ -53,8 +52,8 @@ on a desktop, with a badge for each value kept.
     components: { DkFilters },
     setup: () => {
       const selection = ref<Record<string, string[]>>(args.layout === 'panel' ? { family: ['wine'] } : {});
-      const kept = computed(() => bottles.filter((bottle) => Object.entries(selection.value)
-        .every(([id, values]) => !values.length || values.includes(bottle[id as 'family' | 'region']))).length);
+      const kept = computed(() => bottles.filter((bottle) => FACETS
+        .every(({ id }) => !selection.value[id]?.length || selection.value[id].includes(bottle[id]))).length);
 
       return { args, selection, applyLabel: computed(() => `See ${String(kept.value)} bottles`) };
     },
