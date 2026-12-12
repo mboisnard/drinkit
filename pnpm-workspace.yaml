@@ -32,7 +32,7 @@ catalog:
   '@formatjs/icu-messageformat-parser': 3.5.23
   # 0.x: each minor may break, so its release notes come with every bump
   '@hey-api/openapi-ts': 0.99.0
-  '@iconify-json/lucide': 1.2.161
+  '@iconify-json/lucide': 1.2.164
   '@nuxt/content': 3.17.0
   '@nuxt/devtools': 3.4.4
   '@nuxt/eslint-config': 1.17.0
