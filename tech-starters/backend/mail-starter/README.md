@@ -1,8 +1,9 @@
 # Mail Starter
 
 A [tech starter](https://github.com/mboisnard/drinkit/blob/master/docs/content/en/1.engineering/2.architecture/6.tech-starters.md)
-that sends the application's emails, such as a sign-in code. An adapter injects
-`EmailSender`, and the starter queues each email for an SMTP server or, when none is set, drops it with a warning.
+that writes and sends the application's emails, such as a sign-in code. An adapter renders the content of an email
+from the application's [MJML](https://mjml.io/) templates through `EmailTemplates`, and hands the email to
+`EmailSender`, which queues it for an SMTP server or, when none is set, drops it with a warning.
 
 ```mermaid
 flowchart LR
@@ -61,10 +62,13 @@ emailSender.send(
         sender = Sender("contact@drinkit.com"),
         recipients = Recipients(setOf(Recipient("jane.doe@example.com"))),
         subject = Subject("Your DrinkIt sign-in code"),
-        content = Content(TXT, "Your code is 731904"),
+        content = Content(text = "Your code is 731904", html = "<p>Your code is <b>731904</b></p>"),
     ),
 )
 ```
+
+An email with HTML leaves as `multipart/alternative`, its plain text beside the HTML for the mail clients that show
+no HTML, and each image of `Content.inline` attached inline, which the HTML shows by its Content-ID.
 
 - **With `spring.mail.host` set**, the email goes to that SMTP server, later and on another thread.
 - **Without a host**, the starter warns at startup, then drops each email with a warning that names its subject,
@@ -76,11 +80,55 @@ web interface on `http://localhost:8025` shows each email.
 [ADR 010](https://github.com/mboisnard/drinkit/blob/master/docs/content/en/2.decisions/010-send-emails-over-smtp-to-a-server-chosen-per-environment.md)
 records the SMTP server of each environment.
 
+## Templates
+
+`EmailTemplates.render(name, locale, valueOf)` gives the `Content` of an email from two files of the application,
+`<name>.mjml` and `<name>.txt`, which live in its resources, never in the starter.
+[ADR 031](https://github.com/mboisnard/drinkit/blob/master/docs/content/en/2.decisions/031-write-the-emails-in-mjml-compiled-by-mjml4j-at-their-first-rendering.md)
+records why they are compiled on the JVM rather than by the `mjml` npm package.
+
+```mermaid
+flowchart LR
+    Mjml["signInCode.mjml<br/>and its partials"] -->|mjml4j, once per name and language| Html[HTML]
+    Txt[signInCode.txt] --> Text[Plain text]
+    Html --> Fill["{{placeholder}} filled by valueOf"]
+    Text --> Fill
+    Fill --> Content
+```
+
+- **Compiled once.** The first rendering of a template compiles its MJML with
+  [mjml4j](https://github.com/digitalfondue/mjml4j), a Java port of MJML, and keeps the HTML for each language: no
+  Node on the server, and no compilation per email. `<mj-include path="./layout/head.mjml" />` takes a partial
+  relative to the file that includes it.
+- **Strict.** A missing template, a missing partial and a tag MJML does not know, such as `<mj-txt>`, fail the
+  rendering, where mjml4j alone would leave a comment or copy the tag. A test that renders each template of the
+  application therefore fails the build before an email breaks in production.
+- **Placeholders.** Each `{{name}}` of the HTML and of the text takes the value `valueOf(name)` returns: escaped in
+  the HTML, as it is in the text. The application decides what a name means, a value of its use case or a key of its
+  translations, so that one compiled template serves every language.
+- **Images.** An image the HTML shows as `src="cid:logo.png"` comes from the same folder, attached inline: the email
+  needs no public URL.
+
+The practices the templates follow, so that an email reads well in every mail client:
+
+- One `.mjml` per email, and the layout in partials that each email includes rather than copies.
+- Only `mj-*` components, no hand-written table. The attributes come from `<mj-attributes>` and `mj-class` in the
+  head, never a color written in a template.
+- One column, 600 pixels wide, an `mj-preview` for the line the inbox shows, and fonts that fall back to those of
+  the system: Gmail and Outlook load no web font. Never Roboto, Open Sans, Lato or Ubuntu, which MJML imports from
+  Google Fonts, telling Google who opens the email.
+- Images in PNG with an `alt`, never in SVG, which Gmail and Outlook do not show.
+- A placeholder in a text only, never in the structure, and no logic: no condition, no loop.
+- A `.txt` written by hand, rather than the HTML stripped of its tags.
+- The light theme only, contrasted enough to survive the dark mode a mail client applies by itself.
+- Checked in Mailpit, whose "HTML Check" tab lists the mail clients that support each tag.
+
 ## Configuration
 
 | Property | Default | Environment variable |
 |---|---|---|
-| `starters.mail.enabled` | `true`, `false` registers no `EmailSender` | `STARTERS_MAIL_ENABLED` |
+| `starters.mail.enabled` | `true`, `false` registers no `EmailSender` and no `EmailTemplates` | `STARTERS_MAIL_ENABLED` |
+| `starters.mail.templates.location` | `classpath:mail/`, the folder of the templates | `STARTERS_MAIL_TEMPLATES_LOCATION` |
 | `spring.mail.host` | None, required in production: without it, emails are dropped | `SPRING_MAIL_HOST` |
 | `spring.mail.username` | None, required in production | `SPRING_MAIL_USERNAME` |
 | `spring.mail.password` | None, required in production | `SPRING_MAIL_PASSWORD` |
@@ -90,6 +138,7 @@ records the SMTP server of each environment.
 ## Tests
 
 From `testFixtures(project(":mail-starter"))`, `SpyEmailSender` records the emails an adapter sends, and
+`mjmlEmailTemplates()` renders the templates of the application's classpath, and
 `@MailpitIntegrationTest` starts [Mailpit](https://mailpit.axllent.org/), an SMTP server in Docker, for a real send.
 `Mailpit.refuseRecipients(451)` makes it refuse every recipient with that code, until `acceptAll()` or the next test.
 

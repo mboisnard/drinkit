@@ -21,7 +21,7 @@ internal class EmailNotificationSender(private val emailSender: EmailSender, pri
             sender = Sender("contact@drinkit.com"),
             recipients = Recipients(setOf(Recipients.Recipient(recipient.value))),
             subject = Subject(translate(content.titleKey)),
-            content = Content(Content.TextFormat.TXT, translate(content.contentKey)),
+            content = Content(text = translate(content.contentKey)),
         )
 
         emailSender.send(email)

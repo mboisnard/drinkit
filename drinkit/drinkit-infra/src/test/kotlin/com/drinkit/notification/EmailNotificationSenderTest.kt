@@ -41,7 +41,7 @@ internal class EmailNotificationSenderTest {
         notifications.queue(aSignInCodeNotification(Locale.ENGLISH))
 
         // Then
-        emailSender.findLastSentEmail().shouldNotBeNull().content.value shouldContain "042137"
+        emailSender.findLastSentEmail().shouldNotBeNull().content.text shouldContain "042137"
     }
 
     private fun aSignInCodeNotification(locale: Locale) = Notification(

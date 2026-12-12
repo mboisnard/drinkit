@@ -32,6 +32,7 @@ dependencies {
         api(libs.jooq.kotlin)
         api(libs.kotlin.logging.jvm)
         api(libs.meilisearch.java.client)
+        api(libs.mjml4j)
         api(libs.springdoc.openapi.starter.webmvc.ui)
         api(libs.tika.core)
 
