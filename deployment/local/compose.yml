@@ -120,7 +120,7 @@ services:
   # llama.cpp backend before it listens. Neither compose nor the readiness check of Spring Boot waits for it, so the
   # application starts meanwhile: until it answers, ai-starter moves on to the next model
   localai:
-    image: localai/localai:v5.1.0@sha256:cf1069ab42ac1b8ba24401ad1eb5f67d7072cda1757cb674419a3ffeae016616
+    image: localai/localai:v5.2.0@sha256:a1d7e168f81f4da1ebaf065933c862b0a4377a16cfa5c3e8642c46cafea28a2c
     command: ["qwen3-vl-4b-instruct", "qwen3-embedding-0.6b"]
     ports:
       - "8083:8080"
