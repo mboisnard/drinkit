@@ -1,0 +1,11 @@
+{{signInCode.title}}
+
+{{signInCode.intro}}
+
+{{code}}
+
+{{signInCode.expiry}}
+{{signInCode.ignore}}
+
+--
+{{layout.footer}}

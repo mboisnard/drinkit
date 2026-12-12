@@ -18,9 +18,13 @@ dependencies {
     testImplementation(testFixtures(project(":messaging-starter")))
 }
 
-// The catalog the frontend shares, which i18n-starter reads from the classpath
+// The catalog the frontend shares, which i18n-starter reads from the classpath, and what the emails take from the
+// design system
 tasks.processResources {
-    from(rootProject.layout.projectDirectory.dir("translations")) { into("translations") }
+    val root = rootProject.layout.projectDirectory
+    from(root.dir("translations")) { into("translations") }
+    from(root.file("design-system/design-tokens/email/theme.mjml")) { into("mail/layout") }
+    from(root.file("design-system/design-system/app/assets/brand/logo.png")) { into("mail") }
 }
 
 jooq {

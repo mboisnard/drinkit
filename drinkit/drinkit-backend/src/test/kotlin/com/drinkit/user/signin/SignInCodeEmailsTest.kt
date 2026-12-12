@@ -1,6 +1,7 @@
 package com.drinkit.user.signin
 
 import com.drinkit.i18n.FixedCurrentLocale
+import com.drinkit.notification.core.NotificationContent
 import com.drinkit.notification.core.Recipient
 import com.drinkit.notification.spi.SpyNotificationSender
 import com.drinkit.security.SignInCodeSender
@@ -30,7 +31,7 @@ internal class SignInCodeEmailsTest : SignInCodeSenderTestContract() {
         notifications.lastSent().shouldNotBeNull() should {
             it.recipient shouldBe Recipient("ada@drinkit.test")
             it.locale shouldBe Locale.FRENCH
-            it.content.values shouldBe mapOf("code" to "042137")
+            it.content shouldBe NotificationContent("signInCode", mapOf("code" to "042137"))
         }
     }
 }

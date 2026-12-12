@@ -1,0 +1,5 @@
+<mj-section padding="16px 0 32px">
+  <mj-column>
+    <mj-text mj-class="muted" align="center" font-size="13px" line-height="20px">{{layout.footer}}</mj-text>
+  </mj-column>
+</mj-section>
