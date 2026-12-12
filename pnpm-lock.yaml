@@ -229,8 +229,8 @@ catalogs:
       specifier: 1.65.1
       version: 1.65.1
     '@redocly/openapi-core':
-      specifier: 2.84.0
-      version: 2.84.0
+      specifier: 2.87.0
+      version: 2.87.0
     '@storybook-vue/nuxt':
       specifier: 11.0.0
       version: 11.0.0
@@ -783,7 +783,7 @@ importers:
         version: 0.99.0(magicast@0.5.5)(typescript@6.0.3)
       '@redocly/openapi-core':
         specifier: 'catalog:'
-        version: 2.84.0
+        version: 2.87.0
       h3:
         specifier: 'catalog:'
         version: 1.15.11
@@ -3823,11 +3823,11 @@ packages:
   '@redocly/ajv@8.18.3':
     resolution: {integrity: sha512-l42u0of3hY98sN2A+M4qTX1O/KrpgGH32Hu9kP2GtHyD5Dfqq86PKFLe5dwaD8DEnNmlOlll2BAmeEtf0DaySg==}
 
-  '@redocly/config@0.79.0':
-    resolution: {integrity: sha512-MIlhaeYlaExtz1C8kBkHDDE468vwL4OcutPaCj3ygl1leoL5neMlGAX0Ra8Sgt6n8FCwp62Ne6yJKTLbPr1Npw==}
+  '@redocly/config@0.81.0':
+    resolution: {integrity: sha512-PSazvVt2qJ/CmAcGUUI4gzTLnUp4otyh4c/uVPhqcVjlJ3BK3g6gMlmLFX2mo27DlfWUoc9kEERNrv4KspG8bw==}
 
-  '@redocly/openapi-core@2.84.0':
-    resolution: {integrity: sha512-iuGTKiCfWrAsdNHyUCg/phbIWrWV4qwykccfXYTTVYLDlwsaQwJcCdrXpfOHOskQ6erynZPp+HZ6AZ7aVGjUlw==}
+  '@redocly/openapi-core@2.87.0':
+    resolution: {integrity: sha512-vA0lKkTi8Q+yoMxUbdfQRRIIpxGofIsxKyTT9hk2HmdkoK+bTVHnMzyQhFlxHpkWGkFoa2MIYUiCgClNrNCY4g==}
     engines: {node: '>=22.12.0 || >=20.19.0 <21.0.0', npm: '>=10'}
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
@@ -15907,12 +15907,12 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  '@redocly/config@0.79.0': {}
+  '@redocly/config@0.81.0': {}
 
-  '@redocly/openapi-core@2.84.0':
+  '@redocly/openapi-core@2.87.0':
     dependencies:
       '@redocly/ajv': 8.18.3
-      '@redocly/config': 0.79.0
+      '@redocly/config': 0.81.0
       ajv: '@redocly/ajv@8.18.3'
       ajv-formats: 3.0.1
       colorette: 2.0.20
