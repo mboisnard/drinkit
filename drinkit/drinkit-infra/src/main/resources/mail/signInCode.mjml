@@ -1,0 +1,31 @@
+<mjml>
+  <mj-head>
+    <mj-include path="./layout/head.mjml" />
+    <mj-title>{{signInCode.subject}}</mj-title>
+    <mj-preview>{{signInCode.preview}}</mj-preview>
+  </mj-head>
+  <mj-body>
+    <mj-include path="./layout/header.mjml" />
+    <mj-wrapper mj-class="card" css-class="card" padding="40px 32px 32px">
+      <mj-section>
+        <mj-column>
+          <mj-text font-size="24px" line-height="32px" font-weight="600">{{signInCode.title}}</mj-text>
+          <mj-text>{{signInCode.intro}}</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="16px 0 8px">
+        <mj-column mj-class="field" padding="20px 0">
+          <mj-text mj-class="code" align="center" font-size="34px" line-height="40px" font-weight="600" letter-spacing="10px" padding="0">{{code}}</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section>
+        <mj-column>
+          <mj-text mj-class="muted" align="center" font-size="14px" line-height="20px">{{signInCode.expiry}}</mj-text>
+          <mj-divider border-width="1px" padding="24px 0 16px" />
+          <mj-text mj-class="muted" font-size="14px" line-height="20px">{{signInCode.ignore}}</mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-include path="./layout/footer.mjml" />
+  </mj-body>
+</mjml>

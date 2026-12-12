@@ -1,0 +1,5 @@
+<mj-section padding="32px 0 16px">
+  <mj-column>
+    <mj-image src="cid:logo.png" alt="DrinkIt" width="133px" padding="0" />
+  </mj-column>
+</mj-section>

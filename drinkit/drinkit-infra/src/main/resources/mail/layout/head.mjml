@@ -1,0 +1,14 @@
+<mjml>
+  <mj-head>
+    <mj-include path="./theme.mjml" />
+    <mj-attributes>
+      <mj-section padding="0" />
+      <mj-text font-size="16px" line-height="24px" padding="8px 0" />
+    </mj-attributes>
+    <mj-style>
+      @media only screen and (max-width: 479px) {
+        .card { margin: 0 16px !important; }
+      }
+    </mj-style>
+  </mj-head>
+</mjml>

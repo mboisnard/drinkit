@@ -17,7 +17,7 @@ internal class SignInCodeEmails(
 
     override fun send(login: String, code: String) = notificationSender.queue(
         Notification(
-            content = NotificationContent("mail.signInCode.subject", "mail.signInCode.body", mapOf("code" to code)),
+            content = NotificationContent("signInCode", mapOf("code" to code)),
             locale = currentLocale.get(),
             recipient = Recipient(login),
         ),
