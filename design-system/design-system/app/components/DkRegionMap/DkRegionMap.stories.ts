@@ -7,6 +7,7 @@ const onSelect = fn();
 
 const meta = {
   title: 'DrinkIt/Search and media/DkRegionMap',
+  tags: ['beta'],
   component: DkRegionMap,
   parameters: {
     docs: {

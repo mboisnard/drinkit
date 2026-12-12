@@ -17,6 +17,7 @@ const AROMAS = tagsOf(pontetCanet.aromas);
 
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkTasteTags',
+  tags: ['beta'],
   component: DkTasteTags,
   parameters: {
     docs: {

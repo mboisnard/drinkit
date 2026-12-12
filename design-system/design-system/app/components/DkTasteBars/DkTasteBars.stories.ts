@@ -38,6 +38,7 @@ function rowsOf(taste: TasteLine[], bipolar: boolean): TasteBarsRow[] {
 
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkTasteBars',
+  tags: ['beta'],
   component: DkTasteBars,
   parameters: {
     docs: {

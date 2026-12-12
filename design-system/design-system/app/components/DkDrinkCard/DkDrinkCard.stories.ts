@@ -42,6 +42,7 @@ function cardOf(bottle: Bottle, year = 2027): DkDrinkCardProps & { quantity: num
 
 const meta = {
   title: 'DrinkIt/Identity/DkDrinkCard',
+  tags: ['beta'],
   component: DkDrinkCard,
   parameters: {
     docs: {
@@ -158,3 +159,6 @@ export const Loading: Story = {
     await expect(within(canvasElement).queryByRole('link')).toBeNull();
   },
 };
+
+/** On the screen of a phone, 390 pixels wide */
+export const OnAPhone: Story = { ...Grid, globals: { viewport: { value: 'mobile', isRotated: false } } };

@@ -8,6 +8,7 @@ const STRENGTHS: Record<PairingStrength, string> = { clear: 'Clear', strong: 'St
 
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkPairing',
+  tags: ['beta'],
   component: DkPairing,
   parameters: {
     docs: {

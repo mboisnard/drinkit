@@ -31,6 +31,7 @@ const FACETS = [
 
 const meta = {
   title: 'DrinkIt/Search and media/DkFilters',
+  tags: ['beta'],
   component: DkFilters,
   parameters: {
     docs: {
@@ -102,3 +103,6 @@ export const Loading: Story = {
     await expect(within(canvasElement).queryByRole('button', { name: 'Family' })).toBeNull();
   },
 };
+
+/** On the screen of a phone, 390 pixels wide */
+export const OnAPhone: Story = { ...Sheet, globals: { viewport: { value: 'mobile', isRotated: false } } };

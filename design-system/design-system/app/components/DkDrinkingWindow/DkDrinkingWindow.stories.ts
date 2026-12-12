@@ -7,6 +7,7 @@ const LABEL = 'Keep until 2025, drink from 2026 to 2030, at its peak from 2031 t
 
 const meta = {
   title: 'DrinkIt/Time and value/DkDrinkingWindow',
+  tags: ['beta'],
   component: DkDrinkingWindow,
   parameters: {
     docs: {

@@ -6,6 +6,7 @@ const onWithoutCamera = fn();
 
 const meta = {
   title: 'DrinkIt/Scan and AI/DkScanViewfinder',
+  tags: ['beta'],
   component: DkScanViewfinder,
   parameters: {
     docs: {
@@ -78,3 +79,6 @@ export const WithoutTorch: Story = {
     await expect(within(canvasElement).queryByRole('switch')).toBeNull();
   },
 };
+
+/** On the screen of a phone, 390 pixels wide */
+export const OnAPhone: Story = { ...Playground, globals: { viewport: { value: 'mobile', isRotated: false } } };

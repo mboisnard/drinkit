@@ -5,6 +5,7 @@ import DkGallery from './DkGallery.vue';
 
 const meta = {
   title: 'DrinkIt/Search and media/DkGallery',
+  tags: ['beta'],
   component: DkGallery,
   parameters: {
     docs: {
@@ -56,3 +57,6 @@ export const Empty: Story = {
     template: '<DkGallery v-bind="args"><template #empty><p class="text-sm text-muted">No photo yet</p></template></DkGallery>',
   }),
 };
+
+/** On the screen of a phone, 390 pixels wide */
+export const OnAPhone: Story = { ...Playground, globals: { viewport: { value: 'mobile', isRotated: false } } };

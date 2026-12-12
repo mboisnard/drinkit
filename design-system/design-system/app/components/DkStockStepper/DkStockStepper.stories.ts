@@ -9,6 +9,7 @@ function bottles(quantity: number): string {
 
 const meta = {
   title: 'DrinkIt/Cellar/DkStockStepper',
+  tags: ['beta'],
   component: DkStockStepper,
   parameters: {
     docs: {

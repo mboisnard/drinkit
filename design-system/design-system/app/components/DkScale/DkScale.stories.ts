@@ -5,6 +5,7 @@ import DkScale from './DkScale.vue';
 
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkScale',
+  tags: ['beta'],
   component: DkScale,
   parameters: {
     docs: {
