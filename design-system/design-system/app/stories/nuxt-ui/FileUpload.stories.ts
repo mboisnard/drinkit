@@ -38,5 +38,3 @@ export const AsAButton: Story = showcase({ UButton, UFileUpload }, `
   <UButton label="Add a photo" icon="i-lucide-camera" color="neutral" variant="outline" @click="open()" />
 </UFileUpload>
 `, { height: '100px' });
-
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

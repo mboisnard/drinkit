@@ -37,5 +37,3 @@ export const WithHeaderAndFooter: Story = showcase({ UCard }, `
   <template #footer><p class="text-muted text-sm">Updated today</p></template>
 </UCard>
 `, { height: '220px' });
-
-export const VariantsInDark: Story = { ...Variants, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

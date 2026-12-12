@@ -50,8 +50,6 @@ export const Logo: Story = {
   play: eachImageLoads(1),
 };
 
-export const LogoInDark: Story = { ...Logo, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The favicon and any place under 20 px: the bottles alone, larger, and only the cognac keeps its punt */
 export const Symbol: Story = {
   render: () => ({
@@ -81,5 +79,3 @@ export const Loader: Story = {
   }),
   play: eachImageLoads(2),
 };
-
-export const LoaderInDark: Story = { ...Loader, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

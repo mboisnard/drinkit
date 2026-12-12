@@ -51,8 +51,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** Before the first rating of the user: no line For you */
 export const WithoutForYou: Story = {
   args: {
@@ -77,8 +75,6 @@ export const WithoutForYou: Story = {
   },
 };
 
-export const WithoutForYouInDark: Story = { ...WithoutForYou, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** Answers an AI wrote, its provenance under them */
 export const Generated: Story = {
   render: (args) => ({
@@ -94,8 +90,6 @@ export const Generated: Story = {
   }),
 };
 
-export const GeneratedInDark: Story = { ...Generated, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** While the answers load */
 export const Loading: Story = {
   args: { loading: true },
@@ -103,5 +97,3 @@ export const Loading: Story = {
     await expect(within(canvasElement).queryByRole('term')).toBeNull();
   },
 };
-
-export const LoadingInDark: Story = { ...Loading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

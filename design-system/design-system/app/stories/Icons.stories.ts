@@ -1,5 +1,5 @@
 import UIcon from '@nuxt/ui/components/Icon.vue';
-import type { Meta, StoryObj } from '@storybook-vue/nuxt';
+import type { Meta, StoryContext, StoryObj } from '@storybook-vue/nuxt';
 import { expect, waitFor } from 'storybook/test';
 import tokens from '@drinkit/design-tokens/tokens.json' with { type: 'json' };
 import { drinkFamilies } from '../config/vocabulary.ts';
@@ -47,22 +47,20 @@ function gallery(icons: readonly string[], tinted = false): Story {
   };
 }
 
-function eachLiquidTakesItsFamily(theme: Theme): Story['play'] {
-  return async ({ canvasElement }) => {
-    // The svg mode draws an icon once its data has loaded
-    await waitFor(async () => {
-      const liquids = drinkFamilies.map((family) => canvasElement.querySelector(`.dk-fam-${family} [mask]`));
+// The liquid of each family takes its token, in the color mode of the run
+async function eachLiquidTakesItsFamily({ canvasElement, globals }: StoryContext): Promise<void> {
+  const theme: Theme = globals.theme === 'dark' ? 'dark' : 'light';
 
-      await expect(liquids.map((liquid) => liquid && getComputedStyle(liquid).fill))
-        .toEqual(drinkFamilies.map((family) => rgbOf(TOKENS[`drink.${family}`]?.[theme]?.value)));
-    });
-  };
+  // The svg mode draws an icon once its data has loaded
+  await waitFor(async () => {
+    const liquids = drinkFamilies.map((family) => canvasElement.querySelector(`.dk-fam-${family} [mask]`));
+
+    await expect(liquids.map((liquid) => liquid && getComputedStyle(liquid).fill))
+      .toEqual(drinkFamilies.map((family) => rgbOf(TOKENS[`drink.${family}`]?.[theme]?.value)));
+  });
 }
 
-export const Families: Story = { ...gallery(drinkFamilies, true), play: eachLiquidTakesItsFamily('light') };
-
-// Hidden from the sidebar, where the toolbar switches the theme, but run by the tests
-export const FamiliesInDark: Story = { ...Families, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' }, play: eachLiquidTakesItsFamily('dark') };
+export const Families: Story = { ...gallery(drinkFamilies, true), play: eachLiquidTakesItsFamily };
 
 export const Drinks: Story = gallery(ICONS.filter((icon) => !TASTES.test(icon) && !OTHER_KINDS.has(icon)));
 

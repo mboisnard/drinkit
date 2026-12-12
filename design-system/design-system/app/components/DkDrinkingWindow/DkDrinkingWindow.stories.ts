@@ -39,8 +39,6 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The same bottle in each phase: only the year marked and the word change */
 export const Phases: Story = {
   parameters: { docs: { story: { height: '420px' } } },
@@ -53,8 +51,6 @@ export const Phases: Story = {
   }),
 };
 
-export const PhasesInDark: Story = { ...Phases, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A bottle forgotten past its window: the timeline stretches to the year marked */
 export const PastItsWindow: Story = {
   args: { year: 2048, phaseLabel: 'Drink soon' },
@@ -65,5 +61,3 @@ export const PastItsWindow: Story = {
     await expect(canvas.getByText('2048')).toBeVisible();
   },
 };
-
-export const PastItsWindowInDark: Story = { ...PastItsWindow, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

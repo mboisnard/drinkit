@@ -49,13 +49,9 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const OneCocktail: Story = {
   args: { count: 1, label: `${ginBottle.name} unlocks 1 cocktail`, description: ginCocktails[0]?.name },
 };
-
-export const OneCocktailInDark: Story = { ...OneCocktail, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** No cocktail more: nothing renders */
 export const None: Story = {
@@ -65,5 +61,3 @@ export const None: Story = {
     await expect(canvasElement.textContent.trim()).toBe('');
   },
 };
-
-export const NoneInDark: Story = { ...None, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

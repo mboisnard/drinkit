@@ -40,5 +40,3 @@ export const Variants: Story = showcase({ UNavigationMenu }, `
 export const Vertical: Story = showcase({ UNavigationMenu }, `
 <UNavigationMenu :items orientation="vertical" class="w-56" />
 `, { height: '160px', setup: () => ({ items: ITEMS }) });
-
-export const VariantsInDark: Story = { ...Variants, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

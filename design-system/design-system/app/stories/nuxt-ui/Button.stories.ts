@@ -66,5 +66,3 @@ export const States: Story = showcase({ UButton }, `
 <UButton label="Unavailable" disabled />
 <UButton label="Delete the cellar" color="error" />
 `);
-
-export const ColorsInDark: Story = { ...Colors, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

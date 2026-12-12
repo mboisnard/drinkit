@@ -39,5 +39,3 @@ export const Group: Story = showcase({ UAvatar, UAvatarGroup }, `
   <UAvatar alt="Noé Durand" />
 </UAvatarGroup>
 `);
-
-export const SizesInDark: Story = { ...Sizes, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

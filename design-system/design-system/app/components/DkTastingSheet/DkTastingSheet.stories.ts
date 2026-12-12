@@ -59,8 +59,6 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A wine adds its palate before the aromas */
 export const WithPalate: Story = {
   parameters: { docs: { story: { height: '620px' } } },
@@ -77,8 +75,4 @@ export const WithPalate: Story = {
   }),
 };
 
-export const WithPalateInDark: Story = { ...WithPalate, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Loading: Story = { args: { loading: true } };
-
-export const LoadingInDark: Story = { ...Loading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

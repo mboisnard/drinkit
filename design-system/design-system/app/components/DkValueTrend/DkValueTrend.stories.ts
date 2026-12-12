@@ -43,21 +43,15 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A quote under the price paid: the word, the arrow and the sign say it together */
 export const Down: Story = {
   args: { series: laubadeXoQuotes, paid: laubadeXo.price.paid, summary: 'Down 6 % since purchase', deltaText: '−6 %' },
 };
 
-export const DownInDark: Story = { ...Down, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** In a list row: a short line and the change, the summary for a screen reader only */
 export const Compact: Story = {
   args: { size: 'sm', class: undefined },
 };
-
-export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** No source quotes this bottle: no line, and the summary says what the cellar counts instead */
 export const NotAvailable: Story = {
@@ -68,5 +62,3 @@ export const NotAvailable: Story = {
     deltaText: undefined,
   },
 };
-
-export const NotAvailableInDark: Story = { ...NotAvailable, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

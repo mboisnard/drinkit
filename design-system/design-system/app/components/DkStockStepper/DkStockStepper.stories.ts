@@ -45,8 +45,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A bottle drunk, then put back by the undo */
 export const UndoARemoval: Story = {
   play: async ({ canvasElement }) => {
@@ -62,8 +60,6 @@ export const UndoARemoval: Story = {
   },
 };
 
-export const UndoARemovalInDark: Story = { ...UndoARemoval, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The last bottle: the slot says what drinking it does */
 export const LastBottle: Story = {
   args: { modelValue: 1 },
@@ -76,8 +72,6 @@ export const LastBottle: Story = {
   }),
 };
 
-export const LastBottleInDark: Story = { ...LastBottle, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** None left: removing turns off, and the wine stays in the history */
 export const Empty: Story = {
   args: { modelValue: 0 },
@@ -86,8 +80,6 @@ export const Empty: Story = {
   },
 };
 
-export const EmptyInDark: Story = { ...Empty, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The most a stepper counts: adding turns off */
 export const Full: Story = {
   args: { modelValue: 99 },
@@ -95,5 +87,3 @@ export const Full: Story = {
     await expect(within(canvasElement).getByRole('button', { name: 'Add a bottle' })).toBeDisabled();
   },
 };
-
-export const FullInDark: Story = { ...Full, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

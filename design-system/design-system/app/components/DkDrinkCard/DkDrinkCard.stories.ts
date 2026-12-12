@@ -78,8 +78,6 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The same bottle in each phase of its window: the word and its icon change, never the color alone */
 export const Statuses: Story = {
   parameters: { docs: { story: { height: '340px' } } },
@@ -93,8 +91,6 @@ export const Statuses: Story = {
     </div>`,
   }),
 };
-
-export const StatusesInDark: Story = { ...Statuses, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** A sealed spirit has no window, so no word of phase, and a bottle no market quotes says so */
 export const WithoutWindow: Story = {
@@ -112,8 +108,6 @@ export const WithoutWindow: Story = {
   },
 };
 
-export const WithoutWindowInDark: Story = { ...WithoutWindow, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A card of a grid, its tile large */
 export const Grid: Story = {
   parameters: { docs: { story: { height: '260px' } } },
@@ -130,8 +124,6 @@ export const Grid: Story = {
     await expect(within(canvasElement).getAllByRole('link')).toHaveLength(2);
   },
 };
-
-export const GridInDark: Story = { ...Grid, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** A dense desktop list, the density set by the page */
 export const Compact: Story = {
@@ -151,8 +143,6 @@ export const Compact: Story = {
   },
 };
 
-export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** While the drink loads, in a list and in a grid */
 export const Loading: Story = {
   parameters: { docs: { story: { height: '320px' } } },
@@ -168,5 +158,3 @@ export const Loading: Story = {
     await expect(within(canvasElement).queryByRole('link')).toBeNull();
   },
 };
-
-export const LoadingInDark: Story = { ...Loading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

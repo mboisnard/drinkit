@@ -31,8 +31,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The user's rating and the community's, side by side and apart */
 export const MineAndCommunity: Story = {
   render: () => ({
@@ -47,8 +45,6 @@ export const MineAndCommunity: Story = {
   }),
 };
 
-export const MineAndCommunityInDark: Story = { ...MineAndCommunity, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** Not rated yet: the text says N/A, and the slot offers to rate */
 export const NotRated: Story = {
   args: { value: undefined, valueText: 'N/A' },
@@ -59,14 +55,10 @@ export const NotRated: Story = {
   }),
 };
 
-export const NotRatedInDark: Story = { ...NotRated, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** In a list row: the stars before the value, the label for a screen reader only */
 export const Compact: Story = {
   args: { value: pontetCanet.rating.community, label: 'Community', valueText: '4.4 · 2,310 reviews', size: 'sm', class: undefined },
 };
-
-export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** A critic's score, quoted with its source under a rating that stays out of 5 */
 export const CriticQuoted: Story = {
@@ -77,8 +69,6 @@ export const CriticQuoted: Story = {
     template: '<DkRating v-bind="args"><p class="mt-1 text-xs text-muted">96 / 100 · Revue du vin de France, 2019</p></DkRating>',
   }),
 };
-
-export const CriticQuotedInDark: Story = { ...CriticQuoted, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** The user picks a rating: a star a click or the arrow keys away */
 export const Input: Story = {
@@ -96,5 +86,3 @@ export const Input: Story = {
     await expect(canvas.getByRole('radio', { name: '4 stars' })).toBeChecked();
   },
 };
-
-export const InputInDark: Story = { ...Input, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

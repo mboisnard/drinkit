@@ -44,5 +44,3 @@ export const Playground: Story = {};
 export const Loading: Story = { args: { data: [], loading: true } };
 
 export const Empty: Story = { args: { data: [], empty: 'No bottle in this cellar yet.' } };
-
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

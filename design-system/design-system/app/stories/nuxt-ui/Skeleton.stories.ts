@@ -33,9 +33,3 @@ export const ABottleInAList: Story = showcase({ USkeleton }, `
   <USkeleton class="h-4 w-40" />
 </div>
 `);
-
-export const ABottleInAListInDark: Story = {
-  ...ABottleInAList,
-  tags: ['!dev', '!autodocs'],
-  globals: { theme: 'dark' },
-};

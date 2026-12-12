@@ -77,8 +77,6 @@ export const ToVerify: Story = {
   },
 };
 
-export const ToVerifyInDark: Story = { ...ToVerify, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A vintage to verify, cleared: an empty value is never added, nor confirmed */
 export const ToVerifyCleared: Story = {
   play: async ({ canvasElement }) => {
@@ -91,8 +89,6 @@ export const ToVerifyCleared: Story = {
     await expect(canvas.getByRole('button', { name: 'Add to my cellar' })).toBeDisabled();
   },
 };
-
-export const ToVerifyClearedInDark: Story = { ...ToVerifyCleared, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** Every field read from 90 %: the bottle can be added at once */
 export const Read: Story = {
@@ -109,8 +105,6 @@ export const Read: Story = {
   },
 };
 
-export const ReadInDark: Story = { ...Read, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A vintage under 60 %: the field stays empty until the user types it in */
 export const Unread: Story = {
   args: { fields: fieldsOf(huetLeMontBlurredScan), summary: 'Result ready, 1 field to fill in: vintage' },
@@ -126,16 +120,12 @@ export const Unread: Story = {
   },
 };
 
-export const UnreadInDark: Story = { ...Unread, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Reading: Story = {
   args: { status: 'reading', summary: 'Reading the label…' },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('status')).toHaveTextContent('Reading the label…');
   },
 };
-
-export const ReadingInDark: Story = { ...Reading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** Nothing could be read: the ways out instead */
 export const Failed: Story = {
@@ -147,5 +137,3 @@ export const Failed: Story = {
     await expect(canvas.getByRole('button', { name: 'Type it in' })).toBeVisible();
   },
 };
-
-export const FailedInDark: Story = { ...Failed, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

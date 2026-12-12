@@ -64,5 +64,3 @@ export const WithActions: Story = showcase({ UAlert }, `
   close
 />
 `, { height: '150px', layout: 'grid gap-3' });
-
-export const ColorsInDark: Story = { ...Colors, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

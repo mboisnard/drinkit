@@ -49,8 +49,6 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** Each kind of alert, read and not read */
 export const Kinds: Story = {
   parameters: { docs: { story: { height: '420px' } } },
@@ -71,5 +69,3 @@ export const Kinds: Story = {
     await expect(within(canvasElement).getAllByRole('status')).toHaveLength(alerts.length);
   },
 };
-
-export const KindsInDark: Story = { ...Kinds, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

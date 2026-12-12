@@ -53,8 +53,6 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A label in the frame: the frame lights up and the tip says so */
 export const Detected: Story = {
   args: { detected: true },
@@ -62,8 +60,6 @@ export const Detected: Story = {
     await expect(within(canvasElement).getByText('Label detected')).toBeVisible();
   },
 };
-
-export const DetectedInDark: Story = { ...Detected, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** The frame takes the shape of what is read: a wide band for a barcode */
 export const Modes: Story = {
@@ -75,8 +71,6 @@ export const Modes: Story = {
   },
 };
 
-export const ModesInDark: Story = { ...Modes, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A device without a torch: no switch */
 export const WithoutTorch: Story = {
   args: { torchLabel: undefined },
@@ -84,5 +78,3 @@ export const WithoutTorch: Story = {
     await expect(within(canvasElement).queryByRole('switch')).toBeNull();
   },
 };
-
-export const WithoutTorchInDark: Story = { ...WithoutTorch, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

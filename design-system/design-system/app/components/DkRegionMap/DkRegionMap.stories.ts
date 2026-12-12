@@ -70,14 +70,10 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A new cellar: the whole world, plain, and the list is empty */
 export const Empty: Story = {
   args: { countries: [], markers: [] },
 };
-
-export const EmptyInDark: Story = { ...Empty, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** Two cuvées of one place: the group opens into a ring of pins, since no zoom splits them */
 export const OnePlace: Story = {

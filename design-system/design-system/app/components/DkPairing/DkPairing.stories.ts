@@ -47,8 +47,6 @@ export const Dishes: Story = {
   },
 };
 
-export const DishesInDark: Story = { ...Dishes, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The bottles of the cellar that go with a dish */
 export const Bottles: Story = {
   args: {
@@ -66,8 +64,6 @@ export const Bottles: Story = {
   },
 };
 
-export const BottlesInDark: Story = { ...Bottles, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Empty: Story = {
   args: { items: [] },
   render: (args) => ({
@@ -77,8 +73,4 @@ export const Empty: Story = {
   }),
 };
 
-export const EmptyInDark: Story = { ...Empty, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Loading: Story = { args: { loading: true } };
-
-export const LoadingInDark: Story = { ...Loading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
