@@ -19,7 +19,9 @@ internal class SmtpEmailDelivery(private val mailSender: JavaMailSender) {
         helper.setFrom(email.sender.value)
         helper.setTo(email.recipients.addresses().toTypedArray())
         helper.setSubject(email.subject.value)
-        helper.setText(email.content.value, email.content.isHtmlFormat)
+        val content = email.content
+        if (content.html == null) helper.setText(content.text) else helper.setText(content.text, content.html)
+        content.inline.forEach { (contentId, image) -> helper.addInline(contentId, image) }
 
         try {
             mailSender.send(message)

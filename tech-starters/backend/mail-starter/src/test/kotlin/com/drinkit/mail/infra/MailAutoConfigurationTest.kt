@@ -1,6 +1,8 @@
 package com.drinkit.mail.infra
 
+import com.drinkit.mail.Content
 import com.drinkit.mail.EmailSender
+import com.drinkit.mail.EmailTemplates
 import com.drinkit.mail.SpyEmailSender
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
@@ -11,6 +13,7 @@ import org.springframework.boot.SpringApplication
 import org.springframework.boot.test.context.runner.ApplicationContextRunner
 import org.springframework.core.NestedExceptionUtils.getMostSpecificCause
 import org.springframework.mail.javamail.JavaMailSenderImpl
+import java.util.Locale.ENGLISH
 
 internal class MailAutoConfigurationTest {
 
@@ -85,6 +88,43 @@ internal class MailAutoConfigurationTest {
             .run { context ->
                 // When & Then
                 context.getBeanNamesForType(EmailSender::class.java).size shouldBe 0
+            }
+    }
+
+    @Test
+    fun `renders the templates of the mail folder of the classpath by default`() {
+        runner.run { context ->
+            // When & Then
+            context.getBean<EmailTemplates>().render("greeting", ENGLISH) { "Jane" }.text shouldBe "Hello Jane\n"
+        }
+    }
+
+    @Test
+    fun `renders the templates of the location the application sets, with or without its trailing slash`() {
+        runner.withPropertyValues("starters.mail.templates.location=classpath:other")
+            .run { context ->
+                // When & Then
+                context.getBean<EmailTemplates>().render("plain", ENGLISH) { "" }.text shouldBe "Plain\n"
+            }
+    }
+
+    @Test
+    fun `backs off when the application declares its own templates`() {
+        val own = EmailTemplates { _, _, _ -> Content(text = "Own") }
+
+        runner.withBean(EmailTemplates::class.java, { own })
+            .run { context ->
+                // When & Then
+                context.getBean<EmailTemplates>() shouldBe own
+            }
+    }
+
+    @Test
+    fun `registers no templates when disabled`() {
+        runner.withPropertyValues("starters.mail.enabled=false")
+            .run { context ->
+                // When & Then
+                context.getBeanNamesForType(EmailTemplates::class.java).size shouldBe 0
             }
     }
 }
