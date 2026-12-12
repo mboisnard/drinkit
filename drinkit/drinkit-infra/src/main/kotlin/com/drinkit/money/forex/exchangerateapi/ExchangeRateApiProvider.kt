@@ -60,9 +60,11 @@ internal class ExchangeRateApiProvider(
                             )
                         }
                     } catch (ex: RestClientException) {
-                        logger.error(
-                            ex,
-                        ) { "Failed to fetch exchange rates from ExchangeRate API for ${baseCurrency.code}" }
+                        // The class name only: a message can hold the request URI, whose path carries the API key
+                        logger.error {
+                            "Failed to fetch exchange rates from ExchangeRate API for ${baseCurrency.code}: " +
+                                ex::class.simpleName
+                        }
                         emptyList()
                     }
                 }
