@@ -90,10 +90,10 @@ export default defineAppConfig({
   header: {
     title: 'DrinkIt',
     logo: {
-      light: '/drinkit/logo-light.svg',
-      dark: '/drinkit/logo-dark.svg',
+      light: '/drinkit/brand/logo.svg',
+      dark: '/drinkit/brand/logo-dark.svg',
       alt: 'DrinkIt',
-      favicon: '/drinkit/favicon.svg',
+      favicon: '/drinkit/brand/symbol.svg',
     },
   },
   github: {

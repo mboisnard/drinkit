@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineNuxtConfig } from 'nuxt/config';
 import { githubAlerts } from './remark/github-alerts';
 
@@ -49,6 +50,8 @@ export default defineNuxtConfig({
     emitRouteChunkError: 'automatic-immediate',
   },
   nitro: {
+    // The logo belongs to the design system, which holds each variant of it
+    publicAssets: [{ dir: fileURLToPath(new URL('../design-system/design-system/app/assets/brand', import.meta.url)), baseURL: '/brand' }],
     prerender: {
       crawlLinks: true,
       failOnError: true,

@@ -115,16 +115,18 @@ and each story with its code, under Introduction and Guidelines pages written in
 through `vue-component-meta`, in the docgen that Storybook 11 runs on its server, which finds a component by the import
 its story's meta names: a story names the component itself, never an alias. The type-aware lint reads no `.vue` file, so
 Nuxt writes a `*.vue` shim for it, while `vue-tsc` keeps reading the props. A docs page draws its first story in the
-page, under the controls that drive it, and the others each in a frame, from the template `.storybook/DocsPage.mdx`. The
-Nuxt UI components the app uses have their page too, themed, in a section named Nuxt UI beside the `Dk*` ones: a
-contributor reads there which component answers which need, whichever library it comes from. Their props table comes
-from the types of Nuxt UI, which the compiler of TypeScript reads when Storybook starts, since its compiled components
-keep neither their types nor their comments: each prop has its category, its control and a description.
+page, under the controls that drive it, and the others each in a frame, from the template `.storybook/DocsPage.mdx`.
+Foundations hold the logo and its variants, SVGs of the layer that the site serves too. The Nuxt UI components the app
+uses have their page too, themed, in a section named Nuxt UI beside the `Dk*` ones: a contributor reads there which
+component answers which need, whichever library it comes from. Their props table comes from the types of Nuxt UI, which
+the compiler of TypeScript reads when Storybook starts, since its compiled components keep neither their types nor their
+comments: each prop has its category, its control and a description.
 
 **Storybook published with the site.** The docs job builds Storybook before the site, which serves it under
 `/drinkit/storybook/` and writes, from its `index.json`, a page for each of its docs pages under a Design system tab. A
 page shows the docs page of Storybook in a frame as tall as its content, with a link that opens it in Storybook, whose
-logo leads back to the site. The site imports no component of the layer: it shows what Storybook built.
+logo leads back to the site. The site imports no component of the layer: it shows what Storybook built, and takes
+its logo and its favicon from the SVGs of the layer.
 
 **Open until its spike.** The color mode waits for a timeboxed trial, and this ADR records its outcome: a test proves
 that its script carries the nonce and raises no CSP violation, in light and in dark.
