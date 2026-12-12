@@ -8,12 +8,7 @@ import playwright from 'eslint-plugin-playwright';
 import tseslint from 'typescript-eslint';
 import vueParser from 'vue-eslint-parser';
 import { folderImportRules } from './folder-imports.ts';
-import { composableUsesReactivity } from './rules/composable-uses-reactivity.ts';
-import { noAsyncComposable } from './rules/no-async-composable.ts';
-import { noModuleState } from './rules/no-module-state.ts';
-import { noUnguardedBrowserGlobal } from './rules/no-unguarded-browser-global.ts';
-import { semanticTokensOnly } from './rules/semantic-tokens-only.ts';
-import { templateDisableHasReason } from './rules/template-disable-has-reason.ts';
+import { drinkitRules } from './rules/index.ts';
 import { translationRules } from './translation-rules.ts';
 
 export interface DrinkitEslintOptions {
@@ -27,14 +22,7 @@ export interface DrinkitEslintOptions {
 
 const drinkit = {
   meta: { name: 'drinkit' },
-  rules: {
-    'composable-uses-reactivity': composableUsesReactivity,
-    'no-async-composable': noAsyncComposable,
-    'no-module-state': noModuleState,
-    'no-unguarded-browser-global': noUnguardedBrowserGlobal,
-    'semantic-tokens-only': semanticTokensOnly,
-    'template-disable-has-reason': templateDisableHasReason,
-  },
+  rules: drinkitRules,
 };
 
 const TEST_FILES = ['**/*.test.ts', '**/*.spec.ts'];
