@@ -129,6 +129,13 @@ page shows the docs page of Storybook in a frame as tall as its content, with a 
 logo leads back to the site. The site imports no component of the layer: it shows what Storybook built, and takes
 its logo and its favicon from the SVGs of the layer.
 
+**Read by an agent.** Claude reads the design system through the MCP server of Storybook, `addon-mcp`, which serves at
+`/mcp` of the dev server the components manifest that Storybook 11 writes from its docgen: each component with its
+description, its props, its slots and the code of each story. `build-storybook` writes the same manifest, published with
+the site. The `nuxt-ui` MCP server of Nuxt UI gives the components of Nuxt UI, and the `design-system` skill sends an
+agent to both and to the source of the tokens, so that it never writes a name from memory. The manifest takes the place
+of a `DESIGN.md`, an `llms.txt` or a `components.json` that the design system would generate.
+
 **Open until its spike.** The color mode waits for a timeboxed trial, and this ADR records its outcome: a test proves
 that its script carries the nonce and raises no CSP violation, in light and in dark.
 
@@ -182,6 +189,10 @@ that its script carries the nonce and raises no CSP violation, in light and in d
   story, and no frame.
 - **A second frame under each page, with the Story view and its controls.** Rejected because the page then drew its
   first story twice. It offered the controls without touching the docs page of Storybook.
+- **A design system in Claude Design, synced with `/design-sync`.** Rejected because `/design-sync` reads React
+  components, by a third-party account that the official pages do not contradict, while those of DrinkIt are Vue. The
+  standalone Claude Design moves into Claude as an artifact on 2026-12-14. It offered the design system to designs drawn
+  in Claude.
 - **Stories that the site renders with `composeStories`.** Rejected for now because the site would import the
   components of the layer and run them in its own Nuxt app, which nothing has tried. It offered controls that change
   the story, and no frame.
@@ -216,4 +227,7 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 
 - [Design Tokens Format Module](https://tr.designtokens.org/format/), W3C Design Tokens Community Group
 - [Design system](https://ui.nuxt.com/docs/getting-started/theme/design-system), Nuxt UI
+- [Storybook MCP](https://storybook.js.org/docs/ai/mcp/overview) and [Manifests](https://storybook.js.org/docs/ai/manifests), Storybook
+- [Nuxt UI and AI](https://ui.nuxt.com/docs/getting-started/ai), Nuxt UI
+- [Claude Design has moved into Claude](https://claude.com/changelog/claude-design-has-moved-into-claude), Anthropic
 - [Mitigate cross-site scripting with a strict CSP](https://web.dev/articles/strict-csp), web.dev

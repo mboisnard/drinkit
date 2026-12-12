@@ -94,6 +94,10 @@ page under its Design system tab. It reads like the documentation of the design 
 - **Lint**: the README of `@drinkit/eslint-config` and of `@drinkit/stylelint-config`, and a page per rule of their own,
   read from the meta of the rule or from the config, so a rule changed changes its page.
 
+An agent reads the components through `addon-mcp`, at `/mcp` of `pnpm storybook`, or without it the manifest
+`manifests/components.json` that `build-storybook` writes and the docs site publishes: the `design-system` skill says
+how.
+
 A docs page follows `.storybook/DocsPage.mdx`: its first story drawn in the page, which the controls under it drive,
 then the others, each in a frame of its own.
 

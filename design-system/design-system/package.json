@@ -38,6 +38,7 @@
     "@storybook-vue/nuxt": "catalog:",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-docs": "catalog:",
+    "@storybook/addon-mcp": "catalog:",
     "@storybook/addon-vitest": "catalog:",
     "@types/d3-geo": "catalog:",
     "@types/node": "catalog:",

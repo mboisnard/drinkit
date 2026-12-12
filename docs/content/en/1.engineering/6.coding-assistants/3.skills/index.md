@@ -50,6 +50,7 @@ the code changes.
 | [`database-change`][skill-database] | Changing the schema or the data, then the jOOQ classes | Editing the changelogs or the generated jOOQ code |
 | [`frontend-feature`][skill-frontend] | Shaping a feature of a Nuxt app, rendered on the server with explicit imports | Editing the sources or the Nuxt configuration of a `-frontend` module, or a frontend tech starter |
 | [`new-backend-tech-starter`][skill-starter] | Creating or aligning a backend [tech starter](../../2.architecture/6.tech-starters.md) | Editing a backend tech starter |
+| [`design-system`][skill-design-system] | Building a screen or a component from the design system, its components read from Storybook and its tokens from their source | Its description, or editing the design system or a `.vue` file of a `-frontend` module |
 | [`new-frontend-tech-starter`][skill-frontend-starter] | Creating a frontend tech starter, a Nuxt layer and a package of the pnpm workspace | Editing a frontend tech starter |
 | [`pentest`][skill-pentest] | Scanning the running application with OWASP ZAP, then triaging the findings | The maintainer, `/pentest` |
 | [`threat-model`][skill-threat-model] | A STRIDE threat model of one feature or flow | The maintainer, `/threat-model` |
@@ -76,6 +77,7 @@ the code changes.
 [skill-tdd]: ./test-driven-development/index.md
 [skill-test-existing]: ./test-existing-code/index.md
 [skill-backend]: ./backend-feature/index.md
+[skill-design-system]: ./design-system/index.md
 [skill-contract]: ./api-contract-change/index.md
 [skill-database]: ./database-change/index.md
 [skill-frontend]: ./frontend-feature/index.md
