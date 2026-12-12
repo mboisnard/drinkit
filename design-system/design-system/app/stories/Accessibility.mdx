@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Accessibility" />
+
+# Accessibility
+
+DrinkIt aims at WCAG 2.2 AA. Each rule below has the test that proves it, or the token that gives its value.
+
+## Proved by the tests
+
+- **Contrast.** Each color declares its kind, `text` for 4.5:1 or `non-text` for 3:1, and the backgrounds it is shown
+  on: `pnpm --filter @drinkit/design-tokens test` fails on each pair under its ratio, in light and in dark.
+- **Each story.** `pnpm --filter @drinkit/design-system test:ui` runs every story in light and in dark with an axe
+  audit, which fails the story on any violation, and its `play` function, which finds the elements by their role and
+  their name, as a screen reader does.
+
+## Given by the tokens
+
+- **Focus.** `dk.focus-ring` and `dk.focus-offset` draw the outline of `:focus-visible`: a focus is never hidden.
+- **Tap areas.** `dk.target-min`, 44 pixels, is the least height and width of what a finger taps.
+- **Motion.** Under `prefers-reduced-motion`, a transition keeps its opacity and drops its transform. The
+  [durations](?path=/docs/foundations-motion--docs) are those of the tokens.
+
+## Written by each component
+
+- **Never the color alone.** A family color goes with its name or its icon, a gain with its sign and its arrow, a
+  status with its word: several family colors look alike to a color blind reader (WCAG 1.4.1).
+- **Every text from the app.** Each visible text and each `aria-label` of a `Dk` component comes as a prop or a slot,
+  from the catalog of the app, in the language of the user.
+- **A change is announced.** A summary that changes with the user's choice, such as the count of a filter, sits in a
+  live region that a screen reader reads out.
+- **An image is named.** A drawing that carries a value, such as the stars of a rating, takes the words of that value
+  through `valueText`; a drawing that only adorns is hidden from the screen reader.
