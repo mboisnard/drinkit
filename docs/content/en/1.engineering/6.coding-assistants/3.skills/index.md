@@ -58,6 +58,7 @@ the code changes.
 | [`harness-change`][skill-harness] | Changing a hook, its test, the Claude Code settings, a skill or a subagent | Editing any of them |
 | [`dependency-change`][skill-dependency] | Adding or bumping a dependency, then the verification metadata and the lock | Editing `gradle/platform`, a build script or a `package.json` |
 | [`build-convention-change`][skill-build-convention] | Changing a convention plugin of `build-logic` | Editing `build-logic` |
+| [`jdk-change`][skill-jdk] | Moving to another JDK: the tools' support checked first, then every place that names the version, then the code moved to what the new JDK brings | Editing the daemon JVM file or the CI setup action |
 | [`documentation-change`][skill-documentation] | Writing or rewriting a page of the site or a README | Editing a page under `docs/content` or a README |
 | [`new-adr`][skill-adr] | Recording a structuring choice the maintainer settled as an [ADR](../../../2.decisions/index.md) | Editing an ADR, or a settled structuring choice |
 | [`caveman`][skill-caveman] | Terse replies to the maintainer in the terminal | `AGENTS.md`, in every session, or `/caveman lite`, `full` or `ultra` |
@@ -89,6 +90,7 @@ the code changes.
 [skill-harness]: ./harness-change/index.md
 [skill-dependency]: ./dependency-change/index.md
 [skill-build-convention]: ./build-convention-change/index.md
+[skill-jdk]: ./jdk-change/index.md
 [skill-documentation]: ./documentation-change/index.md
 [skill-adr]: ./new-adr/index.md
 [skill-caveman]: ./caveman/index.md

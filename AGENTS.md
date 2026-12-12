@@ -34,7 +34,7 @@ whatever the agent, even when no tool loaded it for you.
 - The OpenAPI contract, never the code generated from it: `api-contract-change`. Once DrinkIt is deployed, a breaking
   change goes through expand and contract, even for the frontend.
 - The schema or the jOOQ classes: `database-change`. A dependency, a version or the lock: `dependency-change`
-- A convention plugin of `build-logic`: `build-convention-change`
+- A convention plugin of `build-logic`: `build-convention-change`. The JDK: `jdk-change`
 - A workflow, a Dockerfile, the compose file or the Renovate configuration: `ci-workflow-change`
 - A hook, a setting, a skill or an agent: `harness-change`
 - A page under `docs/content/en` or a README: `documentation-change`
