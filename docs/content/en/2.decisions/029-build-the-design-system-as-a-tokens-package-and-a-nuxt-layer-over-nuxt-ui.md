@@ -102,23 +102,24 @@ token in each theme, and its `a11y/min-contrast` rule reads only the default val
 checks each contrast pair in light and in dark instead. Its token listing format, made for documentation tools, carries
 neither the usage nor the contrast pairs that agents read in `tokens.json`.
 
-**Storybook.** The stories run in Storybook 10 through `@storybook-vue/nuxt`, the framework of `@nuxtjs/storybook`,
+**Storybook.** The stories run in Storybook 11 through `@storybook-vue/nuxt`, the framework of `@nuxtjs/storybook`,
 as its spike showed on Storybook 10.6: each story renders in the Nuxt app of the layer, with its theme, its icons and its
-color mode, which `@storybook/vue3-vite` would have to set up again by hand. Storybook 11 was younger than the seven
-days pnpm waits for a release, and its Nuxt framework still an alpha. `addon-vitest` runs each story as a test in
+color mode, which `@storybook/vue3-vite` would have to set up again by hand. In dev, Storybook runs in the Nuxt dev
+server, and it sorts its sidebar while it indexes the stories, from the `storySorts` of its main config. `addon-vitest` runs each story as a test in
 Chromium, and `addon-a11y` fails a story on any axe violation. A story imports a component by its path, since Nuxt
 ignores the `*.stories.ts` files and leaves their `#components` unresolved, and the color mode reads in Storybook a
 stand-in for the script the server writes into each page.
 
 **Storybook as the documentation.** `addon-docs` gives each component a page: what it is for in DrinkIt, its props table
 and each story with its code, under Introduction and Guidelines pages written in MDX. The props table reads the types
-through `vue-component-meta`, which Storybook ships, since the default `vue-docgen-api` is deprecated. A docs page draws
-its first story in the page, under the controls that drive it, and the others each in a frame, from the template
-`.storybook/DocsPage.mdx`. The Nuxt UI components the app uses have their page too, themed, in a section named Nuxt UI
-beside the `Dk*` ones: a contributor reads there which component answers which need, whichever library it comes from.
-Their props table comes from the types of Nuxt UI, which the compiler of TypeScript reads when Storybook starts, since
-its compiled components keep neither their types nor their comments: each prop has its category, its control and a
-description.
+through `vue-component-meta`, in the docgen that Storybook 11 runs on its server, which finds a component by the import
+its story's meta names: a story names the component itself, never an alias. The type-aware lint reads no `.vue` file, so
+Nuxt writes a `*.vue` shim for it, while `vue-tsc` keeps reading the props. A docs page draws its first story in the
+page, under the controls that drive it, and the others each in a frame, from the template `.storybook/DocsPage.mdx`. The
+Nuxt UI components the app uses have their page too, themed, in a section named Nuxt UI beside the `Dk*` ones: a
+contributor reads there which component answers which need, whichever library it comes from. Their props table comes
+from the types of Nuxt UI, which the compiler of TypeScript reads when Storybook starts, since its compiled components
+keep neither their types nor their comments: each prop has its category, its control and a description.
 
 **Storybook published with the site.** The docs job builds Storybook before the site, which serves it under
 `/drinkit/storybook/` and writes, from its `index.json`, a page for each of its docs pages under a Design system tab. A
@@ -139,13 +140,13 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 - A page passes every text of a component as a prop, which makes its template longer, and the component renders in a
   story with no catalog.
 - The color mode relies on Nuxt UI keeping the nonce on its script across upgrades, which the test of the spike watches.
-- Storybook in dev draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of
-  Nuxt, which Storybook does not run. Its build copies them from the cache of `@nuxt/fonts`, a path a release of either
-  can move.
+- The build of Storybook copies the faces of Geist from the cache of `@nuxt/fonts`, a path a release of either can
+  move.
 - A new story has its page in the site without a line of Markdown, and the site builds only after Storybook.
 - The controls of a docs page drive its first story only: the Story view of Storybook keeps them for the others.
 - A page of documentation draws each story but the first in a frame of a fixed height: the Nuxt framework of Storybook
   shares one Nuxt app context across the stories of a page, which a plugin of the app reads.
+- A generic component of Nuxt UI whose props Storybook's types cannot infer stands in its story as its props type.
 - Each origin a feature adds to the CSP costs a review, and the policy grows one commented line at a time.
 - Any `style` attribute applies, one an injection writes included: it can restyle or hide its element, as a fake
   overlay would, but neither run a script nor read the page.

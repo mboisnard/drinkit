@@ -1,16 +1,11 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import { laubadeXoQuotes, pontetCanetQuotes, jmBlanc, laubadeXo, pontetCanet } from '../../stories/fixture.ts';
 import DkValueTrend from './DkValueTrend.vue';
-import type { DkValueTrendProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const valueTrend = DkValueTrend as unknown as DefineComponent<DkValueTrendProps>;
 
 const meta = {
   title: 'DrinkIt/Time and value/DkValueTrend',
-  component: valueTrend,
+  component: DkValueTrend,
   parameters: {
     docs: {
       story: { height: '200px' },
@@ -33,11 +28,11 @@ paid drawn as a dashed line under it.
     class: 'w-80',
   },
   render: (args) => ({
-    components: { DkValueTrend: valueTrend },
+    components: { DkValueTrend },
     setup: () => ({ args }),
     template: '<DkValueTrend v-bind="args"><p class="text-xs text-muted">Wine-Searcher, 2 November 2026</p></DkValueTrend>',
   }),
-} satisfies Meta<typeof valueTrend>;
+} satisfies Meta<typeof DkValueTrend>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

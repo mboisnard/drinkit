@@ -74,7 +74,7 @@ own: a component reads the semantic tokens, as the lint checks.
 
 ## Stories
 
-Storybook 10 renders the stories of `app/` in the Nuxt app of the layer, through `@storybook-vue/nuxt`.
+Storybook 11 renders the stories of `app/` in the Nuxt app of the layer, through `@storybook-vue/nuxt`.
 `pnpm --filter @drinkit/design-system storybook` opens it on port 6006, themed with the tokens, with a toolbar for the
 light or dark color mode and the mobile and desktop viewports. `build-storybook` writes it to `storybook-static/`, which
 the docs site publishes under `/drinkit/storybook/`, with a page for each docs page under its Design system tab. It
@@ -83,7 +83,7 @@ reads like the documentation of the design system:
 - **Introduction** and **Guidelines**, two MDX pages of `app/stories/`: what the layer is, and which component answers
   which need.
 - **Foundations**: the colors, read from `tokens.json` with what each one is for, and the drink icons.
-- **DrinkIt**, by kind, in the order of `.storybook/preview.ts`: a page per `Dk` component, with what it is for, its
+- **DrinkIt**, by kind, in the order of the `storySorts` of `.storybook/main.ts`: a page per `Dk` component, with what it is for, its
   props table read from its types, and a story per state, light and dark.
 - **Nuxt UI**, by kind, Actions, Forms, Navigation, Feedback, Display and Overlays: a page per component of Nuxt UI,
   themed by the tokens, from `addon-docs`, with what it is for in DrinkIt, its playground, its props table and a
@@ -103,8 +103,10 @@ control its type calls for, and says what a prop that a DrinkIt page sets does w
 Rules of a story:
 
 - **Typed.** A story is `satisfies Meta<typeof Component>`, and `typecheck` reads the stories and `.storybook/`: a prop
-  renamed without its stories fails it. A generic component of Nuxt UI, such as `UInput`, stands as its props type,
-  `DefineComponent<InputProps>`, which Storybook's types can take.
+  renamed without its stories fails it. The type-aware lint reads no `.vue` file: the `*.vue` shim that Nuxt writes for
+  it, `typescript.shim`, types a component there, while `vue-tsc` keeps reading its props. A generic component of Nuxt
+  UI whose props Storybook's types cannot infer, such as `UInput`, stands as its props type, `DefineComponent<InputProps>`.
+  A story binds a `v-model` on its args, such as `v-model="args.modelValue"`: the args of a Vue story are reactive.
 - **Tested.** `pnpm --filter @drinkit/design-system test:ui` runs each story in Chromium through `addon-vitest`: its
   `play` function, and `addon-a11y`, which fails the story on any axe violation. A twin `<Story>InDark` runs a story in
   dark, tagged `!dev` and `!autodocs` to stay out of the tree and the pages. Storybook reads the tags in the source:
@@ -126,8 +128,8 @@ page: the tokens, the fonts, the color mode and the contrast of each page.
 
 ## Limits
 
-- Storybook in dev draws the stories in the fallback fonts: `@nuxt/fonts` writes the faces of Geist in the build of
-  Nuxt, which Storybook does not run. `build-storybook` copies them from the cache of `@nuxt/fonts`.
+- `build-storybook` leaves out the faces of Geist that `@nuxt/fonts` writes to its cache, and copies them from there:
+  Storybook in dev runs in the Nuxt dev server, which serves them.
 - The controls of a docs page drive its first story only: the others render in a frame each, which the Story view
   drives.
 - A page of documentation draws each story but the first in a frame of a fixed height, which a story sets when its

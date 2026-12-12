@@ -1,21 +1,14 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import { jacquesson746, pontetCanet } from '../../stories/fixture.ts';
 import DkAiLabel from '../DkAiLabel/DkAiLabel.vue';
-import type { DkAiLabelProps } from '../DkAiLabel/types.ts';
 import DkQuickRead from './DkQuickRead.vue';
-import type { DkQuickReadProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const quickRead = DkQuickRead as unknown as DefineComponent<DkQuickReadProps>;
-const aiLabel = DkAiLabel as unknown as DefineComponent<DkAiLabelProps>;
 
 const { window } = pontetCanet;
 
 const meta = {
   title: 'DrinkIt/Identity/DkQuickRead',
-  component: quickRead,
+  component: DkQuickRead,
   parameters: {
     docs: {
       story: { height: '220px' },
@@ -51,7 +44,7 @@ and when to open it. A short sentence each, and a line that backs it up.
     },
     class: 'w-[40rem]',
   },
-} satisfies Meta<typeof quickRead>;
+} satisfies Meta<typeof DkQuickRead>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -89,7 +82,7 @@ export const WithoutForYouInDark: Story = { ...WithoutForYou, tags: ['!dev', '!a
 /** Answers an AI wrote, its provenance under them */
 export const Generated: Story = {
   render: (args) => ({
-    components: { DkQuickRead: quickRead, DkAiLabel: aiLabel },
+    components: { DkQuickRead, DkAiLabel },
     setup: () => ({ args }),
     template: `<DkQuickRead v-bind="args">
       <template #ai>

@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { TabsProps } from '@nuxt/ui';
 import UTabs from '@nuxt/ui/components/Tabs.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
@@ -7,8 +5,7 @@ import theme from '#build/ui/tabs';
 
 const meta = {
   title: 'Nuxt UI/Navigation/Tabs',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UTabs as unknown as DefineComponent<TabsProps>,
+  component: UTabs,
   parameters: {
     docs: {
       story: { height: '150px' },
@@ -31,7 +28,7 @@ const meta = {
       { label: 'Moves', icon: 'i-lucide-arrow-left-right', content: '3 bottles moved this month.' },
     ],
   },
-} satisfies Meta<DefineComponent<TabsProps>>;
+} satisfies Meta<typeof UTabs>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

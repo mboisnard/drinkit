@@ -1,20 +1,14 @@
-import { ref } from 'vue';
-import type { DefineComponent } from 'vue';
 import UButton from '@nuxt/ui/components/Button.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, userEvent, within } from 'storybook/test';
 import { pontetCanet } from '../../stories/fixture.ts';
 import DkRating from './DkRating.vue';
-import type { DkRatingProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const rating = DkRating as unknown as DefineComponent<DkRatingProps & { value?: number }>;
 
 const STARS = ['1 star', '2 stars', '3 stars', '4 stars', '5 stars'];
 
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkRating',
-  component: rating,
+  component: DkRating,
   parameters: {
     docs: {
       description: {
@@ -30,7 +24,7 @@ star differ by their shape, not their color alone.
     },
   },
   args: { value: pontetCanet.rating.mine, label: 'My rating', valueText: '4.5 / 5', class: 'w-56' },
-} satisfies Meta<typeof rating>;
+} satisfies Meta<typeof DkRating>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -42,7 +36,7 @@ export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodoc
 /** The user's rating and the community's, side by side and apart */
 export const MineAndCommunity: Story = {
   render: () => ({
-    components: { DkRating: rating },
+    components: { DkRating },
     setup: () => ({ rating: pontetCanet.rating }),
     template: `<div class="flex gap-8">
       <DkRating :value="rating.mine" label="My rating" value-text="4.5 / 5" />
@@ -59,7 +53,7 @@ export const MineAndCommunityInDark: Story = { ...MineAndCommunity, tags: ['!dev
 export const NotRated: Story = {
   args: { value: undefined, valueText: 'N/A' },
   render: (args) => ({
-    components: { DkRating: rating, UButton },
+    components: { DkRating, UButton },
     setup: () => ({ args }),
     template: '<DkRating v-bind="args"><UButton label="Rate" variant="link" class="p-0" /></DkRating>',
   }),
@@ -78,7 +72,7 @@ export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], g
 export const CriticQuoted: Story = {
   args: { value: pontetCanet.rating.community, label: 'Community', valueText: '4.4 / 5' },
   render: (args) => ({
-    components: { DkRating: rating },
+    components: { DkRating },
     setup: () => ({ args }),
     template: '<DkRating v-bind="args"><p class="mt-1 text-xs text-muted">96 / 100 · Revue du vin de France, 2019</p></DkRating>',
   }),
@@ -90,9 +84,9 @@ export const CriticQuotedInDark: Story = { ...CriticQuoted, tags: ['!dev', '!aut
 export const Input: Story = {
   args: { mode: 'input', value: 3, valueText: 'Pick a star', starLabels: STARS },
   render: (args) => ({
-    components: { DkRating: rating },
-    setup: () => ({ args, value: ref(args.value) }),
-    template: '<DkRating v-bind="args" v-model:value="value" />',
+    components: { DkRating },
+    setup: () => ({ args }),
+    template: '<DkRating v-bind="args" v-model:value="args.value" />',
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

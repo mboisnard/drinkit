@@ -1,19 +1,14 @@
-import type { DefineComponent } from 'vue';
 import UButton from '@nuxt/ui/components/Button.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import { ginBottle, ginCocktails } from '../../stories/fixture.ts';
 import DkUnlockHint from './DkUnlockHint.vue';
-import type { DkUnlockHintProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const unlockHint = DkUnlockHint as unknown as DefineComponent<DkUnlockHintProps>;
 
 const LABEL = `${ginBottle.name} unlocks ${String(ginCocktails.length)} cocktails`;
 
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkUnlockHint',
-  component: unlockHint,
+  component: DkUnlockHint,
   parameters: {
     docs: {
       story: { height: '140px' },
@@ -34,13 +29,13 @@ names and a link.
     class: 'w-96',
   },
   render: (args) => ({
-    components: { DkUnlockHint: unlockHint, UButton },
+    components: { DkUnlockHint, UButton },
     setup: () => ({ args }),
     template: `<DkUnlockHint v-bind="args">
       <template #action><UButton label="See them" variant="outline" color="neutral" to="/cocktails" /></template>
     </DkUnlockHint>`,
   }),
-} satisfies Meta<typeof unlockHint>;
+} satisfies Meta<typeof DkUnlockHint>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

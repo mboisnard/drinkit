@@ -1,13 +1,8 @@
-import type { DefineComponent } from 'vue';
 import UButton from '@nuxt/ui/components/Button.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import { alerts } from '../../stories/fixture.ts';
 import DkAlertCard from './DkAlertCard.vue';
-import type { DkAlertCardProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const alertCard = DkAlertCard as unknown as DefineComponent<DkAlertCardProps>;
 
 const TEXTS = {
   drinkSoon: { label: 'Le Bourg 2014 is to drink soon', description: 'Its window ends in 2028.' },
@@ -18,7 +13,7 @@ const TEXTS = {
 
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkAlertCard',
-  component: alertCard,
+  component: DkAlertCard,
   parameters: {
     docs: {
       story: { height: '160px' },
@@ -33,14 +28,14 @@ last bottle. Its kind gives its icon and its color, the app gives its words.
     },
   },
   args: { kind: 'drinkSoon', ...TEXTS.drinkSoon, unreadLabel: 'New', class: 'w-96' },
-} satisfies Meta<typeof alertCard>;
+} satisfies Meta<typeof DkAlertCard>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   render: (args) => ({
-    components: { DkAlertCard: alertCard, UButton },
+    components: { DkAlertCard, UButton },
     setup: () => ({ args }),
     template: `<DkAlertCard v-bind="args">
       <template #actions><UButton label="See the bottle" size="xs" color="neutral" variant="outline" /></template>
@@ -60,7 +55,7 @@ export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodoc
 export const Kinds: Story = {
   parameters: { docs: { story: { height: '420px' } } },
   render: () => ({
-    components: { DkAlertCard: alertCard },
+    components: { DkAlertCard },
     setup: () => ({ alerts, texts: TEXTS }),
     template: `<div class="grid w-96 gap-3">
       <DkAlertCard

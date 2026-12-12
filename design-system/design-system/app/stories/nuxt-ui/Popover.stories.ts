@@ -1,13 +1,10 @@
-import type { DefineComponent } from 'vue';
-import type { PopoverProps } from '@nuxt/ui';
 import UButton from '@nuxt/ui/components/Button.vue';
 import UPopover from '@nuxt/ui/components/Popover.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
 const meta = {
   title: 'Nuxt UI/Overlays/Popover',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UPopover as unknown as DefineComponent<PopoverProps>,
+  component: UPopover,
   parameters: {
     docs: {
       story: { height: '220px' },
@@ -32,7 +29,7 @@ const meta = {
       <template #content><p class="w-64 p-4">Ready from 2025 to 2040, at its peak around 2030.</p></template>
     </UPopover>`,
   }),
-} satisfies Meta<DefineComponent<PopoverProps>>;
+} satisfies Meta<typeof UPopover>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

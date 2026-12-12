@@ -1,16 +1,11 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { dinnerPhotos, pontetCanet } from '../../stories/fixture.ts';
 import DkGallery from './DkGallery.vue';
-import type { DkGalleryProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const gallery = DkGallery as unknown as DefineComponent<DkGalleryProps>;
 
 const meta = {
   title: 'DrinkIt/Search and media/DkGallery',
-  component: gallery,
+  component: DkGallery,
   parameters: {
     docs: {
       story: { height: '300px' },
@@ -25,7 +20,7 @@ drink when there is none.
     },
   },
   args: { items: dinnerPhotos, family: pontetCanet.family, type: pontetCanet.type, label: 'Photos of the dinner', class: 'w-80' },
-} satisfies Meta<typeof gallery>;
+} satisfies Meta<typeof DkGallery>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -62,7 +57,7 @@ export const SingleInDark: Story = { ...Single, tags: ['!dev', '!autodocs'], glo
 export const Empty: Story = {
   args: { items: [] },
   render: (args) => ({
-    components: { DkGallery: gallery },
+    components: { DkGallery },
     setup: () => ({ args }),
     template: '<DkGallery v-bind="args"><template #empty><p class="text-sm text-muted">No photo yet</p></template></DkGallery>',
   }),

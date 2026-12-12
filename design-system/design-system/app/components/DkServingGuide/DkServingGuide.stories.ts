@@ -1,16 +1,11 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import { jacquesson746Serving, pontetCanetServing, jacquesson746, pontetCanet } from '../../stories/fixture.ts';
 import DkServingGuide from './DkServingGuide.vue';
-import type { DkServingGuideProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const servingGuide = DkServingGuide as unknown as DefineComponent<DkServingGuideProps>;
 
 const meta = {
   title: 'DrinkIt/Time and value/DkServingGuide',
-  component: servingGuide,
+  component: DkServingGuide,
   parameters: {
     docs: {
       story: { height: '220px' },
@@ -34,7 +29,7 @@ scale of serving temperatures, its glass and the air it needs.
     decantLabel: 'Decant for 1 hour',
     class: 'w-80',
   },
-} satisfies Meta<typeof servingGuide>;
+} satisfies Meta<typeof DkServingGuide>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

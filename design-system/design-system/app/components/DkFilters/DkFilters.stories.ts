@@ -1,14 +1,9 @@
 import { computed, ref } from 'vue';
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import type { DrinkFamily } from '../../config/vocabulary.ts';
 import { bottles } from '../../stories/fixture.ts';
 import DkFilters from './DkFilters.vue';
-import type { DkFiltersProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const filters = DkFilters as unknown as DefineComponent<DkFiltersProps>;
 
 const FAMILY_WORDS: Partial<Record<DrinkFamily, string>> = {
   'wine': 'Wine', 'rose': 'Rosé', 'sparkling': 'Sparkling', 'whisky': 'Whisky', 'rum': 'Rum',
@@ -37,7 +32,7 @@ const FACETS = [
 
 const meta = {
   title: 'DrinkIt/Search and media/DkFilters',
-  component: filters,
+  component: DkFilters,
   parameters: {
     docs: {
       story: { height: '520px' },
@@ -55,7 +50,7 @@ on a desktop, with a badge for each value kept.
   },
   args: { facets: FACETS, label: 'Filters', applyLabel: '', resetLabel: 'Clear all', class: 'max-w-xs' },
   render: (args) => ({
-    components: { DkFilters: filters },
+    components: { DkFilters },
     setup: () => {
       const selection = ref<Record<string, string[]>>(args.layout === 'panel' ? { family: ['wine'] } : {});
       const kept = computed(() => bottles.filter((bottle) => Object.entries(selection.value)
@@ -65,7 +60,7 @@ on a desktop, with a badge for each value kept.
     },
     template: '<DkFilters v-bind="args" v-model="selection" :apply-label />',
   }),
-} satisfies Meta<typeof filters>;
+} satisfies Meta<typeof DkFilters>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

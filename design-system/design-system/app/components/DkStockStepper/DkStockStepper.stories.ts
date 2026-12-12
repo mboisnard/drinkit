@@ -1,13 +1,7 @@
-import { computed, ref } from 'vue';
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, userEvent, within } from 'storybook/test';
 import { pontetCanet } from '../../stories/fixture.ts';
 import DkStockStepper from './DkStockStepper.vue';
-import type { DkStockStepperProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const stockStepper = DkStockStepper as unknown as DefineComponent<DkStockStepperProps & { modelValue: number }>;
 
 function bottles(quantity: number): string {
   return quantity === 1 ? '1 bottle' : `${String(quantity)} bottles`;
@@ -15,7 +9,7 @@ function bottles(quantity: number): string {
 
 const meta = {
   title: 'DrinkIt/Cellar/DkStockStepper',
-  component: stockStepper,
+  component: DkStockStepper,
   parameters: {
     docs: {
       description: {
@@ -40,15 +34,11 @@ out at each change, and a removal that can always be undone. It composes \`UInpu
     undoLabel: 'Undo',
   },
   render: (args) => ({
-    components: { DkStockStepper: stockStepper },
-    setup: () => {
-      const quantity = ref(args.modelValue);
-
-      return { args, quantity, valueText: computed(() => bottles(quantity.value)) };
-    },
-    template: '<DkStockStepper v-bind="args" v-model="quantity" :value-text />',
+    components: { DkStockStepper },
+    setup: () => ({ args, bottles }),
+    template: '<DkStockStepper v-bind="args" v-model="args.modelValue" :value-text="bottles(args.modelValue)" />',
   }),
-} satisfies Meta<typeof stockStepper>;
+} satisfies Meta<typeof DkStockStepper>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -78,13 +68,9 @@ export const UndoARemovalInDark: Story = { ...UndoARemoval, tags: ['!dev', '!aut
 export const LastBottle: Story = {
   args: { modelValue: 1 },
   render: (args) => ({
-    components: { DkStockStepper: stockStepper },
-    setup: () => {
-      const quantity = ref(args.modelValue);
-
-      return { args, quantity, valueText: computed(() => bottles(quantity.value)) };
-    },
-    template: `<DkStockStepper v-bind="args" v-model="quantity" :value-text>
+    components: { DkStockStepper },
+    setup: () => ({ args, bottles }),
+    template: `<DkStockStepper v-bind="args" v-model="args.modelValue" :value-text="bottles(args.modelValue)">
       <p class="text-xs text-muted">The last one: once drunk, it turns finished.</p>
     </DkStockStepper>`,
   }),

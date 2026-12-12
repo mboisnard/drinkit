@@ -1,18 +1,13 @@
-import type { DefineComponent } from 'vue';
 import UButton from '@nuxt/ui/components/Button.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 
 import { monkey47, pontetCanet, tempierRose } from '../../stories/fixture.ts';
 import DkPrice from './DkPrice.vue';
-import type { DkPriceProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const price = DkPrice as unknown as DefineComponent<DkPriceProps>;
 
 const meta = {
   title: 'DrinkIt/Time and value/DkPrice',
-  component: price,
+  component: DkPrice,
   parameters: {
     docs: {
       story: { height: '150px' },
@@ -38,13 +33,13 @@ its words go together, the color of a gain or a loss never alone.
     class: 'w-72',
   },
   render: (args) => ({
-    components: { DkPrice: price },
+    components: { DkPrice },
     setup: () => ({ args }),
     template: `<DkPrice v-bind="args">
       <p class="text-xs text-muted">+96 € a bottle, up. Market quote of 2 November, Wine-Searcher.</p>
     </DkPrice>`,
   }),
-} satisfies Meta<typeof price>;
+} satisfies Meta<typeof DkPrice>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -70,7 +65,7 @@ export const Loss: Story = {
     gapText: '−9 %',
   },
   render: (args) => ({
-    components: { DkPrice: price },
+    components: { DkPrice },
     setup: () => ({ args }),
     template: `<DkPrice v-bind="args">
       <p class="text-xs text-muted">−3 € a bottle, down. Market quote of 2 November, Wine-Searcher.</p>
@@ -84,7 +79,7 @@ export const LossInDark: Story = { ...Loss, tags: ['!dev', '!autodocs'], globals
 export const NotQuoted: Story = {
   args: { paid: monkey47.price.paid, quote: undefined, paidText: '39 €', quoteText: 'N/A', gapText: undefined },
   render: (args) => ({
-    components: { DkPrice: price, UButton },
+    components: { DkPrice, UButton },
     setup: () => ({ args }),
     template: `<DkPrice v-bind="args">
       <p class="text-xs text-muted">No quote for this bottle: it is too rare or too recent.</p>

@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { InputDateProps } from '@nuxt/ui';
 import UFormField from '@nuxt/ui/components/FormField.vue';
 import UInputDate from '@nuxt/ui/components/InputDate.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
@@ -8,8 +6,7 @@ import theme from '#build/ui/input-date';
 
 const meta = {
   title: 'Nuxt UI/Forms/InputDate',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UInputDate as unknown as DefineComponent<InputDateProps>,
+  component: UInputDate,
   parameters: {
     docs: {
       description: {
@@ -28,7 +25,7 @@ const meta = {
     setup: () => ({ args }),
     template: '<UFormField label="Bought on"><UInputDate v-bind="args" /></UFormField>',
   }),
-} satisfies Meta<DefineComponent<InputDateProps>>;
+} satisfies Meta<typeof UInputDate>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

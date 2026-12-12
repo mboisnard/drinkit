@@ -1,16 +1,11 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import { jacquesson746, lagavulin16, laubadeXo, oldFashioned, pontetCanet, tarasBoulba } from '../../stories/fixture.ts';
 import DkScale from './DkScale.vue';
-import type { DkScaleProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const scale = DkScale as unknown as DefineComponent<DkScaleProps>;
 
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkScale',
-  component: scale,
+  component: DkScale,
   parameters: {
     docs: {
       description: {
@@ -32,7 +27,7 @@ a segment per step of \`config/scales\`, filled up to the step of the value.
     family: jacquesson746.family,
     class: 'w-72',
   },
-} satisfies Meta<typeof scale>;
+} satisfies Meta<typeof DkScale>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -49,7 +44,7 @@ export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodoc
 export const Kinds: Story = {
   parameters: { docs: { story: { height: '420px' } } },
   render: () => ({
-    components: { DkScale: scale },
+    components: { DkScale },
     setup: () => ({
       rows: [
         { kind: 'abv', value: pontetCanet.abv, label: 'Alcohol', valueText: '13.5 %', family: pontetCanet.family },
@@ -86,7 +81,7 @@ export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], g
 /** Thresholds no source confirms yet, said by the app in the slot */
 export const Unverified: Story = {
   render: (args) => ({
-    components: { DkScale: scale },
+    components: { DkScale },
     setup: () => ({ args }),
     template: '<DkScale v-bind="args"><p class="text-xs text-muted">Demonstration thresholds</p></DkScale>',
   }),

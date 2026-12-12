@@ -1,16 +1,11 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, userEvent, within } from 'storybook/test';
 import { oldFashionedSteps } from '../../stories/fixture.ts';
 import DkRecipeSteps from './DkRecipeSteps.vue';
-import type { DkRecipeStepsProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type, with its v-model, stands for the component
-const recipeSteps = DkRecipeSteps as unknown as DefineComponent<DkRecipeStepsProps & { step?: number }>;
 
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkRecipeSteps',
-  component: recipeSteps,
+  component: DkRecipeSteps,
   parameters: {
     docs: {
       story: { height: '280px' },
@@ -28,14 +23,14 @@ while the user makes it.
   },
   args: { steps: oldFashionedSteps, label: 'Method', class: 'w-96' },
   render: (args) => ({
-    components: { DkRecipeSteps: recipeSteps },
+    components: { DkRecipeSteps },
     setup: () => ({ args }),
     template: `<DkRecipeSteps v-bind="args">
       <template #progress="{ step, total }">Step {{ step + 1 }} of {{ total }}</template>
       <template #empty><p class="text-sm text-muted">Method not given</p></template>
     </DkRecipeSteps>`,
   }),
-} satisfies Meta<typeof recipeSteps>;
+} satisfies Meta<typeof DkRecipeSteps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

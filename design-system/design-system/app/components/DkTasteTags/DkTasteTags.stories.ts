@@ -1,12 +1,8 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { aromaGroupOf, pontetCanetDishes, lagavulin16, pontetCanet } from '../../stories/fixture.ts';
 import DkTasteTags from './DkTasteTags.vue';
-import type { DkTasteTagsProps, TasteTag } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type, with its v-model, stands for the component
-const tasteTags = DkTasteTags as unknown as DefineComponent<DkTasteTagsProps & { modelValue?: string[] }>;
+import type { TasteTag } from './types.ts';
 
 function tagsOf(aromas: string[], mine: string[] = []): TasteTag[] {
   return aromas.map((aroma) => ({
@@ -21,7 +17,7 @@ const AROMAS = tagsOf(pontetCanet.aromas);
 
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkTasteTags',
-  component: tasteTags,
+  component: DkTasteTags,
   parameters: {
     docs: {
       story: { height: '160px' },
@@ -37,7 +33,7 @@ group: three to five, the others in a drawer.
     },
   },
   args: { kind: 'aroma', items: AROMAS, label: 'Aromas', max: 3, moreLabel: '+2 · See all' },
-} satisfies Meta<typeof tasteTags>;
+} satisfies Meta<typeof DkTasteTags>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -101,7 +97,7 @@ export const PickerInDark: Story = { ...Picker, tags: ['!dev', '!autodocs'], glo
 export const Empty: Story = {
   args: { items: [] },
   render: (args) => ({
-    components: { DkTasteTags: tasteTags },
+    components: { DkTasteTags },
     setup: () => ({ args }),
     template: '<DkTasteTags v-bind="args"><template #empty><p class="text-sm text-muted">No aroma noted yet</p></template></DkTasteTags>',
   }),

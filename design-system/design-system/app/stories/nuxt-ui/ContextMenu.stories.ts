@@ -1,13 +1,10 @@
-import type { DefineComponent } from 'vue';
-import type { ContextMenuProps } from '@nuxt/ui';
 import UContextMenu from '@nuxt/ui/components/ContextMenu.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { fireEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Nuxt UI/Overlays/ContextMenu',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UContextMenu as unknown as DefineComponent<ContextMenuProps>,
+  component: UContextMenu,
   parameters: {
     docs: {
       story: { height: '240px' },
@@ -41,7 +38,7 @@ const meta = {
       </div>
     </UContextMenu>`,
   }),
-} satisfies Meta<DefineComponent<ContextMenuProps>>;
+} satisfies Meta<typeof UContextMenu>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

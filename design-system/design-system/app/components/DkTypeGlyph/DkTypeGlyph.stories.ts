@@ -1,16 +1,11 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import { drinkFamilies } from '../../config/vocabulary.ts';
 import DkTypeGlyph from './DkTypeGlyph.vue';
-import type { DkTypeGlyphProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const typeGlyph = DkTypeGlyph as unknown as DefineComponent<DkTypeGlyphProps>;
 
 const meta = {
   title: 'DrinkIt/Identity/DkTypeGlyph',
-  component: typeGlyph,
+  component: DkTypeGlyph,
   parameters: {
     docs: {
       description: {
@@ -24,7 +19,7 @@ its type, such as a champagne among the sparkling wines.
     },
   },
   args: { family: 'sparkling', type: 'champagne', label: 'Champagne' },
-} satisfies Meta<typeof typeGlyph>;
+} satisfies Meta<typeof DkTypeGlyph>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -37,7 +32,7 @@ export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodoc
 export const Families: Story = {
   parameters: { docs: { story: { height: '240px' } } },
   render: () => ({
-    components: { DkTypeGlyph: typeGlyph },
+    components: { DkTypeGlyph },
     setup: () => ({ drinkFamilies }),
     template: `<ul class="grid grid-cols-7 gap-4">
       <li v-for="family in drinkFamilies" :key="family" class="flex flex-col items-center gap-1">
@@ -55,7 +50,7 @@ export const FamiliesInDark: Story = { ...Families, tags: ['!dev', '!autodocs'],
 
 export const Sizes: Story = {
   render: (args) => ({
-    components: { DkTypeGlyph: typeGlyph },
+    components: { DkTypeGlyph },
     setup: () => ({ args }),
     template: `<div class="flex items-end gap-4">
       <DkTypeGlyph v-for="size in ['sm', 'md', 'lg']" :key="size" v-bind="args" :size />

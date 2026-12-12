@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { FileUploadProps } from '@nuxt/ui';
 import UButton from '@nuxt/ui/components/Button.vue';
 import UFileUpload from '@nuxt/ui/components/FileUpload.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
@@ -7,8 +5,7 @@ import { showcase } from './showcase.ts';
 
 const meta = {
   title: 'Nuxt UI/Forms/FileUpload',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UFileUpload as unknown as DefineComponent<FileUploadProps>,
+  component: UFileUpload,
   parameters: {
     docs: {
       story: { height: '240px' },
@@ -29,7 +26,7 @@ const meta = {
     accept: 'image/*',
     class: 'w-96 min-h-40',
   },
-} satisfies Meta<DefineComponent<FileUploadProps>>;
+} satisfies Meta<typeof UFileUpload>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

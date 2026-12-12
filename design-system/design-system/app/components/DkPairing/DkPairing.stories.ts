@@ -1,19 +1,14 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import type { PairingStrength } from '../../config/taste.ts';
 import { lambBottles, pontetCanetDishes } from '../../stories/fixture.ts';
 import DkPairing from './DkPairing.vue';
-import type { DkPairingProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const pairing = DkPairing as unknown as DefineComponent<DkPairingProps>;
 
 const STRENGTHS: Record<PairingStrength, string> = { clear: 'Clear', strong: 'Strong', subtle: 'Subtle' };
 
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkPairing',
-  component: pairing,
+  component: DkPairing,
   parameters: {
     docs: {
       story: { height: '240px' },
@@ -40,7 +35,7 @@ with the word of its strength and three segments that draw it.
     })),
     class: 'w-96',
   },
-} satisfies Meta<typeof pairing>;
+} satisfies Meta<typeof DkPairing>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -76,7 +71,7 @@ export const BottlesInDark: Story = { ...Bottles, tags: ['!dev', '!autodocs'], g
 export const Empty: Story = {
   args: { items: [] },
   render: (args) => ({
-    components: { DkPairing: pairing },
+    components: { DkPairing },
     setup: () => ({ args }),
     template: '<DkPairing v-bind="args"><template #empty><p class="text-sm text-muted">No pairing known</p></template></DkPairing>',
   }),

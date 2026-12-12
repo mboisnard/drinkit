@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { InputTagsProps } from '@nuxt/ui';
 import UFormField from '@nuxt/ui/components/FormField.vue';
 import UInputTags from '@nuxt/ui/components/InputTags.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
@@ -8,8 +6,7 @@ import theme from '#build/ui/input-tags';
 
 const meta = {
   title: 'Nuxt UI/Forms/InputTags',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UInputTags as unknown as DefineComponent<InputTagsProps>,
+  component: UInputTags,
   parameters: {
     docs: {
       description: {
@@ -29,7 +26,7 @@ const meta = {
     setup: () => ({ args }),
     template: '<UFormField label="Aromas"><UInputTags v-bind="args" class="w-80" /></UFormField>',
   }),
-} satisfies Meta<DefineComponent<InputTagsProps>>;
+} satisfies Meta<typeof UInputTags>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

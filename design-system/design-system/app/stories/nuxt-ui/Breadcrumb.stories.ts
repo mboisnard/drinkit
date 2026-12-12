@@ -1,12 +1,9 @@
-import type { DefineComponent } from 'vue';
-import type { BreadcrumbProps } from '@nuxt/ui';
 import UBreadcrumb from '@nuxt/ui/components/Breadcrumb.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
 const meta = {
   title: 'Nuxt UI/Navigation/Breadcrumb',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UBreadcrumb as unknown as DefineComponent<BreadcrumbProps>,
+  component: UBreadcrumb,
   parameters: {
     docs: {
       description: {
@@ -27,7 +24,7 @@ const meta = {
       { label: 'Château Margaux 2015' },
     ],
   },
-} satisfies Meta<DefineComponent<BreadcrumbProps>>;
+} satisfies Meta<typeof UBreadcrumb>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
