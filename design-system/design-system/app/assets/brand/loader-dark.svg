@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<style>.bottle{transform-box:fill-box;transform-origin:center;opacity:0;animation:pour 3.2s ease-out infinite}
+@keyframes pour{0%{opacity:0;transform:translateY(-30%) scale(.5)}12%{opacity:1;transform:translateY(0) scale(1.1)}18%,70%{opacity:1;transform:scale(1)}85%,100%{opacity:0;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){.bottle{animation:none;opacity:1}}</style>
+<g fill="none" stroke="#322d28" stroke-width="1.2">
+<circle cx="9" cy="36.98" r="4.4"/>
+<circle cx="19" cy="36.98" r="4.4"/>
+<circle cx="29" cy="36.98" r="4.4"/>
+<circle cx="39" cy="36.98" r="4.4"/>
+<circle cx="14" cy="28.32" r="4.4"/>
+<circle cx="24" cy="28.32" r="4.4"/>
+<circle cx="34" cy="28.32" r="4.4"/>
+<circle cx="19" cy="19.66" r="4.4"/>
+<circle cx="29" cy="19.66" r="4.4"/>
+<circle cx="24" cy="11" r="4.4"/>
+</g>
+<g class="bottle" style="animation-delay:0ms"><circle cx="9" cy="36.98" r="4.6" fill="#a3d65c"/><circle cx="9" cy="36.98" r="1.4" fill="#110e0b"/></g>
+<g class="bottle" style="animation-delay:140ms"><circle cx="19" cy="36.98" r="4.6" fill="#d8a4e8"/><circle cx="19" cy="36.98" r="1.4" fill="#110e0b"/></g>
+<g class="bottle" style="animation-delay:280ms"><circle cx="29" cy="36.98" r="4.6" fill="#fb7192"/><circle cx="29" cy="36.98" r="1.4" fill="#110e0b"/></g>
+<g class="bottle" style="animation-delay:420ms"><circle cx="39" cy="36.98" r="4.6" fill="#7ea6ff"/><circle cx="39" cy="36.98" r="1.4" fill="#110e0b"/></g>
+<g class="bottle" style="animation-delay:560ms"><circle cx="14" cy="28.32" r="4.6" fill="#7ea6ff"/><circle cx="14" cy="28.32" r="1.4" fill="#110e0b"/></g>
+<g class="bottle" style="animation-delay:700ms"><circle cx="24" cy="28.32" r="4.6" fill="#f58bc0"/><circle cx="24" cy="28.32" r="1.4" fill="#110e0b"/></g>
+<g class="bottle" style="animation-delay:840ms"><circle cx="34" cy="28.32" r="4.6" fill="#d8a4e8"/><circle cx="34" cy="28.32" r="1.4" fill="#110e0b"/></g>
+<g class="bottle" style="animation-delay:980ms"><circle cx="19" cy="19.66" r="4.6" fill="#fb7192"/><circle cx="19" cy="19.66" r="1.4" fill="#110e0b"/></g>
+<g class="bottle" style="animation-delay:1120ms"><circle cx="29" cy="19.66" r="4.6" fill="#a3d65c"/><circle cx="29" cy="19.66" r="1.4" fill="#110e0b"/></g>
+<g class="bottle" style="animation-delay:1260ms"><circle cx="24" cy="11" r="4.6" fill="#f0a060"/><circle cx="24" cy="11" r="1.4" fill="#110e0b"/></g>
+</svg>

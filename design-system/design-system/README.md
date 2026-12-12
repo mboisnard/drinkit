@@ -74,15 +74,16 @@ own: a component reads the semantic tokens, as the lint checks.
 
 ## Stories
 
-Storybook 11 renders the stories of `app/` in the Nuxt app of the layer, through `@storybook-vue/nuxt`.
-`pnpm --filter @drinkit/design-system storybook` opens it on port 6006, themed with the tokens, with a toolbar for the
-light or dark color mode and the mobile and desktop viewports. `build-storybook` writes it to `storybook-static/`, which
-the docs site publishes under `/drinkit/storybook/`, with a page for each docs page under its Design system tab. It
-reads like the documentation of the design system:
+Storybook 11 renders the stories of `app/` in the Nuxt app of the layer, through `@storybook-vue/nuxt`. `pnpm --filter
+@drinkit/design-system storybook` opens it on port 6006, themed with the tokens, with a toolbar for the light or dark
+color mode and the mobile and desktop viewports, and the DrinkIt logo in its sidebar and its tab. `build-storybook`
+writes it to `storybook-static/`, which the docs site publishes under `/drinkit/storybook/`, with a page for each docs
+page under its Design system tab. It reads like the documentation of the design system:
 
 - **Introduction** and **Guidelines**, two MDX pages of `app/stories/`: what the layer is, and which component answers
   which need.
-- **Foundations**: the colors, read from `tokens.json` with what each one is for, and the drink icons.
+- **Foundations**: the colors, read from `tokens.json` with what each one is for, the drink icons, and the logo with
+  its variants and its loader, SVGs of `app/assets/brand/` that the docs site serves too.
 - **DrinkIt**, by kind, in the order of the `storySorts` of `.storybook/main.ts`: a page per `Dk` component, with what it is for, its
   props table read from its types, and a story per state, light and dark.
 - **Nuxt UI**, by kind, Actions, Forms, Navigation, Feedback, Display and Overlays: a page per component of Nuxt UI,

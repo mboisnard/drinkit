@@ -16,6 +16,9 @@ export default {
       'Nuxt UI', ['Actions', 'Forms', 'Navigation', 'Feedback', 'Display', 'Overlays'],
     ],
   }],
+  // The logo of the sidebar and the tab, from the variants the design system holds
+  staticDirs: [{ from: '../app/assets/brand', to: '/brand' }],
+  managerHead: (head = '') => `${head}<link rel="icon" type="image/svg+xml" href="brand/symbol.svg">`,
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   framework: '@storybook-vue/nuxt',
   // The props tables of Nuxt UI, read from its types once, which the preview imports

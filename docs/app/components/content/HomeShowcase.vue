@@ -106,7 +106,7 @@
     { label: 'Assistant', icon: 'i-lucide-sparkles', value: 'assistant', seconds: 9 },
   ];
 
-  const favicon = `${useRuntimeConfig().app.baseURL}favicon.svg`;
+  const favicon = `${useRuntimeConfig().app.baseURL}brand/symbol.svg`;
 
   const active = ref('cellar');
   const paused = ref(false);
