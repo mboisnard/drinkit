@@ -5,6 +5,7 @@ import DkValueTrend from './DkValueTrend.vue';
 
 const meta = {
   title: 'DrinkIt/Time and value/DkValueTrend',
+  tags: ['beta'],
   component: DkValueTrend,
   parameters: {
     docs: {

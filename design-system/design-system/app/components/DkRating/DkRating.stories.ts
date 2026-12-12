@@ -8,6 +8,7 @@ const STARS = ['1 star', '2 stars', '3 stars', '4 stars', '5 stars'];
 
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkRating',
+  tags: ['beta'],
   component: DkRating,
   parameters: {
     docs: {

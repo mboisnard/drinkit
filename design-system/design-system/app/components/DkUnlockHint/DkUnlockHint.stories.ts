@@ -8,6 +8,7 @@ const LABEL = `${ginBottle.name} unlocks ${String(ginCocktails.length)} cocktail
 
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkUnlockHint',
+  tags: ['beta'],
   component: DkUnlockHint,
   parameters: {
     docs: {

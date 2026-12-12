@@ -5,6 +5,7 @@ import DkRecipeSteps from './DkRecipeSteps.vue';
 
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkRecipeSteps',
+  tags: ['beta'],
   component: DkRecipeSteps,
   parameters: {
     docs: {

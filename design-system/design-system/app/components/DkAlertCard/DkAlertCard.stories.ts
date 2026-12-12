@@ -13,6 +13,7 @@ const TEXTS = {
 
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkAlertCard',
+  tags: ['beta'],
   component: DkAlertCard,
   parameters: {
     docs: {

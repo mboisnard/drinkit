@@ -17,6 +17,7 @@ const onSubmit = fn();
 
 const meta = {
   title: 'DrinkIt/Scan and AI/DkScanResult',
+  tags: ['beta'],
   component: DkScanResult,
   parameters: {
     docs: {

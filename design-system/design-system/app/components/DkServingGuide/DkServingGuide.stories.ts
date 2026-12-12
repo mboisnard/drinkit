@@ -5,6 +5,7 @@ import DkServingGuide from './DkServingGuide.vue';
 
 const meta = {
   title: 'DrinkIt/Time and value/DkServingGuide',
+  tags: ['beta'],
   component: DkServingGuide,
   parameters: {
     docs: {

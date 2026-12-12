@@ -13,6 +13,7 @@ const REACTIONS: Record<Reaction, string> = {
 
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkTastingSheet',
+  tags: ['beta'],
   component: DkTastingSheet,
   parameters: {
     docs: {
@@ -76,3 +77,6 @@ export const WithPalate: Story = {
 };
 
 export const Loading: Story = { args: { loading: true } };
+
+/** On the screen of a phone, 390 pixels wide */
+export const OnAPhone: Story = { ...Playground, globals: { viewport: { value: 'mobile', isRotated: false } } };

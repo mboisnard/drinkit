@@ -8,6 +8,7 @@ const { window } = pontetCanet;
 
 const meta = {
   title: 'DrinkIt/Identity/DkQuickRead',
+  tags: ['beta'],
   component: DkQuickRead,
   parameters: {
     docs: {

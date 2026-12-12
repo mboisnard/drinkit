@@ -9,6 +9,7 @@ const [paris] = cellars;
 
 const meta = {
   title: 'DrinkIt/Identity/DkListRow',
+  tags: ['stable'],
   component: DkListRow,
   parameters: {
     docs: {
@@ -62,3 +63,6 @@ export const Loading: Story = {
     await expect(within(canvasElement).queryByRole('link')).toBeNull();
   },
 };
+
+/** On the screen of a phone, 390 pixels wide */
+export const OnAPhone: Story = { ...Playground, globals: { viewport: { value: 'mobile', isRotated: false } } };

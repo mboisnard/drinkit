@@ -6,6 +6,7 @@ const EXPLANATION = 'Written by the DrinkIt assistant from the sheet, your notes
 
 const meta = {
   title: 'DrinkIt/Scan and AI/DkAiLabel',
+  tags: ['beta'],
   component: DkAiLabel,
   parameters: {
     docs: {

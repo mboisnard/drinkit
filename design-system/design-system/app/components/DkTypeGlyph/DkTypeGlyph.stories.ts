@@ -5,6 +5,7 @@ import DkTypeGlyph from './DkTypeGlyph.vue';
 
 const meta = {
   title: 'DrinkIt/Identity/DkTypeGlyph',
+  tags: ['beta'],
   component: DkTypeGlyph,
   parameters: {
     docs: {

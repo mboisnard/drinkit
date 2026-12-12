@@ -7,6 +7,7 @@ import DkPrice from './DkPrice.vue';
 
 const meta = {
   title: 'DrinkIt/Time and value/DkPrice',
+  tags: ['beta'],
   component: DkPrice,
   parameters: {
     docs: {

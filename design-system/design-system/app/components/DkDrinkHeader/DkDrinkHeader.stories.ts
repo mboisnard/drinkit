@@ -47,6 +47,7 @@ const onBack = fn();
 
 const meta = {
   title: 'DrinkIt/Identity/DkDrinkHeader',
+  tags: ['beta'],
   component: DkDrinkHeader,
   parameters: {
     docs: {

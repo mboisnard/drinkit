@@ -85,8 +85,9 @@ page under its Design system tab. It reads like the documentation of the design 
 - **Foundations**: the colors, the radius and elevation and the motion, read from `tokens.json` with what each one is
   for, the typography, the drink icons, the logo with its variants and its loader, SVGs of `app/assets/brand/` that
   the docs site serves too, and the rules of accessibility with the test that proves each.
-- **DrinkIt**, by kind, in the order of the `storySorts` of `.storybook/main.ts`: a page per `Dk` component, with what it is for, its
-  props table read from its types, and a story per state, light and dark.
+- **DrinkIt**, by kind, in the order of the `storySorts` of `.storybook/main.ts`: a page per `Dk` component, with what
+  it is for, its props table read from its types, a story per state, and one on a phone when the layout changes there.
+  Its tag `beta` or `stable` says whether a screen of an app uses it yet, which the sidebar filters on.
 - **Nuxt UI**, by kind, Actions, Forms, Navigation, Feedback, Display and Overlays: a page per component of Nuxt UI,
   themed by the tokens, from `addon-docs`, with what it is for in DrinkIt, its playground, its props table and a
   story per facet, variants, colors, sizes or states, each with its code, and a link to its page on ui.nuxt.com. The
@@ -119,7 +120,8 @@ Rules of a story:
   story are reactive.
 - **Tested.** `pnpm --filter @drinkit/design-system test:ui` runs each story in Chromium through `addon-vitest`: its
   `play` function, and `addon-a11y`, which fails the story on any axe violation, in light and in dark: one Vitest
-  project per color mode, each with its `initialGlobals`. A `play` that depends on the mode reads `globals.theme`.
+  project per color mode, each with its `initialGlobals`. A `play` that depends on the mode reads `globals.theme`. A
+  story `OnAPhone` sets `globals.viewport` to `mobile`, which the run applies too.
 - **Documented.** A component's description says when to use it and when not. `showcase()` of
   `app/stories/nuxt-ui/showcase.ts` draws a story from a template that its page shows as code. A story of colors reads
   them from `#build/ui/<component>`, the theme Nuxt UI builds, so a color added to the theme shows without touching
