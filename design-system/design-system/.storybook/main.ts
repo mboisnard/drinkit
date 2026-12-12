@@ -14,6 +14,7 @@ export default {
       'Introduction', 'Guidelines', 'Foundations', 'DrinkIt',
       ['Identity', 'Characteristics and taste', 'Time and value', 'Cellar', 'Scan and AI', 'Search and media', 'Cooking and alerts'],
       'Nuxt UI', ['Actions', 'Forms', 'Navigation', 'Feedback', 'Display', 'Overlays'],
+      'Lint', ['ESLint', ['Overview', 'Rules'], 'Stylelint', ['Overview', 'Rules']],
     ],
   }],
   // The logo of the sidebar and the tab, from the variants the design system holds

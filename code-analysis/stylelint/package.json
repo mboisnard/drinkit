@@ -5,7 +5,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./stylelint.config.ts"
+    ".": "./stylelint.config.ts",
+    "./README.md": "./README.md"
   },
   "scripts": {
     "lint": "eslint --max-warnings 0 .",

@@ -40,7 +40,8 @@ pre-commit hook finds the packages to lint by their `.stylelintrc.json`.
 | `reportDescriptionlessDisables`, `reportNeedlessDisables` | A `stylelint-disable` says why after `--`, and one that disables nothing fails, as an `eslint-disable` |
 | `at-rule-disallowed-list` on `**/*.vue` | No `@apply`, which would bring back a class that `drinkit/semantic-tokens-only` refuses in the template |
 
-These rules keep a component on the semantic tokens, whose contrast the test of
+The Storybook of the design system shows this README as its overview, and gives each rule this config sets a page read
+from the config. These rules keep a component on the semantic tokens, whose contrast the test of
 [`@drinkit/design-tokens`](../../design-system/design-tokens/README.md) checks. The app's CSS may still map a Nuxt UI
 variable to a ramp, as the theme does. The documentation site turns them off in its `.stylelintrc.json`, since it keeps
 its own palette until it takes the tokens.
