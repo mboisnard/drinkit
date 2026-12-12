@@ -45,6 +45,7 @@ the design system.
 | `typescript-eslint` `strictTypeChecked`, `stylisticTypeChecked` | The strictest rules, those that read the types included |
 | `@eslint-community/eslint-comments` `recommended` | No useless nor unlimited `eslint-disable` |
 | `eslint-plugin-compat` `flat/recommended` | No browser API missing from `.browserslistrc` |
+| `eslint-plugin-vuejs-accessibility` `flat/recommended` | In a template, the HTML a screen reader or a keyboard cannot use: an image without `alt`, a control without a label, a click without its key, a positive `tabindex` |
 | `eslint-plugin-check-file` | The file name conventions, one glob each |
 | `@vitest/eslint-plugin` `recommended` | On `*.test.ts` and `*.spec.ts` |
 | `eslint-plugin-playwright` `flat/recommended` | On `test/ui/**` |
@@ -57,6 +58,7 @@ the design system.
 | `@stylistic/max-len` | 120 characters, URLs and strings excepted |
 | `@stylistic/no-multiple-empty-lines` | One blank line at most, none at the start or end of a file |
 | `vue/script-indent` | A `<script>` block indented by one level, as a `<template>` |
+| `vuejs-accessibility/alt-text` | `NuxtImg` needs an `alt` too, as an `img` |
 | `vue/no-undef-components` | A component used without an import fails |
 | `import/order` | `vue`, then `#imports` `#components` `#app`, then `@drinkit/**`, then `~/**`, then relative, alphabetical |
 | `import/no-default-export` | Named exports only, except the files Nuxt reads by their default export |
@@ -109,6 +111,7 @@ its meta, and this README as its overview.
 | `drinkit/no-unguarded-browser-global` | `window`, `document` or `localStorage` outside `onMounted`, `import.meta.client`, a `typeof` check or a function that only runs in the browser |
 | `drinkit/no-async-composable` | An `async` composable, which loses its component after its first `await` |
 | `drinkit/composable-uses-reactivity` | A `use*` function that calls neither Vue, Nuxt nor another composable |
+| `drinkit/button-has-name` | A `button` or a `UButton` without a name a screen reader reads: no `label`, `aria-label`, `aria-labelledby`, text nor image `alt`, such as a button that shows only an icon. `eslint-plugin-vuejs-accessibility` has no rule for the name of a button, and does not know that `UButton` renders one. A `v-bind` of an object passes, since the lint cannot read its keys |
 | `drinkit/template-disable-has-reason` | An `eslint-disable` of a template without its reason after `--`, which `require-description` cannot see |
 | `drinkit/semantic-tokens-only`, unless `designTokens: false` | In a `.vue` file or a `.ts` file under `app/`, a class with a ramp shade such as `bg-cognac-600`, `bg-white`, a raw color in an arbitrary value or property such as `bg-[#fbfaf8]` or `[background:#fbfaf8]`, or a hand-written transition such as `duration-200`, `delay-200`, `ease-in-out` or `transition-[opacity_200ms]`, a zero aside; and a raw color in a `style` or `:style` attribute. In a template it reads `class` and the attributes ending in `class`, and every string of a binding or a script: the contrast test of the tokens sees only the semantic tokens |
 

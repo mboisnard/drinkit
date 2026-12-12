@@ -22,6 +22,7 @@
     "eslint-plugin-check-file": "catalog:",
     "eslint-plugin-compat": "catalog:",
     "eslint-plugin-playwright": "catalog:",
+    "eslint-plugin-vuejs-accessibility": "catalog:",
     "typescript-eslint": "catalog:",
     "vue-eslint-parser": "catalog:"
   },

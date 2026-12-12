@@ -1,4 +1,5 @@
 <template>
+  <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- pauses the autoplay -->
   <div
     class="flex w-full max-w-130 flex-col gap-3"
     @pointerenter="paused = true"

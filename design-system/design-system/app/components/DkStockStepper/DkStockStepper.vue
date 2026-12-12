@@ -29,10 +29,10 @@
         />
       </template>
     </UInputNumber>
-    <output
+    <span
       aria-live="polite"
       class="sr-only"
-    >{{ valueText }}</output>
+    >{{ valueText }}</span>
     <p
       role="status"
       class="flex items-center gap-2 text-sm empty:hidden"
