@@ -5,6 +5,7 @@ import type { Linter } from 'eslint';
 import checkFile from 'eslint-plugin-check-file';
 import compat from 'eslint-plugin-compat';
 import playwright from 'eslint-plugin-playwright';
+import vueAccessibility from 'eslint-plugin-vuejs-accessibility';
 import tseslint from 'typescript-eslint';
 import vueParser from 'vue-eslint-parser';
 import { folderImportRules } from './folder-imports.ts';
@@ -56,6 +57,7 @@ export function drinkitEslint(
     tseslint.configs.stylisticTypeChecked,
     eslintComments.recommended,
     compat.configs['flat/recommended'],
+    vueAccessibility.configs['flat/recommended'],
     {
       linterOptions: { reportUnusedDisableDirectives: 'error' },
       languageOptions: {
@@ -83,6 +85,9 @@ export function drinkitEslint(
         // An eslint-disable of a template says why and goes once unused, as one of a script does
         'vue/comment-directive': ['error', { reportUnusedDisableDirectives: true }],
         'drinkit/template-disable-has-reason': 'error',
+        'drinkit/button-has-name': 'error',
+        // NuxtImg renders an img too
+        'vuejs-accessibility/alt-text': ['error', { img: ['NuxtImg'] }],
         // @stylistic/indent starts a <script> block at column 0 and would fight the indent of one level
         '@stylistic/indent': 'off',
         'vue/script-indent': ['error', 2, { baseIndent: 1, switchCase: 1 }],
