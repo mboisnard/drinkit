@@ -33,13 +33,13 @@ whatever the agent, even when no tool loaded it for you.
 - A test: `test-driven-development` for new behavior, `test-existing-code` for code that has none
 - The OpenAPI contract, never the code generated from it: `api-contract-change`. Once DrinkIt is deployed, a breaking
   change goes through expand and contract, even for the frontend.
-- The schema or the jOOQ classes: `database-change`
-- A dependency, a version or the lock: `dependency-change`
+- The schema or the jOOQ classes: `database-change`. A dependency, a version or the lock: `dependency-change`
 - A convention plugin of `build-logic`: `build-convention-change`
 - A workflow, a Dockerfile, the compose file or the Renovate configuration: `ci-workflow-change`
 - A hook, a setting, a skill or an agent: `harness-change`
 - A page under `docs/content/en` or a README: `documentation-change`
-- The Nuxt app: `frontend-feature`. A tech starter: `new-backend-tech-starter` or `new-frontend-tech-starter`
+- The Nuxt app: `frontend-feature`, its screens and components: `design-system`. A tech starter:
+  `new-backend-tech-starter` or `new-frontend-tech-starter`
 - An issue: `new-issue`. A decision record: `new-adr`. An issue taken to a pull request: `implement-issue`
 
 A skill names its model files by class: find one with `git grep -nwE '(class|interface|object) <Name>'`. Your
