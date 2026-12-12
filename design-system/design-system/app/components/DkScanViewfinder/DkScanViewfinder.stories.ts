@@ -1,17 +1,12 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import DkScanViewfinder from './DkScanViewfinder.vue';
-import type { DkScanViewfinderProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const scanViewfinder = DkScanViewfinder as unknown as DefineComponent<DkScanViewfinderProps>;
 
 const onWithoutCamera = fn();
 
 const meta = {
   title: 'DrinkIt/Scan and AI/DkScanViewfinder',
-  component: scanViewfinder,
+  component: DkScanViewfinder,
   parameters: {
     docs: {
       story: { height: '720px' },
@@ -35,13 +30,13 @@ handles the photo: the viewfinder never touches the camera.
     class: 'max-w-sm',
   },
   render: (args) => ({
-    components: { DkScanViewfinder: scanViewfinder },
+    components: { DkScanViewfinder },
     setup: () => ({ args, onWithoutCamera }),
     template: `<DkScanViewfinder v-bind="args" @without-camera="onWithoutCamera">
       <template #hint>{{ args.detected ? 'Label detected' : 'Center the label in the frame' }}</template>
     </DkScanViewfinder>`,
   }),
-} satisfies Meta<typeof scanViewfinder>;
+} satisfies Meta<typeof DkScanViewfinder>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

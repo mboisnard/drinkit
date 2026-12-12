@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { StepperProps } from '@nuxt/ui';
 import UStepper from '@nuxt/ui/components/Stepper.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
@@ -7,8 +5,7 @@ import theme from '#build/ui/stepper';
 
 const meta = {
   title: 'Nuxt UI/Navigation/Stepper',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UStepper as unknown as DefineComponent<StepperProps>,
+  component: UStepper,
   parameters: {
     docs: {
       story: { height: '150px' },
@@ -32,7 +29,7 @@ const meta = {
       { title: 'Place', description: 'Pick its rack', icon: 'i-lucide-map-pin' },
     ],
   },
-} satisfies Meta<DefineComponent<StepperProps>>;
+} satisfies Meta<typeof UStepper>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

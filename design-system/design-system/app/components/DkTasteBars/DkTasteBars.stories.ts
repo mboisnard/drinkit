@@ -1,4 +1,3 @@
-import type { DefineComponent } from 'vue';
 import UButton from '@nuxt/ui/components/Button.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
@@ -6,10 +5,7 @@ import { provideDensity } from '../../composables/useDensity.ts';
 import { lagavulin16, pontetCanet } from '../../stories/fixture.ts';
 import type { TasteLine } from '../../stories/fixture.ts';
 import DkTasteBars from './DkTasteBars.vue';
-import type { DkTasteBarsProps, TasteBarsRow } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const tasteBars = DkTasteBars as unknown as DefineComponent<DkTasteBarsProps>;
+import type { TasteBarsRow } from './types.ts';
 
 // The words the catalog of the app gives the two ends of each axis
 const ENDS: Record<TasteLine['axis'], [string, string]> = {
@@ -42,7 +38,7 @@ function rowsOf(taste: TasteLine[], bipolar: boolean): TasteBarsRow[] {
 
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkTasteBars',
-  component: tasteBars,
+  component: DkTasteBars,
   parameters: {
     docs: {
       story: { height: '300px' },
@@ -65,7 +61,7 @@ bottle, a diamond for the user, a band for the middle half of the community, and
     legend: { bottle: 'This bottle', mine: 'Your taste', community: 'Community' },
     class: 'w-80',
   },
-} satisfies Meta<typeof tasteBars>;
+} satisfies Meta<typeof DkTasteBars>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -100,7 +96,7 @@ export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], g
 export const NotEnoughReviews: Story = {
   args: { summary: 'Too few reviews for a reliable profile (3).', rows: [] },
   render: (args) => ({
-    components: { DkTasteBars: tasteBars, UButton },
+    components: { DkTasteBars, UButton },
     setup: () => ({ args }),
     template: '<DkTasteBars v-bind="args"><UButton label="Give my review" variant="outline" color="neutral" /></DkTasteBars>',
   }),

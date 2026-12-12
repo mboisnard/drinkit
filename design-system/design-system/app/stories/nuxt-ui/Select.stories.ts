@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { SelectProps } from '@nuxt/ui';
 import UFormField from '@nuxt/ui/components/FormField.vue';
 import USelect from '@nuxt/ui/components/Select.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
@@ -8,8 +6,7 @@ import theme from '#build/ui/select';
 
 const meta = {
   title: 'Nuxt UI/Forms/Select',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: USelect as unknown as DefineComponent<SelectProps>,
+  component: USelect,
   parameters: {
     docs: {
       description: {
@@ -28,7 +25,7 @@ const meta = {
     setup: () => ({ args }),
     template: '<UFormField label="Format"><USelect v-bind="args" class="w-48" /></UFormField>',
   }),
-} satisfies Meta<DefineComponent<SelectProps>>;
+} satisfies Meta<typeof USelect>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

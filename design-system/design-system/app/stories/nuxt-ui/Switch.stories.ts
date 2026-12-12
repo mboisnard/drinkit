@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { SwitchProps } from '@nuxt/ui';
 import USwitch from '@nuxt/ui/components/Switch.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
@@ -7,8 +5,7 @@ import theme from '#build/ui/switch';
 
 const meta = {
   title: 'Nuxt UI/Forms/Switch',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: USwitch as unknown as DefineComponent<SwitchProps>,
+  component: USwitch,
   parameters: {
     docs: {
       description: {
@@ -22,7 +19,7 @@ const meta = {
     },
   },
   args: { label: 'Alert me before the end of the window' },
-} satisfies Meta<DefineComponent<SwitchProps>>;
+} satisfies Meta<typeof USwitch>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

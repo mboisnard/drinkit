@@ -9,11 +9,15 @@ const NUXT_FONTS = fileURLToPath(new URL('../node_modules/.cache/nuxt/.nuxt/cach
 
 export default {
   stories: ['../app/**/*.mdx', '../app/**/*.stories.ts'],
+  storySorts: [{
+    order: [
+      'Introduction', 'Guidelines', 'Foundations', 'DrinkIt',
+      ['Identity', 'Characteristics and taste', 'Time and value', 'Cellar', 'Scan and AI', 'Search and media', 'Cooking and alerts'],
+      'Nuxt UI', ['Actions', 'Forms', 'Navigation', 'Feedback', 'Display', 'Overlays'],
+    ],
+  }],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
-  framework: {
-    name: '@storybook-vue/nuxt',
-    options: { docgen: 'vue-component-meta' },
-  },
+  framework: '@storybook-vue/nuxt',
   // The props tables of Nuxt UI, read from its types once, which the preview imports
   viteFinal: (config) => ({
     ...config,

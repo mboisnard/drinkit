@@ -69,15 +69,6 @@ export default {
   // Each component gets a page of documentation: its description, its props and each story with its code
   tags: ['autodocs'],
   parameters: {
-    options: {
-      storySort: {
-        order: [
-          'Introduction', 'Guidelines', 'Foundations', 'DrinkIt',
-          ['Identity', 'Characteristics and taste', 'Time and value', 'Cellar', 'Scan and AI', 'Search and media', 'Cooking and alerts'],
-          'Nuxt UI', ['Actions', 'Forms', 'Navigation', 'Feedback', 'Display', 'Overlays'],
-        ],
-      },
-    },
     // Each story of a page of documentation in its own frame, but the first, which the page draws for its controls: the
     // framework gives each story its Nuxt app, but a plugin reads the last one created, such as the locale head of
     // i18n-starter, which fails when two stories mount in the same page

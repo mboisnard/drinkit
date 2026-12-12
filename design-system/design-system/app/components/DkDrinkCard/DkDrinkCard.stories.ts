@@ -1,4 +1,3 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import { provideDensity } from '../../composables/useDensity.ts';
@@ -8,9 +7,6 @@ import { huetLeMont, jmBlanc, lagavulin16, laubadeXo, monkey47, pontetCanet, tar
 import type { Bottle } from '../../stories/fixture.ts';
 import DkDrinkCard from './DkDrinkCard.vue';
 import type { DkDrinkCardProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const drinkCard = DkDrinkCard as unknown as DefineComponent<DkDrinkCardProps>;
 
 // The words the catalog of the app gives
 const PHASES: Record<DrinkingWindowPhase, string> = {
@@ -46,7 +42,7 @@ function cardOf(bottle: Bottle, year = 2027): DkDrinkCardProps & { quantity: num
 
 const meta = {
   title: 'DrinkIt/Identity/DkDrinkCard',
-  component: drinkCard,
+  component: DkDrinkCard,
   parameters: {
     docs: {
       description: {
@@ -60,14 +56,14 @@ phase and, in the \`trailing\` slot, its quantity or its price. Five elements at
     },
   },
   args: cardOf(pontetCanet),
-} satisfies Meta<typeof drinkCard>;
+} satisfies Meta<typeof DkDrinkCard>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   render: (args) => ({
-    components: { DkDrinkCard: drinkCard },
+    components: { DkDrinkCard },
     setup: () => ({ args }),
     template: `<div class="w-96">
       <DkDrinkCard v-bind="args"><template #trailing>{{ args.quantity }} in cellar</template></DkDrinkCard>
@@ -88,7 +84,7 @@ export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodoc
 export const Statuses: Story = {
   parameters: { docs: { story: { height: '340px' } } },
   render: () => ({
-    components: { DkDrinkCard: drinkCard },
+    components: { DkDrinkCard },
     setup: () => ({ cards: [2024, 2027, 2035, 2043].map((year) => cardOf(pontetCanet, year)) }),
     template: `<div class="w-96">
       <DkDrinkCard v-for="card in cards" :key="card.status.phase" v-bind="card">
@@ -104,7 +100,7 @@ export const StatusesInDark: Story = { ...Statuses, tags: ['!dev', '!autodocs'],
 export const WithoutWindow: Story = {
   parameters: { docs: { story: { height: '200px' } } },
   render: () => ({
-    components: { DkDrinkCard: drinkCard },
+    components: { DkDrinkCard },
     setup: () => ({ whisky: cardOf(lagavulin16), gin: cardOf(monkey47) }),
     template: `<div class="w-96">
       <DkDrinkCard v-bind="whisky"><template #trailing>{{ whisky.quantity }} in cellar</template></DkDrinkCard>
@@ -122,7 +118,7 @@ export const WithoutWindowInDark: Story = { ...WithoutWindow, tags: ['!dev', '!a
 export const Grid: Story = {
   parameters: { docs: { story: { height: '260px' } } },
   render: () => ({
-    components: { DkDrinkCard: drinkCard },
+    components: { DkDrinkCard },
     setup: () => ({ cards: [cardOf(huetLeMont), cardOf(jmBlanc)] }),
     template: `<div class="grid w-96 grid-cols-2 gap-3">
       <DkDrinkCard v-for="card in cards" :key="card.name" v-bind="card" layout="grid">
@@ -142,7 +138,7 @@ export const Compact: Story = {
   parameters: { docs: { story: { height: '200px' } } },
   decorators: [() => ({ setup: () => { provideDensity('compact'); }, template: '<story />' })],
   render: () => ({
-    components: { DkDrinkCard: drinkCard },
+    components: { DkDrinkCard },
     setup: () => ({ cards: [lagavulin16, tarasBoulba, laubadeXo].map((bottle) => cardOf(bottle)) }),
     template: `<div class="w-96">
       <DkDrinkCard v-for="card in cards" :key="card.name" v-bind="card">
@@ -161,7 +157,7 @@ export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], g
 export const Loading: Story = {
   parameters: { docs: { story: { height: '320px' } } },
   render: () => ({
-    components: { DkDrinkCard: drinkCard },
+    components: { DkDrinkCard },
     setup: () => ({ card: cardOf(pontetCanet) }),
     template: `<div class="grid w-96 gap-3">
       <DkDrinkCard v-bind="card" loading />

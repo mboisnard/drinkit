@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { TimelineProps } from '@nuxt/ui';
 import UTimeline from '@nuxt/ui/components/Timeline.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
@@ -7,8 +5,7 @@ import theme from '#build/ui/timeline';
 
 const meta = {
   title: 'Nuxt UI/Display/Timeline',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UTimeline as unknown as DefineComponent<TimelineProps>,
+  component: UTimeline,
   parameters: {
     docs: {
       story: { height: '330px' },
@@ -32,7 +29,7 @@ const meta = {
       { date: '2030', title: 'At its peak', description: 'As its drinking window says.', icon: 'i-lucide-calendar' },
     ],
   },
-} satisfies Meta<DefineComponent<TimelineProps>>;
+} satisfies Meta<typeof UTimeline>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

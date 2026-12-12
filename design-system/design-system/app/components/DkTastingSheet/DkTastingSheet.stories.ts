@@ -1,15 +1,11 @@
 import { ref } from 'vue';
-import type { DefineComponent } from 'vue';
 import USlider from '@nuxt/ui/components/Slider.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, userEvent, within } from 'storybook/test';
 import type { Reaction } from '../../config/vocabulary.ts';
 import { aromaGroupOf, pontetCanet } from '../../stories/fixture.ts';
 import DkTastingSheet from './DkTastingSheet.vue';
-import type { DkTastingSheetProps, TastingNotes } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const tastingSheet = DkTastingSheet as unknown as DefineComponent<DkTastingSheetProps>;
+import type { TastingNotes } from './types.ts';
 
 const REACTIONS: Record<Reaction, string> = {
   cheers: 'Cheers', favorite: 'Favorite', again: 'Again', surprise: 'Surprise', memory: 'Memory',
@@ -17,7 +13,7 @@ const REACTIONS: Record<Reaction, string> = {
 
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkTastingSheet',
-  component: tastingSheet,
+  component: DkTastingSheet,
   parameters: {
     docs: {
       story: { height: '520px' },
@@ -41,11 +37,11 @@ optional, in \`v-model\`, sent by \`submit\`.
     class: 'w-96',
   },
   render: (args) => ({
-    components: { DkTastingSheet: tastingSheet },
+    components: { DkTastingSheet },
     setup: () => ({ args, notes: ref<TastingNotes>({ aromas: [] }) }),
     template: `<DkTastingSheet v-bind="args" v-model="notes" :rating-text="notes.rating ? notes.rating + ' / 5' : 'N/A'" />`,
   }),
-} satisfies Meta<typeof tastingSheet>;
+} satisfies Meta<typeof DkTastingSheet>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -69,7 +65,7 @@ export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodoc
 export const WithPalate: Story = {
   parameters: { docs: { story: { height: '620px' } } },
   render: (args) => ({
-    components: { DkTastingSheet: tastingSheet, USlider },
+    components: { DkTastingSheet, USlider },
     setup: () => ({ args, notes: ref<TastingNotes>({ aromas: ['cedar'] }), body: ref(70) }),
     template: `<DkTastingSheet v-bind="args" v-model="notes">
       <fieldset class="grid gap-2">

@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { NavigationMenuProps } from '@nuxt/ui';
 import UNavigationMenu from '@nuxt/ui/components/NavigationMenu.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { showcase } from './showcase.ts';
@@ -12,8 +10,7 @@ const ITEMS = [
 
 const meta = {
   title: 'Nuxt UI/Navigation/NavigationMenu',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UNavigationMenu as unknown as DefineComponent<NavigationMenuProps>,
+  component: UNavigationMenu,
   parameters: {
     docs: {
       description: {
@@ -28,7 +25,7 @@ const meta = {
     },
   },
   args: { items: ITEMS },
-} satisfies Meta<DefineComponent<NavigationMenuProps>>;
+} satisfies Meta<typeof UNavigationMenu>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

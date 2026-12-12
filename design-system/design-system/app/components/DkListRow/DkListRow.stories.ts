@@ -1,20 +1,15 @@
-import type { DefineComponent } from 'vue';
 import UButton from '@nuxt/ui/components/Button.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import { provideDensity } from '../../composables/useDensity.ts';
 import { cellars } from '../../stories/fixture.ts';
 import DkListRow from './DkListRow.vue';
-import type { DkListRowProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const listRow = DkListRow as unknown as DefineComponent<DkListRowProps>;
 
 const [paris] = cellars;
 
 const meta = {
   title: 'DrinkIt/Identity/DkListRow',
-  component: listRow,
+  component: DkListRow,
   parameters: {
     docs: {
       description: {
@@ -30,7 +25,7 @@ action out of the link. The rows of a cellar, a guest, an ingredient or a wish a
   },
   args: { to: '/cellars/paris' },
   render: (args) => ({
-    components: { DkListRow: listRow, UButton },
+    components: { DkListRow, UButton },
     setup: () => ({ args, cellar: paris }),
     template: `<div class="w-96">
       <DkListRow v-bind="args">
@@ -41,7 +36,7 @@ action out of the link. The rows of a cellar, a guest, an ingredient or a wish a
       </DkListRow>
     </div>`,
   }),
-} satisfies Meta<typeof listRow>;
+} satisfies Meta<typeof DkListRow>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

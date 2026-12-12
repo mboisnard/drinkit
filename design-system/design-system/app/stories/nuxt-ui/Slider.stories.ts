@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { SliderProps } from '@nuxt/ui';
 import UFormField from '@nuxt/ui/components/FormField.vue';
 import USlider from '@nuxt/ui/components/Slider.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
@@ -8,8 +6,7 @@ import theme from '#build/ui/slider';
 
 const meta = {
   title: 'Nuxt UI/Forms/Slider',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: USlider as unknown as DefineComponent<SliderProps>,
+  component: USlider,
   parameters: {
     docs: {
       description: {
@@ -29,7 +26,7 @@ const meta = {
     setup: () => ({ args }),
     template: '<UFormField label="Vintages"><USlider v-bind="args" class="w-80" /></UFormField>',
   }),
-} satisfies Meta<DefineComponent<SliderProps>>;
+} satisfies Meta<typeof USlider>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

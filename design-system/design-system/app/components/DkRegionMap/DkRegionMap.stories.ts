@@ -1,18 +1,13 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, fn, spyOn, userEvent, waitFor, within } from 'storybook/test';
 import { cellarCountries, cellarPlaces } from '../../stories/fixture.ts';
 import DkRegionMap from './DkRegionMap.vue';
-import type { DkRegionMapProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const regionMap = DkRegionMap as unknown as DefineComponent<DkRegionMapProps>;
 
 const onSelect = fn();
 
 const meta = {
   title: 'DrinkIt/Search and media/DkRegionMap',
-  component: regionMap,
+  component: DkRegionMap,
   parameters: {
     docs: {
       story: { height: '640px' },
@@ -43,11 +38,11 @@ place, grouped where they crowd, its ring cut into the share of each family.
     class: 'w-[36rem]',
   },
   render: (args) => ({
-    components: { DkRegionMap: regionMap },
+    components: { DkRegionMap },
     setup: () => ({ args, onSelect }),
     template: '<DkRegionMap v-bind="args" @select="onSelect" />',
   }),
-} satisfies Meta<typeof regionMap>;
+} satisfies Meta<typeof DkRegionMap>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

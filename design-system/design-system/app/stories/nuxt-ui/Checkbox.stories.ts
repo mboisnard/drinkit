@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { CheckboxProps } from '@nuxt/ui';
 import UCheckbox from '@nuxt/ui/components/Checkbox.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
@@ -7,8 +5,7 @@ import theme from '#build/ui/checkbox';
 
 const meta = {
   title: 'Nuxt UI/Forms/Checkbox',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UCheckbox as unknown as DefineComponent<CheckboxProps>,
+  component: UCheckbox,
   parameters: {
     docs: {
       description: {
@@ -22,7 +19,7 @@ const meta = {
     },
   },
   args: { label: 'Show the finished bottles' },
-} satisfies Meta<DefineComponent<CheckboxProps>>;
+} satisfies Meta<typeof UCheckbox>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

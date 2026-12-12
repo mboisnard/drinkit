@@ -1,5 +1,3 @@
-import type { DefineComponent } from 'vue';
-import type { RadioGroupProps } from '@nuxt/ui';
 import URadioGroup from '@nuxt/ui/components/RadioGroup.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
@@ -7,8 +5,7 @@ import theme from '#build/ui/radio-group';
 
 const meta = {
   title: 'Nuxt UI/Forms/RadioGroup',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: URadioGroup as unknown as DefineComponent<RadioGroupProps>,
+  component: URadioGroup,
   parameters: {
     docs: {
       story: { height: '140px' },
@@ -32,7 +29,7 @@ const meta = {
       { label: 'Beer', value: 'beer' },
     ],
   },
-} satisfies Meta<DefineComponent<RadioGroupProps>>;
+} satisfies Meta<typeof URadioGroup>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

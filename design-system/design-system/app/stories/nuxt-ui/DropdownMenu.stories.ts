@@ -1,13 +1,10 @@
-import type { DefineComponent } from 'vue';
-import type { DropdownMenuProps } from '@nuxt/ui';
 import UButton from '@nuxt/ui/components/Button.vue';
 import UDropdownMenu from '@nuxt/ui/components/DropdownMenu.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
 const meta = {
   title: 'Nuxt UI/Overlays/DropdownMenu',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UDropdownMenu as unknown as DefineComponent<DropdownMenuProps>,
+  component: UDropdownMenu,
   parameters: {
     docs: {
       story: { height: '260px' },
@@ -42,7 +39,7 @@ const meta = {
       <UButton icon="i-lucide-ellipsis" aria-label="Actions on the bottle" color="neutral" variant="ghost" />
     </UDropdownMenu>`,
   }),
-} satisfies Meta<DefineComponent<DropdownMenuProps>>;
+} satisfies Meta<typeof UDropdownMenu>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

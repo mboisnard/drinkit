@@ -1,18 +1,13 @@
-import type { DefineComponent } from 'vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 import { pontetCanet } from '../../stories/fixture.ts';
 import DkDrinkingWindow from './DkDrinkingWindow.vue';
-import type { DkDrinkingWindowProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const drinkingWindow = DkDrinkingWindow as unknown as DefineComponent<DkDrinkingWindowProps>;
 
 const LABEL = 'Keep until 2025, drink from 2026 to 2030, at its peak from 2031 to 2040, drink soon until 2045';
 
 const meta = {
   title: 'DrinkIt/Time and value/DkDrinkingWindow',
-  component: drinkingWindow,
+  component: DkDrinkingWindow,
   parameters: {
     docs: {
       description: {
@@ -33,7 +28,7 @@ keep, drink, peak and drink soon, the year given marked, and the word of its pha
     label: LABEL,
     class: 'w-80',
   },
-} satisfies Meta<typeof drinkingWindow>;
+} satisfies Meta<typeof DkDrinkingWindow>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -50,7 +45,7 @@ export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodoc
 export const Phases: Story = {
   parameters: { docs: { story: { height: '420px' } } },
   render: (args) => ({
-    components: { DkDrinkingWindow: drinkingWindow },
+    components: { DkDrinkingWindow },
     setup: () => ({ args, years: { 'Keep': 2022, 'Drink': 2027, 'Peak': 2035, 'Drink soon': 2043 } }),
     template: `<div class="grid w-80 gap-6">
       <DkDrinkingWindow v-for="(year, phase) in years" :key="phase" v-bind="args" :year :phase-label="phase" />

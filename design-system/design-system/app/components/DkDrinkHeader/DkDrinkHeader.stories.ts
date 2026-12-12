@@ -1,4 +1,3 @@
-import type { DefineComponent } from 'vue';
 import UBadge from '@nuxt/ui/components/Badge.vue';
 import UButton from '@nuxt/ui/components/Button.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
@@ -7,10 +6,6 @@ import { bottleFormats, drinkingWindowPhaseOf, drinkingWindowPhases } from '../.
 import type { Bottle } from '../../stories/fixture.ts';
 import { jacquesson746, lagavulin16, pontetCanet, tarasBoulba } from '../../stories/fixture.ts';
 import DkDrinkHeader from './DkDrinkHeader.vue';
-import type { DkDrinkHeaderProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const drinkHeader = DkDrinkHeader as unknown as DefineComponent<DkDrinkHeaderProps>;
 
 const YEAR = 2026;
 const PHASE_WORDS = { 'keep': 'Keep', 'drink': 'Drink', 'peak': 'Peak', 'drink-soon': 'Drink soon' };
@@ -52,7 +47,7 @@ const onBack = fn();
 
 const meta = {
   title: 'DrinkIt/Identity/DkDrinkHeader',
-  component: drinkHeader,
+  component: DkDrinkHeader,
   parameters: {
     docs: {
       story: { height: '320px' },
@@ -69,11 +64,11 @@ name as the only heading of the page, its producer, its badges, and the way back
   },
   args: { ...headerOf(pontetCanet).props, class: 'max-w-md' },
   render: (args) => ({
-    components: { DkDrinkHeader: drinkHeader, UBadge, UButton },
+    components: { DkDrinkHeader, UBadge, UButton },
     setup: () => ({ args, header: headerOf(pontetCanet), onBack }),
     template: TEMPLATE,
   }),
-} satisfies Meta<typeof drinkHeader>;
+} satisfies Meta<typeof DkDrinkHeader>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -96,7 +91,7 @@ export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodoc
 export const Families: Story = {
   parameters: { docs: { story: { height: '1180px' } } },
   render: (args) => ({
-    components: { DkDrinkHeader: drinkHeader, UBadge, UButton },
+    components: { DkDrinkHeader, UBadge, UButton },
     setup: () => ({ args, headers: [pontetCanet, jacquesson746, lagavulin16, tarasBoulba].map(headerOf), onBack }),
     // In the main content, where a page puts it: four headers at the top of a page would be four banners
     template: `<main class="grid gap-4">${TEMPLATE.replace('<DkDrinkHeader ', '<DkDrinkHeader v-for="header in headers" :key="header.props.label" ')}</main>`,

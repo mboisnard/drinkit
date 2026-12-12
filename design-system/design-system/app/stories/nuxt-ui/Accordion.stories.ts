@@ -1,12 +1,9 @@
-import type { DefineComponent } from 'vue';
-import type { AccordionProps } from '@nuxt/ui';
 import UAccordion from '@nuxt/ui/components/Accordion.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
 const meta = {
   title: 'Nuxt UI/Display/Accordion',
-  // Storybook's types cannot take a generic component: its props type stands for it
-  component: UAccordion as unknown as DefineComponent<AccordionProps>,
+  component: UAccordion,
   parameters: {
     docs: {
       story: { height: '220px' },
@@ -30,7 +27,7 @@ const meta = {
       { label: 'Where are my data kept?', content: 'In the European Union.' },
     ],
   },
-} satisfies Meta<DefineComponent<AccordionProps>>;
+} satisfies Meta<typeof UAccordion>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

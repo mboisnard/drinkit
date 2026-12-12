@@ -1,4 +1,3 @@
-import type { DefineComponent } from 'vue';
 import UButton from '@nuxt/ui/components/Button.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, fn, userEvent, within } from 'storybook/test';
@@ -6,9 +5,6 @@ import type { LabelScan } from '../../stories/fixture.ts';
 import { huetLeMontBlurredScan, huetLeMontScan, pontetCanetScan, huetLeMont, pontetCanet } from '../../stories/fixture.ts';
 import DkScanResult from './DkScanResult.vue';
 import type { DkScanResultProps } from './types.ts';
-
-// The type-aware lint reads no .vue file: its props type stands for the component
-const scanResult = DkScanResult as unknown as DefineComponent<DkScanResultProps>;
 
 const FIELD_NAMES = { producer: 'Producer', vintage: 'Vintage', appellation: 'Appellation', format: 'Format' };
 
@@ -21,7 +17,7 @@ const onSubmit = fn();
 
 const meta = {
   title: 'DrinkIt/Scan and AI/DkScanResult',
-  component: scanResult,
+  component: DkScanResult,
   parameters: {
     docs: {
       story: { height: '460px' },
@@ -50,7 +46,7 @@ the user decides.
     class: 'max-w-sm',
   },
   render: (args) => ({
-    components: { DkScanResult: scanResult, UButton },
+    components: { DkScanResult, UButton },
     setup: () => ({ args, onSubmit }),
     template: `<DkScanResult v-bind="args" @submit="onSubmit">
       <template #fallback>
@@ -59,7 +55,7 @@ the user decides.
       </template>
     </DkScanResult>`,
   }),
-} satisfies Meta<typeof scanResult>;
+} satisfies Meta<typeof DkScanResult>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

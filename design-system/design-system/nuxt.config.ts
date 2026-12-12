@@ -14,6 +14,8 @@ export default defineNuxtConfig({
     // Read by the server, which renders the page in the chosen mode rather than letting the browser fix it
     storage: 'cookie',
   },
+  // The type-aware lint reads no .vue file: the shim types a component there, while vue-tsc keeps reading its props
+  typescript: { shim: true },
   // Geist served by the app from the packages of this layer: no font provider is asked, at build as in the browser
   fonts: {
     // From this layer: @nuxt/fonts looks from the app, where pnpm links none of the packages of a layer
