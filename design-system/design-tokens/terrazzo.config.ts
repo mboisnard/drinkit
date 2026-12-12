@@ -17,6 +17,13 @@ const VALID_TYPES = [
 // What Tailwind turns into utilities. Every other token is a plain variable of :root and .dark, as Tailwind advises
 const TAILWIND_THEME = { color: 'color.**', radius: 'radius.*', ease: 'ease.*', shadow: 'shadow.*' };
 
+// Geist where the reader has it, then the fonts of the system: Gmail and Outlook load no web font. No Roboto, Open
+// Sans, Lato or Ubuntu: MJML would import them from Google Fonts at each opening of the email
+const EMAIL_FONTS = {
+  sans: 'Geist, -apple-system, \'Segoe UI\', Helvetica, Arial, sans-serif',
+  mono: '\'Geist Mono\', ui-monospace, Menlo, Consolas, monospace',
+};
+
 function hexOf(components: number[]): string {
   return `#${components.map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('')}`;
 }
@@ -87,8 +94,33 @@ function drinkitExports(): Plugin {
 
       outputFile('tokens.json', `${JSON.stringify({ $description: 'Generated from tokens/ by tz build: never edit it.', tokens }, null, 2)}\n`);
       outputFile('email.json', `${JSON.stringify(email, null, 2)}\n`);
+      outputFile('theme.mjml', emailTheme((id) => email[id] ?? cssOf('light', id)));
     },
   };
+}
+
+/**
+ * The MJML attributes of the emails, which email/theme.mjml copies for the backend: the light theme only, since a mail
+ * client inverts the colors it wants dark
+ */
+function emailTheme(valueOf: (id: string) => string): string {
+  // No comment above <mjml>: mjml4j fails on a node beside the root of a partial
+  return `<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-all font-family="${EMAIL_FONTS.sans}" />
+      <mj-body background-color="${valueOf('ui.bg')}" />
+      <mj-text color="${valueOf('ui.text')}" />
+      <mj-button background-color="${valueOf('ui.primary')}" color="${valueOf('dk.on-primary')}" border-radius="${valueOf('radius.sm')}" />
+      <mj-divider border-color="${valueOf('ui.border')}" />
+      <mj-class name="card" background-color="${valueOf('ui.bg-elevated')}" border="1px solid ${valueOf('ui.border')}" border-radius="${valueOf('radius.lg')}" />
+      <mj-class name="field" background-color="${valueOf('ui.bg-muted')}" border-radius="${valueOf('radius.md')}" />
+      <mj-class name="muted" color="${valueOf('ui.text-muted')}" />
+      <mj-class name="code" font-family="${EMAIL_FONTS.mono}" color="${valueOf('ui.text')}" />
+    </mj-attributes>
+  </mj-head>
+</mjml>
+`;
 }
 
 export default defineConfig({

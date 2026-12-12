@@ -16,7 +16,8 @@
     "lint:fix": "eslint --fix --max-warnings 0 .",
     "test": "tz build --quiet && vitest run",
     "typecheck": "tsc",
-    "postinstall": "tz build --quiet"
+    "postinstall": "tz build --quiet",
+    "email": "tz build --quiet && mkdir -p email && cp dist/theme.mjml email/theme.mjml"
   },
   "devDependencies": {
     "@drinkit/eslint-config": "workspace:*",

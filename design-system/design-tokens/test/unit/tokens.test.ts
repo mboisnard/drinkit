@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   type BuiltToken, colorBlindDistanceOf, contrastFailures, contrastOf, luminanceOf, THEMES, tintOf,
@@ -6,6 +6,7 @@ import {
 
 const DIST = new URL('../../dist/', import.meta.url);
 const SOURCES = new URL('../../tokens/', import.meta.url);
+const EMAIL_THEME = new URL('../../email/theme.mjml', import.meta.url);
 // The soft variant of Nuxt UI writes text-<color> on bg-<color>/10
 const SOFT_TINT = 0.1;
 const FAMILIES = [
@@ -63,6 +64,14 @@ describe('the build', () => {
 
     // Then
     expect(email).toEqual(Object.fromEntries(colors.map(([id, built]) => [id, built.light.value])));
+  });
+
+  it('keeps the email theme the backend copies in step with the tokens', () => {
+    // When
+    const committed = existsSync(EMAIL_THEME) ? readFileSync(EMAIL_THEME, 'utf8') : '';
+
+    // Then
+    expect(committed, 'email/theme.mjml is stale: run pnpm --filter @drinkit/design-tokens email').toBe(distFiles()['theme.mjml']);
   });
 
   it('names the token that replaces each deprecated one', () => {
