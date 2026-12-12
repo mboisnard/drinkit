@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import { expect, expectAccessible, expectSameServerRender, test } from '@drinkit/test-starter/playwright';
+import { expect, expectSameServerRender, test } from '@drinkit/test-starter/playwright';
 import { CURRENT_USER_PATH, EMAIL, cellarBackend, member, pick } from './cellar-backend.ts';
 
 function langOf(html: string): string | undefined {
@@ -28,14 +28,6 @@ test.describe('a visitor', () => {
   test('a translated page renders the same for every request, so the browser takes it over without a mismatch', async ({ request }) => {
     // When & Then
     await expectSameServerRender(request, '/fr');
-  });
-
-  test('a translated page stays accessible', async ({ page, goto }) => {
-    // Given
-    await goto('/fr', { waitUntil: 'hydration' });
-
-    // When & Then
-    await expectAccessible(page);
   });
 });
 

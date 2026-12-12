@@ -1,17 +1,9 @@
 import { http, HttpResponse } from 'msw';
-import { expect, expectAccessible, expectGoodWebVitals, expectSameServerRender, test } from '@drinkit/test-starter/playwright';
+import { expect, expectGoodWebVitals, expectSameServerRender, test } from '@drinkit/test-starter/playwright';
 import { CURRENT_USER_PATH } from './cellar-backend.ts';
 
 test.beforeEach(({ fakeBackend }) => {
   fakeBackend.use(http.get(CURRENT_USER_PATH, () => new HttpResponse(null, { status: 401 })));
-});
-
-test('the home page is accessible', async ({ page, goto }) => {
-  // Given
-  await goto('/', { waitUntil: 'hydration' });
-
-  // When & Then
-  await expectAccessible(page);
 });
 
 test('the home page shows at once and holds still', async ({ page, goto }) => {

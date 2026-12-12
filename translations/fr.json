@@ -117,6 +117,7 @@
   "layout.passkeys": "Mes passkeys",
   "layout.signOut": "Se déconnecter",
   "layout.signOutFailed": "La déconnexion a échoué. Réessayez.",
+  "layout.skipToContent": "Aller au contenu",
   "mail.layout.footer": "DrinkIt garde la trace de vos vins et spiritueux.",
   "mail.signInCode.expiry": "Il expire dans quelques minutes.",
   "mail.signInCode.ignore": "Si vous n’avez pas demandé à vous connecter à DrinkIt, ignorez cet email.",
