@@ -12,6 +12,8 @@ dependencies {
     implementation(project(":mail-starter"))
     implementation(project(":http-client-starter"))
 
+    implementation("org.springframework.boot:spring-boot-health")
+
     testImplementation(testFixtures(project(":drinkit-domain")))
     testImplementation(testFixtures(project(":i18n-starter")))
     testImplementation(testFixtures(project(":mail-starter")))
