@@ -1,0 +1,15 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-all font-family="Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" />
+      <mj-body background-color="#fbfaf8" />
+      <mj-text color="#1a1712" />
+      <mj-button background-color="#a75d25" color="#ffffff" border-radius="10px" />
+      <mj-divider border-color="#e6e2de" />
+      <mj-class name="card" background-color="#ffffff" border="1px solid #e6e2de" border-radius="20px" />
+      <mj-class name="field" background-color="#f4f2ef" border-radius="14px" />
+      <mj-class name="muted" color="#6d6861" />
+      <mj-class name="code" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" color="#1a1712" />
+    </mj-attributes>
+  </mj-head>
+</mjml>

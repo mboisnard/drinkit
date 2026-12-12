@@ -84,7 +84,8 @@ page under its Design system tab. It reads like the documentation of the design 
   which need.
 - **Foundations**: the colors, the radius and elevation and the motion, read from `tokens.json` with what each one is
   for, the typography, the drink icons, the logo with its variants and its loader, SVGs of `app/assets/brand/` that
-  the docs site serves too, and the rules of accessibility with the test that proves each.
+  the docs site serves too, beside `logo.png`, the logo of the emails, drawn from `logo.svg` at twice its size by
+  `rsvg-convert -w 266 -h 60`, and the rules of accessibility with the test that proves each.
 - **DrinkIt**, by kind, in the order of the `storySorts` of `.storybook/main.ts`: a page per `Dk` component, with what
   it is for, its props table read from its types, a story per state, and one on a phone when the layout changes there.
   Its tag `beta` or `stable` says whether a screen of an app uses it yet, which the sidebar filters on.

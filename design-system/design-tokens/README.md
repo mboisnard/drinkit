@@ -15,6 +15,8 @@ flowchart LR
     Resolver --> Theme["dist/theme.css<br/>Tailwind @theme static"]
     Resolver --> Semantic["dist/semantic.css<br/>:root and .dark"]
     Resolver --> Email["dist/email.json<br/>hex of the light theme"]
+    Resolver --> EmailTheme["dist/theme.mjml<br/>MJML attributes of the emails"]
+    EmailTheme -- pnpm email --> Committed["email/theme.mjml<br/>committed, copied by the backend"]
     Resolver --> Agents["dist/tokens.json<br/>values, aliases and usage"]
     Theme -- imports --> Semantic
 ```
@@ -23,6 +25,12 @@ flowchart LR
 too, so that an app builds from a fresh clone. The [Nuxt layer](../design-system/README.md) imports
 `@drinkit/design-tokens/theme.css` after Tailwind, the emails read `email.json`, and a coding agent reads `tokens.json`
 rather than writing a token name from memory.
+
+The emails take the tokens through `email/theme.mjml`: the `<mj-attributes>` of the light theme, such as the color of
+a text or a button and the `card`, `field`, `muted` and `code` classes, which every MJML template of the backend
+includes, so that no template writes a color. The backend builds with Gradle alone, so this one file is committed,
+and `pnpm --filter @drinkit/design-tokens email` writes it again after a change to the tokens: the test of the package
+fails while it differs from the build.
 
 `theme.css` holds in `@theme static` only what Tailwind turns into utilities and what both themes share: the color
 ramps, the radii, the curves and the shadows. It imports `semantic.css`, which holds every other token as a plain
