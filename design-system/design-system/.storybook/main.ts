@@ -11,7 +11,9 @@ export default {
   stories: ['../app/**/*.mdx', '../app/**/*.stories.ts'],
   storySorts: [{
     order: [
-      'Introduction', 'Guidelines', 'Foundations', 'DrinkIt',
+      'Introduction', 'Guidelines',
+      'Foundations', ['Colors', 'Typography', 'Radius and elevation', 'Motion', 'Icons', 'Logo', 'Accessibility'],
+      'DrinkIt',
       ['Identity', 'Characteristics and taste', 'Time and value', 'Cellar', 'Scan and AI', 'Search and media', 'Cooking and alerts'],
       'Nuxt UI', ['Actions', 'Forms', 'Navigation', 'Feedback', 'Display', 'Overlays'],
       'Lint', ['ESLint', ['Overview', 'Rules'], 'Stylelint', ['Overview', 'Rules']],
