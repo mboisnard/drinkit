@@ -11,9 +11,9 @@ import org.springframework.test.context.TestConstructor
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.get
 
+// The database of the class is dropped after it, so no other class can reuse the context that points at it
 @JooqIntegrationTest(schemas = [DrinkitStarters::class])
 @SpringBootTest(classes = [RateLimitTestApplication::class])
-// The database of the class is dropped after it, so no other class can reuse the context that points at it
 @DirtiesContext
 @AutoConfigureMockMvc
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)

@@ -58,8 +58,8 @@ internal class SessionsAutoConfiguration {
     fun springSessionConversionService(context: ApplicationContext, events: SecurityEventLogger): ConversionService =
         JsonSessionConverter(context.classLoader ?: javaClass.classLoader, events)
 
-    @Bean
     // RFC 6265bis-22: 4.1.2.6 (HttpOnly), 4.1.2.7 (SameSite). OWASP: ASVS 5.0 V3.3.1 to V3.3.4
+    @Bean
     @ConditionalOnMissingBean(name = ["securityStarterSessionCookie"])
     fun securityStarterSessionCookie(properties: SecurityStarterProperties) =
         DefaultCookieSerializerCustomizer { serializer ->
