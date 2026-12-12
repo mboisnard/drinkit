@@ -40,7 +40,7 @@ catalog:
   '@nuxt/ui': 4.13.1
   '@nuxtjs/i18n': 10.7.0
   '@playwright/test': 1.65.1
-  '@redocly/openapi-core': 2.84.0
+  '@redocly/openapi-core': 2.87.0
   '@storybook-vue/nuxt': 10.0.4
   '@storybook/addon-a11y': 10.6.9
   '@storybook/addon-docs': 10.6.9
