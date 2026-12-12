@@ -26,8 +26,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** Without a type, the glass of the family; without a label, hidden from a screen reader, its name beside it */
 export const Families: Story = {
   parameters: { docs: { story: { height: '240px' } } },
@@ -46,8 +44,6 @@ export const Families: Story = {
   },
 };
 
-export const FamiliesInDark: Story = { ...Families, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Sizes: Story = {
   render: (args) => ({
     components: { DkTypeGlyph },
@@ -57,5 +53,3 @@ export const Sizes: Story = {
     </div>`,
   }),
 };
-
-export const SizesInDark: Story = { ...Sizes, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

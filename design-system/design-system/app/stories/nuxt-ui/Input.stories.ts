@@ -67,5 +67,3 @@ export const States: Story = showcase({ UInput }, `
 <UInput placeholder="Disabled" aria-label="Disabled" disabled />
 <UInput placeholder="Highlighted" aria-label="Highlighted" highlight />
 `, { height: '130px', layout: 'grid max-w-sm gap-3' });
-
-export const ColorsInDark: Story = { ...Colors, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

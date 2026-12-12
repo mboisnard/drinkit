@@ -31,5 +31,3 @@ export const Default: Story = showcase({ UEmpty }, `
   :actions="[{ label: 'Create a cellar' }]"
 />
 `, { height: '300px' });
-
-export const DefaultInDark: Story = { ...Default, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

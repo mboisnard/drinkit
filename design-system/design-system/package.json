@@ -16,7 +16,7 @@
     "storybook": "storybook dev --port 6006",
     "build-storybook": "storybook build",
     "test": "vitest run --project unit",
-    "test:ui": "vitest run --project storybook",
+    "test:ui": "vitest run --project 'storybook-*'",
     "typecheck": "nuxt typecheck && vue-tsc --noEmit --project .storybook",
     "postinstall": "nuxt prepare"
   },

@@ -72,8 +72,6 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A spirit: an intensity out of 100 per axis */
 export const Intensity: Story = {
   args: {
@@ -83,14 +81,10 @@ export const Intensity: Story = {
   },
 };
 
-export const IntensityInDark: Story = { ...Intensity, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** In a list, thin bars and no legend, the density set by the page */
 export const Compact: Story = {
   decorators: [() => ({ setup: () => { provideDensity('compact'); }, template: '<story />' })],
 };
-
-export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** Too few reviews for a profile: the summary says so, and the slot asks for one */
 export const NotEnoughReviews: Story = {
@@ -108,8 +102,6 @@ export const NotEnoughReviews: Story = {
   },
 };
 
-export const NotEnoughReviewsInDark: Story = { ...NotEnoughReviews, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** While the profile loads */
 export const Loading: Story = {
   args: { loading: true },
@@ -117,8 +109,6 @@ export const Loading: Story = {
     await expect(within(canvasElement).queryByRole('img')).toBeNull();
   },
 };
-
-export const LoadingInDark: Story = { ...Loading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** No summary, no bars: a profile never shows without the sentence that reads it */
 export const WithoutSummary: Story = {

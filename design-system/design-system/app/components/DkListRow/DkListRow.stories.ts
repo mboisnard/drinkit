@@ -50,14 +50,10 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** In a dense desktop list, set by the page */
 export const Compact: Story = {
   decorators: [() => ({ setup: () => { provideDensity('compact'); }, template: '<story />' })],
 };
-
-export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** While the row loads: a skeleton of its height, no link yet */
 export const Loading: Story = {
@@ -66,5 +62,3 @@ export const Loading: Story = {
     await expect(within(canvasElement).queryByRole('link')).toBeNull();
   },
 };
-
-export const LoadingInDark: Story = { ...Loading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

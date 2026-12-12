@@ -41,5 +41,3 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Filters: Story = {};
-
-export const FiltersInDark: Story = { ...Filters, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

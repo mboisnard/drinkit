@@ -56,5 +56,3 @@ export const WithIcon: Story = showcase({ UBadge }, `
 <UBadge label="Opened" icon="i-lucide-wine" color="info" variant="soft" />
 <UBadge label="Sealed" icon="i-lucide-lock" color="neutral" variant="outline" />
 `);
-
-export const ColorsInDark: Story = { ...Colors, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

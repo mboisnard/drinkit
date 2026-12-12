@@ -49,5 +49,3 @@ export const OnATruncatedName: Story = {
     </div>`,
   }),
 };
-
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

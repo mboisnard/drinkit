@@ -36,5 +36,3 @@ export const States: Story = showcase({ ULink }, `
 <ULink to="/cellars" active>Active</ULink>
 <ULink to="/cellars" disabled>Disabled</ULink>
 `, { layout: 'flex gap-6' });
-
-export const StatesInDark: Story = { ...States, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

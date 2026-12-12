@@ -47,5 +47,3 @@ export const Colors: Story = {
 `, { height: '420px', layout: 'grid gap-3', theme }),
   play: eachTokenColorShows,
 };
-
-export const ColorsInDark: Story = { ...Colors, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

@@ -40,8 +40,6 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A champagne: a colder range, its own glass, no decanter */
 export const WithoutDecanting: Story = {
   args: {
@@ -52,12 +50,6 @@ export const WithoutDecanting: Story = {
     glassLabel: 'Tulip glass',
     decantLabel: undefined,
   },
-};
-
-export const WithoutDecantingInDark: Story = {
-  ...WithoutDecanting,
-  tags: ['!dev', '!autodocs'],
-  globals: { theme: 'dark' },
 };
 
 /** A bottle no source advises on: no range is drawn rather than an invented one */
@@ -76,5 +68,3 @@ export const NoAdvice: Story = {
     await expect(canvas.queryByRole('img')).toBeNull();
   },
 };
-
-export const NoAdviceInDark: Story = { ...NoAdvice, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

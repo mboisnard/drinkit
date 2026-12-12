@@ -85,8 +85,6 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The hero takes the color of the family of the bottle */
 export const Families: Story = {
   parameters: { docs: { story: { height: '1180px' } } },
@@ -97,8 +95,6 @@ export const Families: Story = {
     template: `<main class="grid gap-4">${TEMPLATE.replace('<DkDrinkHeader ', '<DkDrinkHeader v-for="header in headers" :key="header.props.label" ')}</main>`,
   }),
 };
-
-export const FamiliesInDark: Story = { ...Families, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** The bar the header shrinks to as the page scrolls */
 export const Collapsed: Story = {
@@ -112,13 +108,9 @@ export const Collapsed: Story = {
   },
 };
 
-export const CollapsedInDark: Story = { ...Collapsed, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Loading: Story = {
   args: { loading: true },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).queryByRole('heading')).toBeNull();
   },
 };
-
-export const LoadingInDark: Story = { ...Loading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

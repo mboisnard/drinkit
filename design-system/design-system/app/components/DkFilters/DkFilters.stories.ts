@@ -80,8 +80,6 @@ export const Sheet: Story = {
   },
 };
 
-export const SheetInDark: Story = { ...Sheet, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** On a desktop: a column beside the list, each change applied at once */
 export const Panel: Story = {
   args: { layout: 'panel' },
@@ -98,13 +96,9 @@ export const Panel: Story = {
   },
 };
 
-export const PanelInDark: Story = { ...Panel, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Loading: Story = {
   args: { layout: 'panel', loading: true },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).queryByRole('button', { name: 'Family' })).toBeNull();
   },
 };
-
-export const LoadingInDark: Story = { ...Loading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

@@ -38,8 +38,6 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** Each kind of scale, its steps read from the configuration */
 export const Kinds: Story = {
   parameters: { docs: { story: { height: '420px' } } },
@@ -62,21 +60,15 @@ export const Kinds: Story = {
   }),
 };
 
-export const KindsInDark: Story = { ...Kinds, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** Without a value, no segment is filled, and the text says so */
 export const NotAvailable: Story = {
   args: { value: undefined, valueText: 'N/A' },
 };
 
-export const NotAvailableInDark: Story = { ...NotAvailable, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** In a list row: a short gauge before the value, the label for a screen reader only */
 export const Compact: Story = {
   args: { size: 'sm', class: undefined },
 };
-
-export const CompactInDark: Story = { ...Compact, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** Thresholds no source confirms yet, said by the app in the slot */
 export const Unverified: Story = {
@@ -86,5 +78,3 @@ export const Unverified: Story = {
     template: '<DkScale v-bind="args"><p class="text-xs text-muted">Demonstration thresholds</p></DkScale>',
   }),
 };
-
-export const UnverifiedInDark: Story = { ...Unverified, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

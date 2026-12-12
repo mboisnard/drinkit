@@ -46,8 +46,6 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The button opens every tag in a drawer */
 export const AllInDrawer: Story = {
   parameters: { docs: { story: { height: '360px' } } },
@@ -61,14 +59,10 @@ export const AllInDrawer: Story = {
   },
 };
 
-export const AllInDrawerInDark: Story = { ...AllInDrawer, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The tags the user noted, tonal and checked */
 export const Mine: Story = {
   args: { items: tagsOf(lagavulin16.aromas, ['peat smoke', 'iodine']), max: 5 },
 };
-
-export const MineInDark: Story = { ...Mine, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 export const Foods: Story = {
   args: {
@@ -77,8 +71,6 @@ export const Foods: Story = {
     items: pontetCanetDishes.map((dish) => ({ value: dish.id, label: dish.name, group: dish.food })),
   },
 };
-
-export const FoodsInDark: Story = { ...Foods, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** A click presses a tag, a second releases it */
 export const Picker: Story = {
@@ -92,8 +84,6 @@ export const Picker: Story = {
   },
 };
 
-export const PickerInDark: Story = { ...Picker, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Empty: Story = {
   args: { items: [] },
   render: (args) => ({
@@ -103,8 +93,4 @@ export const Empty: Story = {
   }),
 };
 
-export const EmptyInDark: Story = { ...Empty, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Loading: Story = { args: { loading: true } };
-
-export const LoadingInDark: Story = { ...Loading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

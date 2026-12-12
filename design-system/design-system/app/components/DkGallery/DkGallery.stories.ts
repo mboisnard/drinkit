@@ -37,21 +37,15 @@ export const Playground: Story = {
   },
 };
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** One row that scrolls, in a section of a page */
 export const Strip: Story = {
   args: { layout: 'strip' },
 };
 
-export const StripInDark: Story = { ...Strip, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** The first photo alone */
 export const Single: Story = {
   args: { layout: 'single', class: 'w-48' },
 };
-
-export const SingleInDark: Story = { ...Single, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** No photo yet: the glyph of the drink stands in, and the app says why beside it */
 export const Empty: Story = {
@@ -62,5 +56,3 @@ export const Empty: Story = {
     template: '<DkGallery v-bind="args"><template #empty><p class="text-sm text-muted">No photo yet</p></template></DkGallery>',
   }),
 };
-
-export const EmptyInDark: Story = { ...Empty, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

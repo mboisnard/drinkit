@@ -36,5 +36,3 @@ export const Sizes: Story = showcase({ UUser }, `
 <UUser v-for="size in ['sm', 'md', 'lg']" :key="size" :size name="Camille Martin" description="Owner"
   :avatar="{ alt: 'Camille Martin' }" />
 `, { layout: 'grid gap-3', height: '180px' });
-
-export const SizesInDark: Story = { ...Sizes, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

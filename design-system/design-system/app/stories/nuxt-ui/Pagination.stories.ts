@@ -30,5 +30,3 @@ export const Variants: Story = showcase({ UPagination }, `
 <UPagination :total="128" :items-per-page="12" :default-page="4" aria-label="Outline" />
 <UPagination :total="128" :items-per-page="12" :default-page="4" variant="ghost" active-variant="soft" aria-label="Ghost" />
 `, { layout: 'grid gap-4', height: '130px' });
-
-export const VariantsInDark: Story = { ...Variants, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

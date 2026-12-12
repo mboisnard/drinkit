@@ -52,5 +52,3 @@ export const Playground: Story = {
     await canvas.findByRole('menuitem', { name: 'Delete' });
   },
 };
-
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

@@ -113,9 +113,8 @@ Rules of a story:
   component type of Vue. A story binds a `v-model` on its args, such as `v-model="args.modelValue"`: the args of a Vue
   story are reactive.
 - **Tested.** `pnpm --filter @drinkit/design-system test:ui` runs each story in Chromium through `addon-vitest`: its
-  `play` function, and `addon-a11y`, which fails the story on any axe violation. A twin `<Story>InDark` runs a story in
-  dark, tagged `!dev` and `!autodocs` to stay out of the tree and the pages. Storybook reads the tags in the source:
-  written by a helper, they are lost and the twin shows.
+  `play` function, and `addon-a11y`, which fails the story on any axe violation, in light and in dark: one Vitest
+  project per color mode, each with its `initialGlobals`. A `play` that depends on the mode reads `globals.theme`.
 - **Documented.** A component's description says when to use it and when not. `showcase()` of
   `app/stories/nuxt-ui/showcase.ts` draws a story from a template that its page shows as code. A story of colors reads
   them from `#build/ui/<component>`, the theme Nuxt UI builds, so a color added to the theme shows without touching

@@ -37,8 +37,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const PlaygroundInDark: Story = { ...Playground, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** One step at a time: Next moves on, the last step ends with Done */
 export const Guided: Story = {
   args: { mode: 'guided', step: 2, previousLabel: 'Previous', nextLabel: 'Next', doneLabel: 'Done' },
@@ -52,14 +50,8 @@ export const Guided: Story = {
   },
 };
 
-export const GuidedInDark: Story = { ...Guided, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Empty: Story = {
   args: { steps: [] },
 };
 
-export const EmptyInDark: Story = { ...Empty, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 export const Loading: Story = { args: { loading: true } };
-
-export const LoadingInDark: Story = { ...Loading, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };

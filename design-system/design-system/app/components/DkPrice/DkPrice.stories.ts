@@ -53,8 +53,6 @@ export const Gain: Story = {
   },
 };
 
-export const GainInDark: Story = { ...Gain, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
-
 /** A quote under the price paid: the minus sign and the arrow down say it without the color */
 export const Loss: Story = {
   args: {
@@ -72,8 +70,6 @@ export const Loss: Story = {
     </DkPrice>`,
   }),
 };
-
-export const LossInDark: Story = { ...Loss, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
 
 /** No market quotes this bottle: N/A is an information, with the action that estimates it */
 export const NotQuoted: Story = {
@@ -93,5 +89,3 @@ export const NotQuoted: Story = {
     await expect(canvas.getByRole('button', { name: 'Enter an estimate' })).toBeVisible();
   },
 };
-
-export const NotQuotedInDark: Story = { ...NotQuoted, tags: ['!dev', '!autodocs'], globals: { theme: 'dark' } };
