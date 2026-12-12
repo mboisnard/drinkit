@@ -38,8 +38,8 @@ A query: `FindExchangeRate`.
   and reads a JSONB column through `JSONBToJacksonConverter` with an injected `JsonMapper`.
 - An HTTP client: `EuropeanCentralBankClient`, the `@GetExchange` interface, registered by
   `ForexClientsConfiguration`, its base URL under `spring.http.serviceclient.<group>`, and wrapped by
-  `EuropeanCentralBankProvider`, the adapter. A secret is read through
-  `Configurations`, as `ExchangeRateApiProvider` does.
+  `EuropeanCentralBankProvider`, the adapter. A secret comes from an environment variable through a
+  `@ConfigurationProperties` class, as `ExchangeRateApiProvider` reads `ExchangeRateApiProperties`.
 
 ## Controller and event handler
 

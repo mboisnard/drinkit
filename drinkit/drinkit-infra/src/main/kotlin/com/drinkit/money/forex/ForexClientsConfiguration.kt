@@ -2,6 +2,8 @@ package com.drinkit.money.forex
 
 import com.drinkit.money.forex.ecb.EuropeanCentralBankClient
 import com.drinkit.money.forex.exchangerateapi.ExchangeRateApiClient
+import com.drinkit.money.forex.exchangerateapi.ExchangeRateApiProperties
+import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.http.converter.xml.JacksonXmlHttpMessageConverter
@@ -19,6 +21,7 @@ private const val ECB_GROUP = "ecb"
  * `spring.http.serviceclient.*`, so no proxy factory is built by hand.
  */
 @Configuration(proxyBeanMethods = false)
+@EnableConfigurationProperties(ExchangeRateApiProperties::class)
 @ImportHttpServices(group = "exchangerate-api", types = [ExchangeRateApiClient::class])
 @ImportHttpServices(group = ECB_GROUP, types = [EuropeanCentralBankClient::class])
 internal class ForexClientsConfiguration {
