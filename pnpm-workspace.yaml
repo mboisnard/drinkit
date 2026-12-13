@@ -75,7 +75,7 @@ catalog:
   h3: 1.15.11
   happy-dom: 21.0.4
   intl-messageformat: 12.2.1
-  js-yaml: 5.5.0
+  js-yaml: 5.5.1
   msw: 3.0.9
   nitropack: 2.14.0
   nuxt: 4.7.0
