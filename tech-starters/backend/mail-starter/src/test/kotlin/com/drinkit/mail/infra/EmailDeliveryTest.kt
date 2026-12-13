@@ -2,7 +2,6 @@ package com.drinkit.mail.infra
 
 import com.drinkit.idempotency.CurrentIdempotencyKey
 import com.drinkit.mail.Content
-import com.drinkit.mail.Content.TextFormat.TXT
 import com.drinkit.mail.Email
 import com.drinkit.mail.EmailSender
 import com.drinkit.mail.Mailpit
@@ -118,7 +117,7 @@ internal class EmailDeliveryTest {
         sender = Sender("contact@drinkit.com"),
         recipients = Recipients(setOf(Recipient("jane.doe@example.com"))),
         subject = Subject(subject),
-        content = Content(TXT, CONTENT),
+        content = Content(text = CONTENT),
     )
 
     companion object {

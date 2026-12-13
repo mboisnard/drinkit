@@ -3,12 +3,12 @@
 jdk = "25"
 
 # Tool Versions
-squawk = "2.74.0"
+squawk = "2.75.0"
 
 # BOM Versions
-aws-sdk-dependencies = "2.60.0"
+aws-sdk-dependencies = "2.60.4"
 cucumber-dependencies = "8.1.0"
-opentelemetry-dependencies = "1.68.0"
+opentelemetry-dependencies = "1.69.0"
 opentelemetry-instrumentation-dependencies = "2.34.0-alpha"
 spring-ai-dependencies = "2.1.0"
 spring-boot-dependencies = "4.2.0"
@@ -20,10 +20,11 @@ jooq = "3.21.10"
 kotlin-logging = "8.0.7"
 ksp = "2.3.15"
 meilisearch = "0.22.1"
+mjml4j = "1.2.2"
 openfeature-sdk = "1.23.0"
 openfeature-flipt-provider = "0.1.4"
 springdoc-openapi = "3.2.1"
-tika = "4.2.0"
+tika = "4.3.0"
 
 # Test Versions
 approvaltests = "32.2.0"
@@ -58,6 +59,7 @@ jooq-kotlin = { module = "org.jooq:jooq-kotlin", version.ref = "jooq" }
 kotlin-logging-jvm = { module = "io.github.oshai:kotlin-logging-jvm", version.ref = "kotlin-logging" }
 ksp-symbol-processing-api = { module = "com.google.devtools.ksp:symbol-processing-api", version.ref = "ksp" }
 meilisearch-java-client = { module = "com.meilisearch.sdk:meilisearch-java", version.ref = "meilisearch" }
+mjml4j = { module = "ch.digitalfondue.mjml4j:mjml4j", version.ref = "mjml4j" }
 openfeature-sdk = { module = "dev.openfeature:sdk", version.ref = "openfeature-sdk" }
 openfeature-flipt-provider = { module = "dev.openfeature.contrib.providers:flipt", version.ref = "openfeature-flipt-provider" }
 springdoc-openapi-starter-webmvc-ui = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc-openapi" }

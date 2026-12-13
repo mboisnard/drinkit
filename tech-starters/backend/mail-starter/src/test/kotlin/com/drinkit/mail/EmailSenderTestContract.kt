@@ -1,6 +1,5 @@
 package com.drinkit.mail
 
-import com.drinkit.mail.Content.TextFormat.TXT
 import com.drinkit.mail.Recipients.Recipient
 import io.kotest.assertions.nondeterministic.eventually
 import io.kotest.matchers.shouldBe
@@ -50,7 +49,7 @@ internal abstract class EmailSenderTestContract {
             sender = Sender("contact@drinkit.com"),
             recipients = Recipients(setOf(Recipient("$id@example.com"))),
             subject = Subject("Contract $id"),
-            content = Content(TXT, "Your code is 731904"),
+            content = Content(text = "Your code is 731904"),
         )
     }
 }

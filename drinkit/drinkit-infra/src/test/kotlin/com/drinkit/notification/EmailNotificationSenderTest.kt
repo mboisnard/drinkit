@@ -2,6 +2,7 @@ package com.drinkit.notification
 
 import com.drinkit.i18n.catalogTranslations
 import com.drinkit.mail.SpyEmailSender
+import com.drinkit.mail.mjmlEmailTemplates
 import com.drinkit.notification.core.Notification
 import com.drinkit.notification.core.NotificationContent
 import com.drinkit.notification.core.Recipient
@@ -16,36 +17,55 @@ import java.util.Locale
 internal class EmailNotificationSenderTest {
 
     private val emailSender = SpyEmailSender()
-    private val notifications = EmailNotificationSender(emailSender, catalogTranslations(prefixes = setOf("mail")))
+    private val notifications = EmailNotificationSender(
+        emailSender,
+        catalogTranslations(prefixes = setOf("mail")),
+        mjmlEmailTemplates(),
+    )
 
     @ParameterizedTest
     @CsvSource(
-        "en, Your DrinkIt sign-in code",
-        "fr, Votre code de connexion à DrinkIt",
-        "it, Your DrinkIt sign-in code",
+        "en, Your DrinkIt sign-in code, Your sign-in code",
+        "fr, Votre code de connexion à DrinkIt, Votre code de connexion",
+        "it, Your DrinkIt sign-in code, Your sign-in code",
     )
     fun `an email reads in the language of its notification, English when the catalog lacks it`(
         language: String,
         subject: String,
+        title: String,
     ) {
         // When
-        notifications.queue(aSignInCodeNotification(Locale.forLanguageTag(language)))
+        val email = queued(aSignInCodeNotification(Locale.forLanguageTag(language)))
 
         // Then
-        emailSender.findLastSentEmail().shouldNotBeNull().subject.value shouldBe subject
+        email.subject.value shouldBe subject
+        email.content.html.shouldNotBeNull() shouldContain title
+        email.content.text shouldContain title
     }
 
     @Test
-    fun `an email places the values of its notification`() {
+    fun `the body of the HTML shows the values of the notification, not only its preview`() {
         // When
-        notifications.queue(aSignInCodeNotification(Locale.ENGLISH))
+        val content = queued(aSignInCodeNotification(Locale.ENGLISH)).content
 
         // Then
-        emailSender.findLastSentEmail().shouldNotBeNull().content.value shouldContain "042137"
+        content.html.shouldNotBeNull() shouldContain ">042137<"
     }
 
+    @Test
+    fun `the plain text of an email places the values of its notification`() {
+        // When
+        val content = queued(aSignInCodeNotification(Locale.ENGLISH)).content
+
+        // Then
+        content.text shouldContain "042137"
+    }
+
+    private fun queued(notification: Notification) =
+        notifications.queue(notification).let { emailSender.findLastSentEmail().shouldNotBeNull() }
+
     private fun aSignInCodeNotification(locale: Locale) = Notification(
-        content = NotificationContent("mail.signInCode.subject", "mail.signInCode.body", mapOf("code" to "042137")),
+        content = NotificationContent("signInCode", mapOf("code" to "042137")),
         locale = locale,
         recipient = Recipient("ada@drinkit.test"),
     )

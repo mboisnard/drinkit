@@ -1,0 +1,5 @@
+<mjml>
+  <mj-body>
+    <mj-include path="./layout/nowhere.mjml" />
+  </mj-body>
+</mjml>

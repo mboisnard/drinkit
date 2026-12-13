@@ -20,7 +20,8 @@ const val REMEMBER_ME_COOKIE = "__Host-remember-me"
 /**
  * The test application with its sessions in PostgreSQL, as the application keeps them. The test class carries
  * `@JooqIntegrationTest` first, which builds its database from the jOOQ classes: the extension reads no
- * meta-annotation.
+ * meta-annotation. The database of each test class is dropped after it, so no other class can reuse the context
+ * that points at it.
  */
 @Target(AnnotationTarget.CLASS)
 @SpringBootTest(
@@ -30,7 +31,6 @@ const val REMEMBER_ME_COOKIE = "__Host-remember-me"
         "starters.security.passkey.allowed-origins=$PASSKEY_ORIGIN",
     ],
 )
-// The database of each test class is dropped after it, so no other class can reuse the context that points at it
 @DirtiesContext
 @AutoConfigureMockMvc
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)

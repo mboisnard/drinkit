@@ -22,9 +22,9 @@ import java.nio.file.Path
 import java.time.Duration
 import kotlin.io.path.listDirectoryEntries
 
+// The database of the class is dropped after it, so no other class can reuse the context that points at it
 @JooqIntegrationTest(schemas = [DrinkitStarters::class])
 @SpringBootTest(classes = [FileStorageTestContext::class])
-// The database of the class is dropped after it, so no other class can reuse the context that points at it
 @DirtiesContext
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 internal class FileUploadApiTest(

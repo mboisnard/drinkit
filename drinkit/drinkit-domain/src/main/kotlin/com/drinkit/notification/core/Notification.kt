@@ -9,5 +9,5 @@ data class Notification(val content: NotificationContent, val locale: Locale, va
 
 data class Recipient(val value: String)
 
-/** Keys of the translation catalog, and the values their messages place by name. */
-data class NotificationContent(val titleKey: String, val contentKey: String, val values: Map<String, Any> = emptyMap())
+/** The [kind] of message, which each channel writes its own way, and the values it places by name. */
+data class NotificationContent(val kind: String, val values: Map<String, Any> = emptyMap())

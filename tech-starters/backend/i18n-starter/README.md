@@ -25,7 +25,7 @@ dependencies {
 
 ```kotlin
 val locale = currentLocale.get()
-translations.translate("mail.signInCode.body", locale, mapOf("code" to code))
+translations.translate("mail.signInCode.preview", locale, mapOf("code" to code))
 
 // At sign-in, so that the session reads in the account's language
 currentLocale.keepForTheSession(user.preferences.language)

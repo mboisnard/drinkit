@@ -1,7 +1,6 @@
 package com.drinkit.mail.infra
 
 import com.drinkit.mail.Content
-import com.drinkit.mail.Content.TextFormat.TXT
 import com.drinkit.mail.Email
 import com.drinkit.mail.Recipients
 import com.drinkit.mail.Recipients.Recipient
@@ -21,7 +20,7 @@ internal class NoopEmailSenderTest {
         sender = Sender("contact@drinkit.com"),
         recipients = Recipients(setOf(Recipient(RECIPIENT))),
         subject = Subject("Your verification code"),
-        content = Content(TXT, "Your code is $CODE"),
+        content = Content(text = "Your code is $CODE"),
     )
 
     @Test

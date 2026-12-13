@@ -1,7 +1,6 @@
 package com.drinkit.mail.infra
 
 import com.drinkit.mail.Content
-import com.drinkit.mail.Content.TextFormat.TXT
 import com.drinkit.mail.Email
 import com.drinkit.mail.Recipients
 import com.drinkit.mail.Recipients.Recipient
@@ -23,7 +22,7 @@ internal class QueuedEmailSenderTest {
             sender = Sender("contact@drinkit.com"),
             recipients = Recipients(setOf(Recipient("jane.doe@example.com"))),
             subject = Subject("Your verification code"),
-            content = Content(TXT, "Your code is 731904"),
+            content = Content(text = "Your code is 731904"),
         )
 
         // When

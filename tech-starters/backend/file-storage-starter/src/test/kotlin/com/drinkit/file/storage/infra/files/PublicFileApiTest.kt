@@ -19,9 +19,9 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders
 import org.springframework.transaction.support.TransactionTemplate
 import org.springframework.web.servlet.function.RouterFunctions
 
+// The database of the class is dropped after it, so no other class can reuse the context that points at it
 @JooqIntegrationTest(schemas = [DrinkitStarters::class])
 @SpringBootTest(classes = [FileStorageTestContext::class])
-// The database of the class is dropped after it, so no other class can reuse the context that points at it
 @DirtiesContext
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 internal class PublicFileApiTest(

@@ -62,7 +62,7 @@ services:
         condition: service_completed_successfully
 
   meilisearch:
-    image: getmeili/meilisearch:v1.59.0@sha256:159db8c7967f7443f7f4b73fe0382e31cbdc27727641d9867d246c71685ad0e5
+    image: getmeili/meilisearch:v1.60.1@sha256:886ac790377daf1aa13a837c59591bd763c3d4917c22e098fa86d684dfdba9e3
     ports:
       - "7700:7700"
     volumes:
@@ -80,7 +80,7 @@ services:
       start_interval: 1s
 
   mailpit:
-    image: axllent/mailpit:v1.34.1@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
+    image: axllent/mailpit:v1.35.0@sha256:e8e223dffcee725fc0e54371980e4c640a8994bcc38426a381f71988ef0749ec
     ports:
       - "1025:1025"
       - "8025:8025"
@@ -120,7 +120,7 @@ services:
   # llama.cpp backend before it listens. Neither compose nor the readiness check of Spring Boot waits for it, so the
   # application starts meanwhile: until it answers, ai-starter moves on to the next model
   localai:
-    image: localai/localai:v5.1.0@sha256:cf1069ab42ac1b8ba24401ad1eb5f67d7072cda1757cb674419a3ffeae016616
+    image: localai/localai:v5.2.0@sha256:a1d7e168f81f4da1ebaf065933c862b0a4377a16cfa5c3e8642c46cafea28a2c
     command: ["qwen3-vl-4b-instruct", "qwen3-embedding-0.6b"]
     ports:
       - "8083:8080"

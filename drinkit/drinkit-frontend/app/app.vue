@@ -1,5 +1,11 @@
 <template>
   <UApp>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-default
+        focus:px-3 focus:py-2 focus:text-highlighted focus:ring-2 focus:ring-primary"
+      @click.prevent="focusHeading"
+    >{{ t('layout.skipToContent') }}</a>
     <div
       v-if="isLoading"
       role="progressbar"
@@ -9,7 +15,7 @@
     />
     <NuxtRouteAnnouncer />
     <NuxtLayout>
-      <NuxtPage />
+      <NuxtPage id="main" />
     </NuxtLayout>
   </UApp>
 </template>
@@ -18,8 +24,10 @@
   import { useHead, useLoadingIndicator } from '#app';
   import { NuxtLayout, NuxtPage, NuxtRouteAnnouncer, UApp } from '#components';
   import { useTranslate } from '@drinkit/i18n-starter/translate';
+  import { useHeadingFocus } from './composables/useHeadingFocus';
 
   const { t } = useTranslate();
+  const { focusHeading } = useHeadingFocus();
 
   // NuxtLoadingIndicator stays in the page while hidden, and has no name a screen reader could announce
   const { isLoading, progress } = useLoadingIndicator();
