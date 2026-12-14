@@ -12,8 +12,6 @@ dependencies {
     compileOnly(project(":rate-limit-starter"))
     compileOnly(project(":security-starter"))
 
-    testImplementation(project(":rate-limit-starter"))
     testImplementation(testFixtures(project(":rate-limit-starter")))
-    testImplementation(project(":security-starter"))
     testImplementation(testFixtures(project(":security-starter")))
 }
