@@ -12,6 +12,7 @@ dependencies {
 // Gradle role-based configurations: `dependencyScope` receives the declared dependencies
 // (see `openApiInput(project(...))` in consuming modules), `resolvable` is what actually gets resolved, the variant
 // its category selects. https://docs.gradle.org/current/userguide/declaring_configurations.html
+// Still @Incubating in Gradle 9.9, but the replacement Gradle recommends for `configurations.create`
 val openApiInput = configurations.dependencyScope("openApiInput")
 val openApiInputPath = configurations.resolvable("openApiInputPath") {
     extendsFrom(openApiInput)

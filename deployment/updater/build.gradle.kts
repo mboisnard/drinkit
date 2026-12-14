@@ -1,6 +1,3 @@
-import org.gradle.api.tasks.testing.logging.TestExceptionFormat
-import org.gradle.api.tasks.testing.logging.TestLogEvent
-
 plugins {
     id("com.drinkit.job-convention")
     id("com.drinkit.squawk-convention")
@@ -25,6 +22,8 @@ tasks.bootRun {
 
 // The layers of Spring Boot that the Dockerfile copies: extracted here, the image build runs no code of the jar
 tasks.register<JavaExec>("extractLayers") {
+    group = "build"
+    description = "Extracts the layers of the Spring Boot jar that the Dockerfile copies into build/image."
     val jar = tasks.bootJar.flatMap { it.archiveFile }
     val destination = layout.buildDirectory.dir("image")
     outputs.dir(destination)
@@ -36,13 +35,4 @@ tasks.register<JavaExec>("extractLayers") {
     }
     // A jar a bump replaced would otherwise stay among the layers
     doFirst { destination.get().asFile.deleteRecursively() }
-}
-
-// A broken changelog rule prints its id and its fix in the console, not only in the test report
-tasks.test {
-    testLogging {
-        events(TestLogEvent.FAILED)
-        exceptionFormat = TestExceptionFormat.FULL
-        showStackTraces = false
-    }
 }

@@ -7,6 +7,7 @@ plugins {
 // from the file name alone, never from its folder. Do NOT add a `package` declaration to them —
 // that would prefix every id with the package name and break every `id(...)` in the build.
 // File names must stay unique across all folders, since the id is what identifies them.
+// No TestKit test: the main build applies every convention
 
 // The Java version used to build the convention plugins themselves. It comes from the same catalog
 // entry as the one the conventions apply to the application, so both stay in sync

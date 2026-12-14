@@ -25,7 +25,8 @@ fun DependencyHandler.squawkBinaryOf(platform: String) = variantOf(squawkLibrary
 }
 
 // The platform is read when the binary is resolved, not when a plugin such as Konture lists the declared
-// dependencies: an unsupported platform fails the squawk task alone, never the whole build
+// dependencies: an unsupported platform fails the squawk task alone, never the whole build.
+// @Incubating in Gradle 9.9, kept for the reason contract-first-convention gives
 val squawkTool = configurations.dependencyScope("squawkTool") {
     withDependencies {
         val handler = project.dependencies
