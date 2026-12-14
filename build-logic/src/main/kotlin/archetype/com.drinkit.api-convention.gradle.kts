@@ -23,15 +23,17 @@ dependencies {
     implementation(project(":spring-starter"))
 }
 
-// Create a `build-info.properties` file in resource folder, info available in Actuator
+// Build and git details for Actuator, without the build time, the branch or the machine's zone: a commit builds one jar
 springBoot {
-    buildInfo()
+    buildInfo {
+        excludes = setOf("time")
+    }
 }
 
-// Create a `git.properties` file in resource folder, info available in Actuator
 gitProperties {
     gitPropertiesName = "git.properties"
-    keys = listOf("git.branch", "git.commit.id", "git.commit.time", "git.commit.message.short")
+    dateFormatTimeZone = "UTC"
+    keys = listOf("git.commit.id", "git.commit.time", "git.commit.message.short")
 }
 
 dependencyLocking {

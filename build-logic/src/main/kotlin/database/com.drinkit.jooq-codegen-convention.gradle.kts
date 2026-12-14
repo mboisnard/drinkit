@@ -9,7 +9,7 @@ plugins {
 val generatedSourcesDir = "src/generated/jooq/kotlin"
 
 // Defaults match deployment/local/compose.yml; override with -PjooqJdbcUrl=... to generate against
-// another database without editing the convention
+// another database without editing the convention. Read at configuration time: jOOQ's `jdbc {}` only takes Strings
 val jdbcUrl = providers.gradleProperty("jooqJdbcUrl")
     .getOrElse("jdbc:postgresql://localhost:5432/drinkit")
 val jdbcUser = providers.gradleProperty("jooqJdbcUser")

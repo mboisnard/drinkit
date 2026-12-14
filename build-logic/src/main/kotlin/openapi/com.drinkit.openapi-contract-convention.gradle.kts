@@ -1,3 +1,4 @@
+// @Incubating in Gradle 9.9, kept for the reason contract-first-convention gives
 val openApi = configurations.consumable("openApi") {
     attributes { attribute(Category.CATEGORY_ATTRIBUTE, objects.named(OPENAPI_CONTRACT_CATEGORY)) }
 }
