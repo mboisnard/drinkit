@@ -2,7 +2,16 @@ rootProject.name = "build-logic"
 
 dependencyResolutionManagement {
     repositories {
-        gradlePluginPortal() // so that external plugins can be resolved in the dependencies section
+        // Plugin markers, whose POM differs on Maven Central, and the plugins only the Portal publishes
+        exclusiveContent {
+            forRepository { gradlePluginPortal() }
+            filter {
+                includeModuleByRegex(".*", ".*\\.gradle\\.plugin")
+                includeModule("com.gorylenko.gradle-git-properties", "gradle-git-properties")
+                includeModule("io.github.baole.konture", "plugin-gradle")
+                includeModule("org.openapitools", "openapi-generator-gradle-plugin")
+            }
+        }
         mavenCentral()
     }
 
