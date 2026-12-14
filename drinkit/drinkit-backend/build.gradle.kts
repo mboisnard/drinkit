@@ -44,9 +44,7 @@ openApiGenerate {
     )
 }
 
-// Simplify configuration for local application launch
-// (use Spring dev profile and enforce project root folder to find local docker compose file)
+// A local launch finds the docker compose file from the project root folder
 tasks.bootRun {
-    systemProperty("spring.profiles.active", findProperty("spring.profiles.active") ?: "dev")
     systemProperty("ROOT_FOLDER", "../../")
 }

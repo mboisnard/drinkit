@@ -16,10 +16,6 @@ tasks.bootJar {
     exclude("db/**", "application-dev.yml")
 }
 
-tasks.bootRun {
-    systemProperty("spring.profiles.active", findProperty("spring.profiles.active") ?: "dev")
-}
-
 // The layers of Spring Boot that the Dockerfile copies: extracted here, the image build runs no code of the jar
 tasks.register<JavaExec>("extractLayers") {
     group = "build"
