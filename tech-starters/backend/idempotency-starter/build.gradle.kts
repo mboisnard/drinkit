@@ -9,7 +9,6 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     compileOnly(project(":security-starter"))
 
-    testImplementation(project(":security-starter"))
     testImplementation(testFixtures(project(":security-starter")))
     testImplementation("org.springframework.boot:spring-boot-webmvc-test")
 }

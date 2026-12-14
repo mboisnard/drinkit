@@ -11,7 +11,6 @@ dependencies {
     implementation(project(":messaging-starter"))
     compileOnly(project(":security-starter"))
 
-    testImplementation(project(":security-starter"))
     testImplementation(testFixtures(project(":security-starter")))
     testImplementation(testFixtures(project(":messaging-starter")))
     testImplementation(testFixtures(project(":postgresql-starter")))
