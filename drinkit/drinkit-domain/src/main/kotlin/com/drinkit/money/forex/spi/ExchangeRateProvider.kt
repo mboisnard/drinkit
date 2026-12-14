@@ -11,3 +11,6 @@ interface ExchangeRateProvider {
 
     fun priority(): Int
 }
+
+fun Iterable<ExchangeRateProvider>.availableByPriority(): List<ExchangeRateProvider> =
+    filter { it.isAvailable() }.sortedBy { it.priority() }
