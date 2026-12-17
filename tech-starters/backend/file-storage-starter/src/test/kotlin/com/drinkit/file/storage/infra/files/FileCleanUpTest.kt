@@ -6,7 +6,7 @@ import com.drinkit.file.storage.generated.jooq.DrinkitStarters
 import com.drinkit.file.storage.infra.files.FileStorageTestContext.Companion.PRIVATE_USAGE
 import com.drinkit.postgresql.JooqIntegrationTest
 import com.drinkit.test.ControlledClock
-import io.kotest.assertions.throwables.shouldNotThrowAny
+import io.kotest.assertions.throwables.shouldThrowAny
 import io.kotest.matchers.paths.shouldExist
 import io.kotest.matchers.paths.shouldNotExist
 import org.junit.jupiter.api.Test
@@ -105,7 +105,7 @@ internal class FileCleanUpTest(
         val failing = FileCleanUp(metadata, brokenDisk, clock, RETENTION, transactions)
 
         // When
-        shouldNotThrowAny { failing.run() }
+        shouldThrowAny { failing.run() }
         cleanUp.run()
 
         // Then

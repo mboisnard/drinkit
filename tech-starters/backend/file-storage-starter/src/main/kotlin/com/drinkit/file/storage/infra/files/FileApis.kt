@@ -24,7 +24,6 @@ private const val PUBLIC_CACHE = "public, max-age=86400"
 
 internal class FileUploadApi(
     private val uploads: FileUploads,
-    private val cleanUp: FileCleanUp,
     private val rateLimiter: RateLimiter,
     private val uploadLimit: RateLimitRule,
     private val currentUser: CurrentUser,
@@ -44,8 +43,6 @@ internal class FileUploadApi(
         // The container already holds the part, and opens a new stream on it at each call
         val content = InputStreamSource { file.inputStream }
         val id = uploads.upload(usage, file.submittedFileName.orEmpty(), file.contentType, file.size, content)
-
-        cleanUp.run()
 
         return ServerResponse.status(CREATED).body(mapOf("id" to id.value))
     }

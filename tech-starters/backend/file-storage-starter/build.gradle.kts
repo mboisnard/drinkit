@@ -10,6 +10,7 @@ dependencies {
     api("org.springframework.boot:spring-boot-starter-webmvc")
     implementation(project(":security-starter"))
     implementation(project(":rate-limit-starter"))
+    implementation(project(":scheduler-starter"))
     implementation(libs.tika.core)
 
     // The JDK's HTTP client replaces Netty and Apache: the starter makes a few blocking calls

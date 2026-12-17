@@ -7,6 +7,7 @@ plugins {
 dependencies {
     implementation("org.springframework.boot:spring-boot-autoconfigure")
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    implementation(project(":scheduler-starter"))
     compileOnly(project(":security-starter"))
 
     testImplementation(testFixtures(project(":security-starter")))

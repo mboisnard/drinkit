@@ -6,7 +6,7 @@ import java.util.UUID
 /** Where the keys live, PostgreSQL in production: every instance sees a key as soon as a run takes it. */
 internal interface IdempotencyKeys {
 
-    /** Takes the key unless another run holds it, forgets those taken before [forgetBefore], and returns its holder. */
+    /** Takes the key unless another run holds it, or took it before [forgetBefore], and returns its holder. */
     fun take(key: HeldKey, forgetBefore: Instant): HeldKey
 
     /**
@@ -16,6 +16,8 @@ internal interface IdempotencyKeys {
     fun complete(key: HeldKey, outcome: ByteArray?, at: Instant)
 
     fun release(key: HeldKey)
+
+    fun forgetTakenBefore(instant: Instant)
 }
 
 /**

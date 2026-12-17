@@ -27,15 +27,10 @@ import kotlin.io.path.listDirectoryEntries
 @SpringBootTest(classes = [FileStorageTestContext::class])
 @DirtiesContext
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-internal class FileUploadApiTest(
-    uploads: FileUploads,
-    cleanUp: FileCleanUp,
-    user: InMemoryCurrentUser,
-    private val directory: Path,
-) {
+internal class FileUploadApiTest(uploads: FileUploads, user: InMemoryCurrentUser, private val directory: Path) {
 
     private val onePerTenMinutes = RateLimitRule("file-upload", listOf(RateLimit(1, Duration.ofMinutes(10))))
-    private val api = FileUploadApi(uploads, cleanUp, inMemoryRateLimiter(), onePerTenMinutes, user)
+    private val api = FileUploadApi(uploads, inMemoryRateLimiter(), onePerTenMinutes, user)
 
     private val mockMvc: MockMvc =
         MockMvcBuilders.routerFunctions(RouterFunctions.route().POST(UPLOAD_PATH, api::upload).build()).build()
