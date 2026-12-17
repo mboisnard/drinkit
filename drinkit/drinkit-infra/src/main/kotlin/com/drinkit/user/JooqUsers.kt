@@ -79,6 +79,10 @@ internal class JooqUsers(private val dsl: DSLContext, private val clock: Clock, 
         return count != 0
     }
 
+    override fun delete(userId: UserId) {
+        dsl.deleteFrom(USER).where(USER.ID.eq(userId.value)).execute()
+    }
+
     override fun findDeletedBy(email: Email): User? = dsl.selectFrom(USER)
         .where(USER.EMAIL.eq(email.value))
         .and(USER.STATUS.eq(UserStatus.DELETED.name))

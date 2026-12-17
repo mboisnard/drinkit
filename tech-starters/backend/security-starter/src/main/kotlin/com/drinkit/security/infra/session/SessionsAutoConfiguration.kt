@@ -1,5 +1,6 @@
 package com.drinkit.security.infra.session
 
+import com.drinkit.security.AccountErasure
 import com.drinkit.security.SessionData
 import com.drinkit.security.Sessions
 import com.drinkit.security.infra.SecurityStarterProperties
@@ -7,6 +8,7 @@ import com.drinkit.security.infra.SecurityStarterProperties.Cookie.Companion.SAM
 import com.drinkit.security.infra.events.SecurityEventLogger
 import com.drinkit.security.infra.rememberme.RememberMeTokens
 import org.jooq.DSLContext
+import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty
@@ -20,6 +22,8 @@ import org.springframework.boot.session.jdbc.autoconfigure.JdbcSessionAutoConfig
 import org.springframework.context.ApplicationContext
 import org.springframework.context.annotation.Bean
 import org.springframework.core.convert.ConversionService
+import org.springframework.security.web.webauthn.management.PublicKeyCredentialUserEntityRepository
+import org.springframework.security.web.webauthn.management.UserCredentialRepository
 import org.springframework.session.FindByIndexNameSessionRepository
 import org.springframework.session.config.SessionRepositoryCustomizer
 import org.springframework.session.jdbc.JdbcIndexedSessionRepository
@@ -40,6 +44,15 @@ internal class SessionsAutoConfiguration {
         rememberMeTokens: RememberMeTokens,
         events: SecurityEventLogger,
     ): Sessions = SpringSessions(repository, rememberMeTokens, events)
+
+    @Bean
+    @ConditionalOnMissingBean
+    @ConditionalOnBean(Sessions::class)
+    fun accountErasure(
+        sessions: Sessions,
+        userEntities: ObjectProvider<PublicKeyCredentialUserEntityRepository>,
+        userCredentials: ObjectProvider<UserCredentialRepository>,
+    ): AccountErasure = SignInsErasure(sessions, userEntities.ifAvailable, userCredentials.ifAvailable)
 
     @Bean
     @ConditionalOnMissingBean

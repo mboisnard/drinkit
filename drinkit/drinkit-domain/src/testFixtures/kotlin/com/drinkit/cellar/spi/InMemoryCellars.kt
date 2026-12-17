@@ -19,6 +19,10 @@ class InMemoryCellars : Cellars {
 
     override fun delete(cellarId: CellarId): Int = if (cellars.remove(cellarId) != null) 1 else 0
 
+    override fun deleteAllOf(owner: UserId) {
+        cellars.values.removeIf { it.owner == owner }
+    }
+
     override fun findById(cellarId: CellarId): Cellar? = cellars[cellarId]
 
     override fun findAllByOwnerId(owner: UserId): Sequence<Cellar> =

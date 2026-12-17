@@ -9,6 +9,8 @@ interface Cellars {
 
     fun delete(cellarId: CellarId): Int
 
+    fun deleteAllOf(owner: UserId)
+
     fun findById(cellarId: CellarId): Cellar?
 
     fun findAllByOwnerId(owner: UserId): Sequence<Cellar>

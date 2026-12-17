@@ -23,5 +23,9 @@ class InMemoryUsers : Users {
     override fun findDeletedBy(email: Email): User? =
         users.values.firstOrNull { it.email == email && it.status == UserStatus.DELETED }
 
+    override fun delete(userId: UserId) {
+        users.remove(userId)
+    }
+
     fun count(): Int = users.size
 }
