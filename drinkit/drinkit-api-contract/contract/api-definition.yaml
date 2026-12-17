@@ -25,6 +25,8 @@ tags:
     description: Files uploaded by users, such as bottle photos
   - name: feature-management
     description: Feature flags and A/B test variants for clients, after ADR 017 and ADR 018
+  - name: scheduler
+    description: The recurring tasks of the backend, for admins, after ADR 032
 x-tagGroups:
   - name: Domains
     tags:
@@ -38,6 +40,7 @@ x-tagGroups:
       - files
       - sse
       - feature-management
+      - scheduler
 
 paths:
   /api/cellars:
@@ -80,6 +83,8 @@ paths:
     $ref: 'starters/feature-management.yaml#/paths/~1ofrep~1v1~1evaluate~1flags'
   /experiments/{key}/exposures:
     $ref: 'starters/feature-management.yaml#/paths/~1experiments~1{key}~1exposures'
+  /admin/scheduled-tasks:
+    $ref: 'starters/scheduler.yaml#/paths/~1admin~1scheduled-tasks'
 
 components:
   securitySchemes:

@@ -1,0 +1,3 @@
+com.drinkit.scheduler.infra.SchedulerAutoConfiguration
+com.drinkit.scheduler.infra.SchedulerWebAutoConfiguration
+com.drinkit.scheduler.infra.SchedulerSecurityAutoConfiguration
