@@ -6,6 +6,7 @@ import com.drinkit.api.generated.model.ConnectedUserInformation
 import com.drinkit.api.generated.model.Passkey
 import com.drinkit.api.generated.model.Role
 import com.drinkit.i18n.CurrentLocale
+import com.drinkit.security.AccountErasure
 import com.drinkit.security.CurrentUser
 import com.drinkit.security.Passkeys
 import com.drinkit.user.core.ChooseLanguage
@@ -27,6 +28,8 @@ internal class UserController(
     private val currentUser: CurrentUser,
     private val currentLocale: CurrentLocale,
     private val passkeys: ObjectProvider<Passkeys>,
+    private val deleteUser: DeleteUser,
+    private val accountErasure: AccountErasure,
 ) : UserApi {
 
     @Transactional(readOnly = true)
@@ -52,6 +55,25 @@ internal class UserController(
             ChangePreferences.Result.Forbidden -> HttpStatus.FORBIDDEN
 
             ChangePreferences.Result.UserNotFound -> HttpStatus.NOT_FOUND
+        }
+
+        throw ResponseStatusException(refusal)
+    }
+
+    @Transactional
+    override fun deleteConnectedUser(): ResponseEntity<Unit> {
+        val connectedUser = currentUser.get()
+
+        val refusal = when (deleteUser.invoke(connectedUser.userId, DeleteUserCommand(author = connectedUser.author))) {
+            // Signed out at once on every device, rather than at the end of the sessions, up to 8 hours later
+            DeleteUser.Result.Success -> {
+                accountErasure.erase(connectedUser.id)
+                return ResponseEntity.noContent().build()
+            }
+
+            DeleteUser.Result.Forbidden -> HttpStatus.FORBIDDEN
+
+            DeleteUser.Result.UserNotFound -> HttpStatus.NOT_FOUND
         }
 
         throw ResponseStatusException(refusal)

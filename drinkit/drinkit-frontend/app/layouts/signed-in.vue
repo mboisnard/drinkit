@@ -51,11 +51,24 @@
           :label="t('layout.signOut')"
           @click="signOut"
         />
+        <ConfirmButton
+          :label="t('layout.deleteAccount')"
+          :accessible-name="t('layout.deleteAccount')"
+          :title="t('layout.deleteAccountTitle')"
+          :description="t('layout.deleteAccountDescription')"
+          :cancel-label="t('layout.cancel')"
+          :disabled="deleting"
+          @confirm="deleteAccount"
+        />
       </template>
     </UHeader>
     <ProblemAlert
       v-if="problem"
       :problem="problem"
+    />
+    <ProblemAlert
+      v-if="deletionProblem"
+      :problem="deletionProblem"
     />
     <slot />
   </div>
@@ -68,7 +81,9 @@
   import { useTranslate } from '@drinkit/i18n-starter/translate';
   import { withErrorMessage } from '@drinkit/observability-starter/error-message';
   import { useCurrentUser } from '@drinkit/security-starter/use-current-user';
+  import ConfirmButton from '../components/ConfirmButton.vue';
   import ProblemAlert from '../components/ProblemAlert.vue';
+  import { useAccountDeletion } from '../composables/useAccountDeletion';
   import { useLanguageChoice } from '../composables/useLanguageChoice';
   import { useLocalePath } from '#i18n';
 
@@ -77,6 +92,7 @@
   const { user, signOut: signOutOfBackend } = useCurrentUser();
   const signOut = withErrorMessage(signOutOfBackend, t('layout.signOutFailed'));
   const { pending, problem, languages, choose } = useLanguageChoice();
+  const { pending: deleting, problem: deletionProblem, deleteAccount } = useAccountDeletion();
   const colorMode = useColorMode();
   const colorModes = computed(() => [
     { value: 'system', name: t('layout.colorModeSystem') },

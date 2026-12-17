@@ -215,6 +215,7 @@ currentVisitor.id()                 // the VisitorId of the browser behind the r
 currentVisitor.ipAddress()          // its IpAddress, read through the proxies of server.request.header.forwarded.strategy
 currentVisitor.ipAddress().host()   // what one host holds: the IPv4 address, or its whole IPv6 /64 network
 sessions.revokeAll(userId)          // signs another user out everywhere
+accountErasure.erase(userId)        // the same, and forgets their passkeys, once their account is deleted
 sessionData.getOrPut(PREFERENCES) { preferencesOf(currentUser.get().id) }   // computed once per session
 ```
 

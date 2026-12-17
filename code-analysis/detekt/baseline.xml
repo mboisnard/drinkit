@@ -9,6 +9,7 @@
     <ID>CouldBeSequence:CreateCoreDomainsOverviewDocumentation.kt:CreateCoreDomainsOverviewDocumentation$filterNot { existingEntry -&gt; newEntries.any { it.fileName == existingEntry.fileName } }</ID>
     <ID>CouldBeSequence:CreateTechStartersOverviewDocumentation.kt:CreateTechStartersOverviewDocumentation$filterNot { it.moduleName == moduleName }</ID>
     <ID>EmptyFunctionBlock:NoOpKSPLogger.kt:NoOpKSPLogger${}</ID>
+    <ID>LongParameterList:UserController.kt:UserController</ID>
     <ID>ReturnCount:AnnotatedInfo.kt:CoreDomainInfo$fun findAssociatedUseCases: List&lt;UseCaseInfo&gt;</ID>
     <ID>ReturnCount:CompleteProfileInformation.kt:ProfileCompletionDecider$fun invoke: Decision</ID>
     <ID>ReturnCount:DeleteUser.kt:UserDeletionDecider$fun decide: Decision</ID>

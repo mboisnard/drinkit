@@ -44,7 +44,7 @@ export interface CellarBackend extends AuthBackendDouble<User> {
 
 /**
  * The backend of DrinkIt for the UI tests: its sign-in, the passkeys of a user, the cellars of a user and their
- * deletion, the completion of an account, its language, and the feature flags.
+ * deletion, the completion of an account, its language, its deletion, and the feature flags.
  */
 export function cellarBackend(
   fakeBackend: FakeBackend,
@@ -96,6 +96,15 @@ export function cellarBackend(
       }
 
       return HttpResponse.json(auth.passkeysOf(request));
+    }),
+    http.delete('/drinkit/api/user/me', ({ request }) => {
+      const user = auth.userOf(request);
+      if (!user) {
+        return problem(401, 'Unauthorized');
+      }
+      user.roles = [];
+
+      return new HttpResponse(null, { status: 204 });
     }),
     http.put('/drinkit/api/user/me/locale', async ({ request }) => {
       const user = auth.userOf(request);
