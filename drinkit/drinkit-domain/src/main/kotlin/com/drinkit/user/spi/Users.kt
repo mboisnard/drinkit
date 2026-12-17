@@ -15,4 +15,6 @@ interface Users {
     fun exists(email: Email): Boolean
 
     fun findDeletedBy(email: Email): User?
+
+    fun delete(userId: UserId)
 }

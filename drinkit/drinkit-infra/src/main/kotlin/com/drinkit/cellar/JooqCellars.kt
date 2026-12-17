@@ -49,6 +49,12 @@ internal class JooqCellars(private val dslContext: DSLContext, private val clock
         return query.execute()
     }
 
+    override fun deleteAllOf(owner: UserId) {
+        dslContext.deleteFrom(CELLAR)
+            .where(CELLAR.OWNER_ID.eq(owner.value))
+            .execute()
+    }
+
     override fun findById(cellarId: CellarId): Cellar? {
         val query = dslContext.selectFrom(CELLAR)
             .where(CELLAR.ID.eq(cellarId.value))

@@ -4,6 +4,7 @@ import com.drinkit.user.UserFixtures
 import com.drinkit.user.core.Email
 import com.drinkit.user.core.User
 import com.drinkit.user.core.UserStatus
+import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 
@@ -83,6 +84,19 @@ abstract class UsersTestContract {
 
         // Then
         foundUser shouldBe null
+    }
+
+    @Test
+    fun `deletes a user`() {
+        // Given
+        val user = User.from(userFixtures.givenAUserHistory()).copy(status = UserStatus.DELETED)
+        repository.saveOrUpdate(user)
+
+        // When
+        repository.delete(user.id)
+
+        // Then
+        repository.findDeletedBy(user.email).shouldBeNull()
     }
 
     @Test

@@ -8,6 +8,7 @@ import com.drinkit.common.CityLocation
 import com.drinkit.common.Country
 import com.drinkit.common.Point
 import com.drinkit.user.core.UserId
+import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import org.junit.jupiter.api.Test
 
@@ -25,6 +26,20 @@ abstract class CellarsTestContract {
         (ownCellars + cellarOf(NEIGHBOUR, number = 3)).forEach { repository.create(it) }
 
         repository.findAllByOwnerId(OWNER).toList() shouldContainExactlyInAnyOrder ownCellars
+    }
+
+    @Test
+    fun `deletes every cellar of an owner, and only theirs`() {
+        // Given
+        listOf(cellarOf(OWNER, number = 1), cellarOf(OWNER, number = 2)).forEach { repository.create(it) }
+        val neighbours = cellarOf(NEIGHBOUR, number = 3).also { repository.create(it) }
+
+        // When
+        repository.deleteAllOf(OWNER)
+
+        // Then
+        repository.findAllByOwnerId(OWNER).toList().shouldBeEmpty()
+        repository.findAllByOwnerId(NEIGHBOUR).toList() shouldContainExactlyInAnyOrder listOf(neighbours)
     }
 
     private fun cellarOf(owner: UserId, number: Int) = Cellar(

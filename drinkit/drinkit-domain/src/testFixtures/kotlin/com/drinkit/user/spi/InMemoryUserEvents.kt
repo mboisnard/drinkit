@@ -3,9 +3,11 @@ package com.drinkit.user.spi
 import com.drinkit.event.sourcing.transaction.DuplicateSequenceException
 import com.drinkit.user.core.Initialized
 import com.drinkit.user.core.User
+import com.drinkit.user.core.UserDecision
 import com.drinkit.user.core.UserEvent
 import com.drinkit.user.core.UserHistory
 import com.drinkit.user.core.UserId
+import java.time.OffsetDateTime
 
 class InMemoryUserEvents(private val users: Users) : UserEvents {
 
@@ -37,6 +39,16 @@ class InMemoryUserEvents(private val users: Users) : UserEvents {
         val user = User.from(history)
 
         return users.saveOrUpdate(user)
+    }
+
+    // A list read up front, as the cursor of PostgreSQL, so that the caller can erase the users while it reads them
+    override fun findDeletedBefore(date: OffsetDateTime): Sequence<UserId> = eventsStore.values.mapNotNull { history ->
+        UserDecision.from(history).takeIf { it.deletedAt?.isBefore(date) == true }?.id
+    }.asSequence()
+
+    override fun erase(userId: UserId) {
+        eventsStore.remove(userId)
+        users.delete(userId)
     }
 
     private fun UserHistory.add(event: UserEvent) = this.copy(
