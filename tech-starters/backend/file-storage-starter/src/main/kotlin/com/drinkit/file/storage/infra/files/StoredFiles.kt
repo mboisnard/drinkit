@@ -4,8 +4,8 @@ import com.drinkit.file.storage.FileId
 import com.drinkit.file.storage.FileNotFound
 import com.drinkit.file.storage.FileResource
 import com.drinkit.file.storage.FileStorage
+import com.drinkit.scheduler.Recurring
 import com.drinkit.security.CurrentUser
-import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.core.io.InputStreamSource
 import org.springframework.core.io.Resource
 import org.springframework.transaction.annotation.Propagation.MANDATORY
@@ -118,16 +118,14 @@ internal class FileCleanUp(
     private val transactions: TransactionTemplate,
 ) {
 
-    private val logger = KotlinLogging.logger {}
-
-    // A failed run leaves its files to the next one: it never fails the upload that started it
-    @Suppress("TooGenericExceptionCaught")
+    // A failed run leaves its files to the next one, which the scheduler retries
+    @Recurring(
+        name = "clean-up-forgotten-files",
+        cron = "0 0 5 * * *",
+        description = "Deletes the files marked deleted, and the uploads no use case kept within their retention",
+    )
     fun run() {
-        try {
-            transactions.executeWithoutResult { cleanUp() }
-        } catch (exception: RuntimeException) {
-            logger.warn(exception) { "Cleaning up forgotten files failed" }
-        }
+        transactions.executeWithoutResult { cleanUp() }
     }
 
     private fun cleanUp() {

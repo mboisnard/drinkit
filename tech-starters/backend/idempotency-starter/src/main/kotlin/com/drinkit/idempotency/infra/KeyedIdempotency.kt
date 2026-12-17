@@ -6,6 +6,7 @@ import com.drinkit.idempotency.IdempotentResult
 import com.drinkit.idempotency.infra.jooq.HeldKey
 import com.drinkit.idempotency.infra.jooq.IdempotencyKeys
 import com.drinkit.kotlin.sha256
+import com.drinkit.scheduler.Recurring
 import org.springframework.transaction.support.TransactionSynchronization
 import org.springframework.transaction.support.TransactionSynchronization.STATUS_COMMITTED
 import org.springframework.transaction.support.TransactionSynchronizationManager
@@ -60,6 +61,15 @@ internal class KeyedIdempotency(
             if (!inTransaction) runCatching { keys.release(mine) }.exceptionOrNull()?.let(failure::addSuppressed)
             throw failure
         }
+    }
+
+    @Recurring(
+        name = "forget-expired-idempotency-keys",
+        fixedDelay = "PT10M",
+        description = "Forgets the idempotency keys taken longer ago than their retention, so a request can run again",
+    )
+    fun forgetExpiredKeys() {
+        keys.forgetTakenBefore(clock.instant() - properties.retention)
     }
 
     /** Frees the key unless the transaction around the action commits. */

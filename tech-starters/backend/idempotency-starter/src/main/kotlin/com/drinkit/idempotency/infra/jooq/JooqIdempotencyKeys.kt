@@ -5,21 +5,15 @@ import com.drinkit.idempotency.generated.jooq.tables.references.IDEMPOTENCY_KEY
 import com.drinkit.postgresql.toStoredTime
 import org.jooq.Condition
 import org.jooq.DSLContext
-import org.jooq.impl.DSL.row
-import org.jooq.impl.DSL.select
 import org.springframework.transaction.annotation.Propagation
 import org.springframework.transaction.annotation.Transactional
 import java.time.Instant
-
-private const val FORGOTTEN_PER_TAKE = 100
 
 // Taken and freed apart from the caller's transaction: another instance must see the key before the action ends
 @Transactional(propagation = Propagation.REQUIRES_NEW)
 internal class JooqIdempotencyKeys(private val dsl: DSLContext) : IdempotencyKeys {
 
     override fun take(key: HeldKey, forgetBefore: Instant): HeldKey {
-        forget(before = forgetBefore)
-
         dsl.insertInto(IDEMPOTENCY_KEY)
             .set(IDEMPOTENCY_KEY.SCOPE, key.scope)
             .set(IDEMPOTENCY_KEY.KEY_HASH, key.hash)
@@ -66,17 +60,9 @@ internal class JooqIdempotencyKeys(private val dsl: DSLContext) : IdempotencyKey
             .execute()
     }
 
-    // PostgreSQL has no DELETE … LIMIT: a bounded batch keeps each take short
-    private fun forget(before: Instant) {
+    override fun forgetTakenBefore(instant: Instant) {
         dsl.deleteFrom(IDEMPOTENCY_KEY)
-            .where(
-                row(IDEMPOTENCY_KEY.SCOPE, IDEMPOTENCY_KEY.KEY_HASH).`in`(
-                    select(IDEMPOTENCY_KEY.SCOPE, IDEMPOTENCY_KEY.KEY_HASH)
-                        .from(IDEMPOTENCY_KEY)
-                        .where(IDEMPOTENCY_KEY.TAKEN_AT.lt(before.toStoredTime()))
-                        .limit(FORGOTTEN_PER_TAKE),
-                ),
-            )
+            .where(IDEMPOTENCY_KEY.TAKEN_AT.lt(instant.toStoredTime()))
             .execute()
     }
 

@@ -1,6 +1,5 @@
 package com.drinkit.file.storage.infra
 
-import com.drinkit.file.storage.infra.files.FileCleanUp
 import com.drinkit.file.storage.infra.files.FileUploadApi
 import com.drinkit.file.storage.infra.files.FileUploads
 import com.drinkit.file.storage.infra.files.PUBLIC_FILE_PATH
@@ -37,12 +36,11 @@ internal class FileStorageWebAutoConfiguration {
     @ConditionalOnMissingBean(name = ["fileUploadEndpoint"])
     fun fileUploadEndpoint(
         uploads: FileUploads,
-        cleanUp: FileCleanUp,
         rateLimiter: RateLimiter,
         currentUser: CurrentUser,
         properties: FileStorageProperties,
     ): RouterFunction<ServerResponse> {
-        val api = FileUploadApi(uploads, cleanUp, rateLimiter, properties.rateLimit.rule(), currentUser)
+        val api = FileUploadApi(uploads, rateLimiter, properties.rateLimit.rule(), currentUser)
 
         return RouterFunctions.route().POST(UPLOAD_PATH, api::upload).build()
     }

@@ -45,6 +45,8 @@ stateDiagram-v2
     DELETED --> [*]: cleaned up
 ```
 
+A recurring task of `scheduler-starter` cleans up every 5 minutes, on one instance at a time, a batch of 100 files.
+
 Each upload checks, before anything is stored, that:
 
 - its user is under the upload limit, 20 per 10 minutes and 200 per day, else 429 with `Retry-After`
@@ -208,7 +210,6 @@ files.resourceOf(photo) shouldBe FileResource("event", event.id)
 ## Limits
 
 - **One instance with `filesystem`.** Every instance must share the directory, and the signing key.
-- **A cleanup on upload.** Files not kept are deleted only when someone uploads.
 - **A leaked URL** serves its file until it expires, even once the file is deleted or its reader removed from the
   object. Images are never decoded or resized.
 - **Types read from the first bytes.** `tika-core` reads an Office document, such as a docx, as `application/zip`:

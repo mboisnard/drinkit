@@ -17,8 +17,6 @@ internal class InMemoryIdempotencyKeys : IdempotencyKeys {
 
     @Synchronized
     override fun take(key: HeldKey, forgetBefore: Instant): HeldKey {
-        keys.values.removeIf { it.takenAt < forgetBefore }
-
         val holder = keys[key.scope to key.hash]?.takeUnless { it.canBeTakenBy(key, forgetBefore) } ?: key
         keys[key.scope to key.hash] = holder
 
@@ -37,5 +35,10 @@ internal class InMemoryIdempotencyKeys : IdempotencyKeys {
     @Synchronized
     override fun release(key: HeldKey) {
         keys.computeIfPresent(key.scope to key.hash) { _, holder -> holder.takeIf { it.owner != key.owner } }
+    }
+
+    @Synchronized
+    override fun forgetTakenBefore(instant: Instant) {
+        keys.values.removeIf { it.takenAt < instant }
     }
 }
