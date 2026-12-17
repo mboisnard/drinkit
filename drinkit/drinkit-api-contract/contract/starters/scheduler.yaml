@@ -1,0 +1,88 @@
+openapi: 3.0.3
+info:
+  title: Scheduler, the routes the scheduler-starter serves
+  version: 1.0.0
+paths:
+  /admin/scheduled-tasks:
+    get:
+      operationId: listScheduledTasks
+      tags:
+        - scheduler
+      summary: List the recurring tasks of the application, their next run and their last runs
+      description: Served by the scheduler starter to admins only. Read-only, a task runs on its schedule only.
+      responses:
+        '200':
+          description: Every task the application declares, sorted by name
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 500
+                items:
+                  $ref: '#/components/schemas/ScheduledTask'
+        '401':
+          $ref: '../shared.yaml#/components/responses/Unauthorized'
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+
+components:
+  schemas:
+    ScheduledTask:
+      type: object
+      required:
+        - name
+        - description
+        - schedule
+        - consecutiveFailures
+        - runs
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+          maxLength: 500
+        schedule:
+          type: string
+          maxLength: 100
+          description: A cron of six fields from the second, or the ISO-8601 delay after the end of the last run
+        nextRunAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Null until an instance has started with the task
+        runningOn:
+          type: string
+          nullable: true
+          maxLength: 200
+        consecutiveFailures:
+          type: integer
+          format: int32
+        runs:
+          type: array
+          maxItems: 10
+          description: The last runs, the latest first, kept 30 days
+          items:
+            $ref: '#/components/schemas/ScheduledTaskRun'
+
+    ScheduledTaskRun:
+      type: object
+      required:
+        - instance
+        - startedAt
+        - succeeded
+      properties:
+        instance:
+          type: string
+          maxLength: 200
+        startedAt:
+          type: string
+          format: date-time
+        succeeded:
+          type: boolean
+        error:
+          type: string
+          nullable: true
+          maxLength: 500
+          description: The class of the error of a failed run, its message being in the logs only
+          example: java.io.UncheckedIOException

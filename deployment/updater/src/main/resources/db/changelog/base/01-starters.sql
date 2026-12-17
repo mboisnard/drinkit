@@ -79,6 +79,46 @@ CREATE TABLE IF NOT EXISTS drinkit_starters.stored_file
 CREATE INDEX CONCURRENTLY IF NOT EXISTS stored_file_uploaded_at_idx
     ON drinkit_starters.stored_file (uploaded_at) WHERE status <> 'KEPT';
 
+-- Scheduled tasks, one row per task instance of scheduler-starter, in the layout db-scheduler reads and writes
+
+CREATE TABLE IF NOT EXISTS drinkit_starters.scheduled_task
+(
+    task_name             TEXT                     NOT NULL,
+    task_instance         TEXT                     NOT NULL,
+    task_data             BYTEA,
+    execution_time        TIMESTAMP WITH TIME ZONE NOT NULL,
+    picked                BOOLEAN                  NOT NULL,
+    picked_by             TEXT,
+    last_success          TIMESTAMP WITH TIME ZONE,
+    last_failure          TIMESTAMP WITH TIME ZONE,
+    consecutive_failures  BIGINT,
+    last_heartbeat        TIMESTAMP WITH TIME ZONE,
+    version               BIGINT                   NOT NULL,
+    priority              BIGINT,
+    PRIMARY KEY (task_name, task_instance)
+);
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS scheduled_task_execution_time_idx
+    ON drinkit_starters.scheduled_task (execution_time);
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS scheduled_task_last_heartbeat_idx
+    ON drinkit_starters.scheduled_task (last_heartbeat);
+
+-- Task runs, one row per run of a scheduled task, forgotten after 30 days by scheduler-starter
+
+CREATE TABLE IF NOT EXISTS drinkit_starters.scheduled_task_run
+(
+    id           BIGINT                   GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    task_name    TEXT                     NOT NULL,
+    instance     TEXT                     NOT NULL,
+    started_at   TIMESTAMP WITH TIME ZONE NOT NULL,
+    succeeded    BOOLEAN                  NOT NULL,
+    error        TEXT
+);
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS scheduled_task_run_task_name_started_at_idx
+    ON drinkit_starters.scheduled_task_run (task_name, started_at DESC);
+
 -- Grants
 
 -- The rows to applications, never the schema itself: ON ALL TABLES covers the tables above, the default privileges
