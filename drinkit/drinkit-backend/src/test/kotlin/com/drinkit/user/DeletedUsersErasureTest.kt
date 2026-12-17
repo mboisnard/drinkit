@@ -9,13 +9,11 @@ import com.drinkit.common.CityLocation
 import com.drinkit.common.Constants.DELETED_ACCOUNT_RETENTION
 import com.drinkit.common.Country
 import com.drinkit.common.Point
-import com.drinkit.security.SpyAccountErasure
 import com.drinkit.user.core.Author
 import com.drinkit.user.core.Email
 import com.drinkit.user.core.Preferences
 import com.drinkit.user.core.UserId
 import io.kotest.matchers.collections.shouldBeEmpty
-import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import org.junit.jupiter.api.Test
@@ -27,12 +25,11 @@ internal class DeletedUsersErasureTest {
     private val userFixtures = UserFixtures()
     private val clock = userFixtures.controlledClock.fix()
     private val cellars = InMemoryCellars()
-    private val accountErasure = SpyAccountErasure()
 
-    private val task = DeletedUsersErasure(userFixtures.userEvents, userFixtures.users, cellars, accountErasure, clock)
+    private val task = DeletedUsersErasure(userFixtures.userEvents, cellars, clock)
 
     @Test
-    fun `erases the accounts deleted longer ago than the retention with their sign-ins and cellars, and only those`() {
+    fun `erases the accounts deleted longer ago than the retention with their cellars, and only those`() {
         // Given
         val due = givenADeletedUser("due@drinkit.test")
         cellars.create(aCellarOf(due))
@@ -44,7 +41,6 @@ internal class DeletedUsersErasureTest {
         task.run()
 
         // Then
-        accountErasure.erased shouldContainExactly listOf(due.value)
         cellars.findAllByOwnerId(due).toList().shouldBeEmpty()
         userFixtures.users.exists(Email("due@drinkit.test")) shouldBe false
         userFixtures.users.exists(Email("recent@drinkit.test")) shouldBe true

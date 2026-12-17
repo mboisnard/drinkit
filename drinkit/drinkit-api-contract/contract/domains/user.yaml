@@ -51,6 +51,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ConnectedUserInformation'
+    delete:
+      operationId: deleteConnectedUser
+      tags:
+        - user
+      summary: Delete the account of the user
+      description: |
+        Deletes the account, which a sign-in code reactivates within 30 days, and signs it out at once on every
+        device: its sessions, its remembered logins and its passkeys are gone. Past those 30 days, the account and
+        its cellars are erased for good.
+      security:
+        - session: []
+          xsrfToken: []
+      responses:
+        '401':
+          $ref: '../shared.yaml#/components/responses/Unauthorized'
+        '403':
+          $ref: '../shared.yaml#/components/responses/Forbidden'
+        '404':
+          $ref: '../shared.yaml#/components/responses/NotFound'
+        '204':
+          description: Account deleted and signed out everywhere, or already deleted
 
   /api/user/me/locale:
     put:
