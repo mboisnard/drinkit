@@ -46,8 +46,12 @@ jobs:
           # A build tool of the frontend, a devDependency, still shapes what is served
           fail-on-scopes: runtime, development
           # Advisories in build tools that never ship: Docus and Nuxt Content, which build the documentation site, and
-          # the handlebars and guava that Gradle plugins bring to build-logic. Remove each once its tool moves past it
-          allow-ghsas: GHSA-mrhx-c7xc-m3w5, GHSA-g3hv-75wg-m249, GHSA-3g3m-2fjr-6pw4, GHSA-r4gv-qr8j-p3pg, GHSA-xxph-c9ww-hj94
+          # the handlebars and guava that Gradle plugins bring to build-logic. Remove each once its tool moves past it.
+          # GHSA-ghc9-756g-vrcv: the org.json of meilisearch-java 0.22.2, which only parses the answers of our own
+          # Meilisearch. Remove it once meilisearch-java moves past org.json 20260719
+          allow-ghsas: >-
+            GHSA-mrhx-c7xc-m3w5, GHSA-g3hv-75wg-m249, GHSA-3g3m-2fjr-6pw4, GHSA-r4gv-qr8j-p3pg, GHSA-xxph-c9ww-hj94,
+            GHSA-ghc9-756g-vrcv
           # The base commit's snapshot comes from its own master run, which may still be going
           retry-on-snapshot-warnings: true
           retry-on-snapshot-warnings-timeout: 300
