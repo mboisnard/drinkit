@@ -7,6 +7,10 @@ import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldContain
+import io.micrometer.observation.Observation
+import io.micrometer.observation.ObservationHandler
+import io.micrometer.observation.ObservationRegistry
+import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.getBean
 import org.springframework.boot.autoconfigure.AutoConfigurations
@@ -31,6 +35,46 @@ internal class PlatformEventHandlerProcessorTest {
                 handler.received.get(5, TimeUnit.SECONDS) shouldBe SomethingHappened(1)
                 handler.thread.get(5, TimeUnit.SECONDS) shouldNotBe Thread.currentThread()
             }
+    }
+
+    @Nested
+    inner class `Tracing a handler` {
+
+        // Without a handler, a registry is a no-op that starts no observation
+        private val registry = ObservationRegistry.create()
+            .apply { observationConfig().observationHandler(ObservationHandler<Observation.Context> { true }) }
+
+        private val tracedRunner = runner.withBean(ObservationRegistry::class.java, { registry })
+            .withBean(RecordingHandler::class.java, { RecordingHandler(registry) })
+
+        @Test
+        fun `each call of a handler is an observation tagged with the handler's name`() {
+            tracedRunner.run { context ->
+                // When
+                context.getBean<PlatformEventPublisher>().publish(SomethingHappened(1))
+
+                // Then
+                val observation = context.getBean<RecordingHandler>().observation.get(5, TimeUnit.SECONDS)
+                observation.shouldNotBeNull().context.name shouldBe "platform.event.handler"
+                observation.context.getLowCardinalityKeyValue("handler")?.value shouldBe "recording.handler.queue"
+            }
+        }
+
+        @Test
+        fun `a handler continues the trace of the code that published its event`() {
+            tracedRunner.run { context ->
+                // Given
+                val request = Observation.start("http.server.requests", registry)
+
+                // When
+                request.openScope().use { context.getBean<PlatformEventPublisher>().publish(SomethingHappened(1)) }
+                request.stop()
+
+                // Then
+                val observation = context.getBean<RecordingHandler>().observation.get(5, TimeUnit.SECONDS)
+                observation.shouldNotBeNull().context.parentObservation shouldBe request
+            }
+        }
     }
 
     @Test
@@ -76,13 +120,15 @@ internal class PlatformEventHandlerProcessorTest {
         fun handle(event: SomethingHappened) = event.id
     }
 
-    internal class RecordingHandler {
+    internal class RecordingHandler(private val registry: ObservationRegistry = ObservationRegistry.NOOP) {
         val received = CompletableFuture<SomethingHappened>()
         val thread = CompletableFuture<Thread>()
+        val observation = CompletableFuture<Observation?>()
 
         @PlatformEventHandler(name = "recording.handler.queue")
         fun handle(event: SomethingHappened) {
             thread.complete(Thread.currentThread())
+            observation.complete(registry.currentObservation)
             received.complete(event)
         }
     }

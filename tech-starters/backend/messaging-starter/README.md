@@ -65,6 +65,8 @@ internal class SmtpEmailDelivery(private val mailSender: JavaMailSender) {
   [idempotency starter](https://github.com/mboisnard/drinkit/blob/master/tech-starters/backend/idempotency-starter/README.md),
   and **`idempotencyKey`** reads that key from the event instead, as `#event.orderId`. An event carries a key derived
   from the one of the request or the event that published it, so a replay of either publishes it under the same key.
+- **Each attempt** is a `platform.event.handler` observation tagged with the `handler` name: a timer, and a span in the
+  trace of the request or the handler that published the event, so the handler's logs carry its `traceId`.
 - **`exchange` and `oneQueuePerInstance`** are read by a broker implementation and ignored by Spring events, as
   [platform events](https://github.com/mboisnard/drinkit/blob/master/docs/content/en/1.engineering/3.domain/2.platform-events.md)
   explains.
