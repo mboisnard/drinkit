@@ -62,6 +62,12 @@ internal class JooqCellars(private val dslContext: DSLContext) : Cellars {
   `.where(trueCondition())`.
 - **Timeouts**: 30 s per statement, 5 s per lock, 60 s idle in a transaction. A query slower than the threshold is
   logged at `WARN` with its bind values left as `?`.
+- **Observations**: [datasource-micrometer](https://jdbc-observations.github.io/datasource-micrometer/docs/current/docs/html/)
+  gives each connection, and each query on it, a span in the trace of the request, the SQL of the query on its span
+  with its bind values left as `?`. It times the queries in `db.client.operation.duration`, of the OpenTelemetry
+  conventions, tagged by operation and query summary. It sees every JDBC call, those of Spring Session and
+  db-scheduler included, and needs the `ObservationRegistry` of the
+  [observability starter](https://github.com/mboisnard/drinkit/blob/master/tech-starters/backend/observability-starter/README.md).
 - **Optimistic locking**: a table named in `recordVersionFields` of the `jooq` block checks its version on
   `store()`, `update()` and `delete()` of a record, and throws `OptimisticLockingFailureException`.
 - **Helpers**: `JSONBToJacksonConverter` maps a JSONB column to a Kotlin type, `multiset(...).mapping(::Bottle)` reads
@@ -80,6 +86,7 @@ internal class JooqCellars(private val dslContext: DSLContext) : Cellars {
 | `spring.datasource.username` | None, required | `SPRING_DATASOURCE_USERNAME` |
 | `spring.datasource.password` | None, required | `SPRING_DATASOURCE_PASSWORD` |
 | `starters.postgresql.slow-query-threshold` | `500ms` | `STARTERS_POSTGRESQL_SLOWQUERYTHRESHOLD` |
+| `jdbc.datasource-proxy.enabled` | `true`, `false` drops the spans and the timer of the queries | `JDBC_DATASOURCEPROXY_ENABLED` |
 
 The timeouts live in `spring.datasource.hikari.data-source-properties.options`: setting it replaces all three.
 

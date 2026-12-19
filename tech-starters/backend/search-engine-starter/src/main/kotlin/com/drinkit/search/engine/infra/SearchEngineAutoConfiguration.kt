@@ -7,10 +7,13 @@ import com.drinkit.search.engine.infra.jooq.JooqRebuildState
 import com.drinkit.search.engine.infra.meilisearch.MeilisearchEngine
 import com.drinkit.search.engine.infra.meilisearch.MeilisearchIndexes
 import com.drinkit.search.engine.infra.meilisearch.MeilisearchTasks
+import com.drinkit.search.engine.infra.observation.SearchEngineObservations
 import com.drinkit.search.engine.infra.rebuild.Rebuilds
 import com.meilisearch.sdk.Client
 import com.meilisearch.sdk.Config
+import io.micrometer.observation.ObservationRegistry
 import org.jooq.DSLContext
+import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty
@@ -50,6 +53,7 @@ internal class SearchEngineAutoConfiguration {
         transactionManager: PlatformTransactionManager,
         clock: Clock,
         properties: SearchEngineProperties,
+        observationRegistry: ObjectProvider<ObservationRegistry>,
     ): SearchIndexes {
         val rebuilds = Rebuilds(
             state,
@@ -60,7 +64,13 @@ internal class SearchEngineAutoConfiguration {
             properties.rebuild.restartAfter,
         )
 
-        return MeilisearchIndexes(client, MeilisearchTasks(client, properties.taskTimeout), jsonMapper, rebuilds)
+        return MeilisearchIndexes(
+            client,
+            MeilisearchTasks(client, properties.taskTimeout),
+            jsonMapper,
+            rebuilds,
+            SearchEngineObservations(observationRegistry.getIfUnique { ObservationRegistry.NOOP }),
+        )
     }
 
     @Bean
