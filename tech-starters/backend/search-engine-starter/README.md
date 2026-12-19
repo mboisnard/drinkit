@@ -96,6 +96,17 @@ fun rebuildBottles() {
 - **A rebuild** fills `bottles_next` from the source in batches, then swaps it with `bottles`, so that a search never
   sees a half-filled index. The writes made meanwhile go to both indexes.
 - **`searchEngine.information()`** gives the state of the engine and of each index for an admin page.
+- **Each `save`, `delete` and `find`** is a `search.engine` observation tagged with its `operation` and its `index`: a
+  timer, and a span in the trace of the request. The batches of a rebuild stay out of the traces. A search goes
+  through the client of the SDK, which the starter cannot observe, so the adapter that searches wraps it the same way:
+
+```kotlin
+Observation.createNotStarted("search.engine", observationRegistry)
+    .contextualName("search ${bottlesIndex.name}")
+    .lowCardinalityKeyValue("operation", "search")
+    .lowCardinalityKeyValue("index", bottlesIndex.name)
+    .observe(Supplier { client.index(bottlesIndex.name).search(request) })
+```
 
 ## Configuration
 

@@ -1,6 +1,7 @@
 package com.drinkit.search.engine.infra.meilisearch
 
 import com.drinkit.postgresql.JooqIntegrationTest
+import com.drinkit.search.engine.Cellar
 import com.drinkit.search.engine.MeilisearchIntegrationTest
 import com.drinkit.search.engine.MeilisearchServer
 import com.drinkit.search.engine.SearchDocumentSource
@@ -14,10 +15,15 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.meilisearch.sdk.Client
 import com.meilisearch.sdk.SearchRequest
 import com.meilisearch.sdk.model.Hybrid
+import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
+import io.micrometer.observation.Observation
+import io.micrometer.observation.ObservationHandler
+import io.micrometer.observation.ObservationRegistry
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.getBean
 import org.springframework.context.ConfigurableApplicationContext
 import java.util.UUID
 
@@ -27,6 +33,34 @@ internal class MeilisearchIndexTest : SearchIndexTestContract() {
 
     override fun declareWines(name: String, source: SearchDocumentSource<Wine>, primaryKey: String): SearchIndex<Wine> =
         application.declareIndex(name, source, primaryKey = primaryKey)
+
+    @Test
+    fun `each call to the engine is an observation tagged with its operation and its index`() {
+        // Given
+        val wines = declareWines("observed-${UUID.randomUUID()}", Cellar(), primaryKey = "id")
+        val observed = mutableListOf<Observation.Context>()
+        application.getBean<ObservationRegistry>().observationConfig().observationHandler(
+            object : ObservationHandler<Observation.Context> {
+                override fun supportsContext(context: Observation.Context) = context.name == "search.engine"
+
+                override fun onStop(context: Observation.Context) {
+                    observed += context
+                }
+            },
+        )
+
+        // When
+        wines.save(Wine("1", "Margaux"))
+        wines.find("1")
+        wines.delete("1")
+
+        // Then
+        observed.map { it.operationOn() } shouldContainExactly listOf(
+            "save" to wines.name,
+            "find" to wines.name,
+            "delete" to wines.name,
+        )
+    }
 
     @Test
     fun `finds by a hybrid search a document that carries its vectors`() {
@@ -55,6 +89,9 @@ internal class MeilisearchIndexTest : SearchIndexTestContract() {
         // Then
         hits.first()["id"] shouldBe "1"
     }
+
+    private fun Observation.Context.operationOn() =
+        getLowCardinalityKeyValue("operation")?.value to getLowCardinalityKeyValue("index")?.value
 
     internal data class DescribedWine(
         val id: String,

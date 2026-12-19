@@ -3,6 +3,7 @@ package com.drinkit.search.engine.infra.meilisearch
 import com.drinkit.search.engine.RebuildProgress
 import com.drinkit.search.engine.SearchDocumentSource
 import com.drinkit.search.engine.SearchIndex
+import com.drinkit.search.engine.infra.observation.SearchEngineObservations
 import com.drinkit.search.engine.infra.rebuild.Rebuilds
 import com.drinkit.search.engine.infra.rebuild.RebuiltIndex
 import com.meilisearch.sdk.Client
@@ -20,6 +21,7 @@ internal class MeilisearchIndex<T : Any>(
     tasks: MeilisearchTasks,
     private val jsonMapper: JsonMapper,
     private val rebuilds: Rebuilds,
+    private val observations: SearchEngineObservations,
 ) : SearchIndex<T>,
     RebuiltIndex {
 
@@ -44,22 +46,24 @@ internal class MeilisearchIndex<T : Any>(
 
     // During a rebuild, a write goes to the index being filled too, so that the swap does not lose it. The next index
     // first: a swap between the two writes then finds the write in the content it makes live
-    override fun save(documents: Collection<T>) {
+    override fun save(documents: Collection<T>) = observations.observe("save", name) {
         if (rebuilds.progress(name) != null) next.save(documents)
         live.save(documents)
     }
 
     override fun delete(id: String) = delete(listOf(id))
 
-    override fun delete(ids: Collection<String>) {
+    override fun delete(ids: Collection<String>) = observations.observe("delete", name) {
         if (rebuilds.progress(name) != null) next.delete(ids)
         live.delete(ids)
     }
 
-    override fun find(id: String): T? = try {
-        jsonMapper.readValue(client.index(name).getRawDocument(id), definition.type)
-    } catch (exception: MeilisearchApiException) {
-        if (exception.code in NOT_FOUND) null else throw exception
+    override fun find(id: String): T? = observations.observe("find", name) {
+        try {
+            jsonMapper.readValue(client.index(name).getRawDocument(id), definition.type)
+        } catch (exception: MeilisearchApiException) {
+            if (exception.code in NOT_FOUND) null else throw exception
+        }
     }
 
     override fun rebuild(): RebuildProgress = rebuilds.start(this)
