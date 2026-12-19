@@ -14,9 +14,11 @@ it works that way, so that you can tell whether the reasons still hold before yo
 ## When we write one
 
 We write an ADR when the maintainer chooses between real options and the choice costs a lot to reverse: a new
-module or dependency, a tool, the API contract, the layout of the schema, a security rule, a convention every
-contributor follows. A detail inside a pattern already decided, a choice of test tool, a dependency line, a version
-bump or a bug fix gets none: the page or the README of what it concerns says it. The pull request that carries a
+technical concept, such as event sourcing or tracing, a new starter, or an architecture choice for the whole project,
+such as the layout of the schema or a convention every contributor follows. A new dependency, a change to the API
+contract or to a security rule is still the maintainer's to decide, but its pull request keeps the reason, unless it
+brings one of those. A detail inside a pattern already decided, a choice of test tool, a version bump or a bug fix
+gets none: the page or the README of what it concerns says it. The pull request that carries a
 decision carries its ADR.
 
 ## How to read one
