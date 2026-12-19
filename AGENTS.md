@@ -65,8 +65,8 @@ directory: never in the tree, never elsewhere on the machine.
 
 A structuring choice is the maintainer's: a new module or dependency, a change to the API contract, to the schema
 or to a security rule. Ask before making one: the facts with their real names, one question, two to four options
-of one line, your recommendation first. Once the maintainer settles it, the same pull request records it as an
-ADR, with `new-adr`.
+of one line, your recommendation first. Its pull request records it in "Choices", and in an ADR, with `new-adr`,
+when it brings a new technical concept, a new starter or an architecture choice for the whole project.
 
 ## Git and pull requests
 

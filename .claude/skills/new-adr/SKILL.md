@@ -1,6 +1,6 @@
 ---
 name: new-adr
-description: Records a structuring choice of DrinkIt as a short ADR that someone who was not there understands, and supersedes the ADR it replaces. Use it when asked for an ADR or a decision record, as soon as the maintainer settles a structuring choice in a session or an issue (a module, a dependency, a tool, the API contract, the schema layout, a security rule, a convention every contributor follows), and when a decision replaces an earlier one.
+description: Records a structuring choice of DrinkIt as a short ADR that someone who was not there understands, and supersedes the ADR it replaces. Use it when asked for an ADR or a decision record, as soon as the maintainer settles a new technical concept, a new starter or an architecture choice for the whole project, in a session or an issue, and when a decision replaces an earlier one.
 paths:
   - "docs/content/en/2.decisions/**"
 ---
@@ -19,14 +19,15 @@ An ADR records a choice that:
 
 - was made between at least two real options, the status quo counting as one
 - costs a lot to reverse
-- shapes the structure, a quality such as security or performance, a dependency, an interface or a tool that
-  later contributors work with
+- shapes the structure, a quality such as security or performance, an interface or a tool that later contributors
+  work with
 
-The structuring choices of `AGENTS.md` usually qualify: a module, a dependency, the API contract, the schema
-layout, a security rule. A detail inside a pattern already decided, a version bump or a bug fix does not, nor a
-library swapped for the framework's own feature, nor a choice about the documentation site alone: the pull
-request's "Choices" keeps those. A decision that extends the topic of an ADR, without reversing it, enriches that
-ADR (§7).
+A new technical concept, such as event sourcing or tracing, a new starter, or an architecture choice for the whole
+project, such as the layout of the schema or a convention every contributor follows, qualifies. Another structuring
+choice of `AGENTS.md`, such as a dependency, a change to the API contract or to a security rule, does not on its own,
+nor a detail inside a pattern already decided, a version bump or a bug fix, a library swapped for the framework's own
+feature, or a choice about the documentation site alone: the pull request's "Choices" keeps those. A decision that
+extends the topic of an ADR, without reversing it, enriches that ADR (§7).
 
 One ADR holds one decision. A choice made of independent parts gets one ADR per part.
 
