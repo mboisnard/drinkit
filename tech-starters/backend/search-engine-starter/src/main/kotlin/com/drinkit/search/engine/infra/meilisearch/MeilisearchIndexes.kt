@@ -4,6 +4,7 @@ import com.drinkit.messaging.PlatformEventHandler
 import com.drinkit.search.engine.SearchDocumentSource
 import com.drinkit.search.engine.SearchIndex
 import com.drinkit.search.engine.SearchIndexes
+import com.drinkit.search.engine.infra.observation.SearchEngineObservations
 import com.drinkit.search.engine.infra.rebuild.Rebuilds
 import com.drinkit.search.engine.infra.rebuild.SearchIndexBatchRequested
 import com.meilisearch.sdk.Client
@@ -23,6 +24,7 @@ internal class MeilisearchIndexes(
     private val tasks: MeilisearchTasks,
     private val jsonMapper: JsonMapper,
     private val rebuilds: Rebuilds,
+    private val observations: SearchEngineObservations,
 ) : SearchIndexes {
 
     private val declared = CopyOnWriteArrayList<MeilisearchIndex<*>>()
@@ -43,7 +45,8 @@ internal class MeilisearchIndexes(
             jsonMapper.constructType(type.javaType),
             source,
         )
-        return MeilisearchIndex(definition, client, tasks, jsonMapper, rebuilds).also { declared += it }
+        return MeilisearchIndex(definition, client, tasks, jsonMapper, rebuilds, observations)
+            .also { declared += it }
     }
 
     override fun all(): List<SearchIndex<*>> = declared.toList()
