@@ -3,6 +3,8 @@ package com.drinkit.messaging.infra
 import com.drinkit.messaging.PlatformEventPublisher
 import com.drinkit.messaging.infra.springevents.PlatformEventHandlerProcessor
 import com.drinkit.messaging.infra.springevents.SpringEventsPublisher
+import io.micrometer.observation.ObservationRegistry
+import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
@@ -26,5 +28,10 @@ internal class MessagingAutoConfiguration {
     fun platformEventHandlerProcessor(
         context: ConfigurableApplicationContext,
         properties: MessagingProperties,
-    ): PlatformEventHandlerProcessor = PlatformEventHandlerProcessor(context, properties.retry.backOff())
+        observationRegistry: ObjectProvider<ObservationRegistry>,
+    ): PlatformEventHandlerProcessor = PlatformEventHandlerProcessor(
+        context,
+        properties.retry.backOff(),
+        observationRegistry.getIfUnique { ObservationRegistry.NOOP },
+    )
 }

@@ -4,6 +4,8 @@ import com.drinkit.idempotency.Idempotency
 import com.drinkit.messaging.PlatformEvent
 import com.drinkit.messaging.PlatformEventHandler
 import com.drinkit.messaging.validate
+import io.micrometer.observation.Observation
+import io.micrometer.observation.ObservationRegistry
 import org.springframework.aop.framework.autoproxy.AutoProxyUtils
 import org.springframework.aop.scope.ScopedProxyUtils
 import org.springframework.aop.support.AopUtils
@@ -22,6 +24,7 @@ import java.time.Duration
 internal class PlatformEventHandlerProcessor(
     private val context: ConfigurableApplicationContext,
     private val backOff: BackOff,
+    private val observationRegistry: ObservationRegistry,
 ) : SmartInitializingSingleton,
     DisposableBean {
 
@@ -91,10 +94,26 @@ internal class PlatformEventHandlerProcessor(
             backOff = backOff,
             idempotency = idempotency,
             callHandler = { event ->
-                AopUtils.invokeJoinpointUsingReflection(context.getBean(beanName), invocable, arrayOf(event))
+                val bean = context.getBean(beanName)
+                observe(handler) { AopUtils.invokeJoinpointUsingReflection(bean, invocable, arrayOf(event)) }
             },
-            schedule = { delay, task -> scheduler.schedule(task, scheduler.clock.instant().plus(delay)) },
+            schedule = { delay, task ->
+                scheduler.schedule(continuingTheCurrentObservation(task), scheduler.clock.instant().plus(delay))
+            },
         )
+    }
+
+    private fun observe(handler: PlatformEventHandler, call: () -> Unit) =
+        Observation.createNotStarted("platform.event.handler", observationRegistry)
+            .contextualName(handler.name)
+            .lowCardinalityKeyValue("handler", handler.name)
+            .observe(Runnable(call))
+
+    // A thread of the scheduler starts with no observation: the handler continues the trace of the code that
+    // published its event, and a retry the one of the attempt that failed, which is the same
+    private fun continuingTheCurrentObservation(task: () -> Unit): Runnable {
+        val current = observationRegistry.currentObservation ?: return Runnable(task)
+        return Runnable { current.openScope().use { task() } }
     }
 
     // A running handler ends before the application stops; a delivery still waiting is lost, as with no broker
