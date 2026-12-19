@@ -27,6 +27,8 @@ dependencies {
         api(libs.bouncycastle.bcpkix)
         api(libs.bouncycastle.bcprov)
         api(libs.bouncycastle.bcutil)
+        api(libs.datasource.micrometer.opentelemetry)
+        api(libs.datasource.micrometer.spring.boot)
         api(libs.db.scheduler)
         api(libs.icu4j)
         api(libs.jooq)

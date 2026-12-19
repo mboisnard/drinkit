@@ -11,6 +11,8 @@ dependencies {
     api("org.postgresql:postgresql")
     api(libs.jooq)
     api(libs.jooq.kotlin) // mapping(::Type) of nested MULTISET rows
+    implementation(libs.datasource.micrometer.spring.boot)
+    implementation(libs.datasource.micrometer.opentelemetry)
 
     testFixturesApi("org.testcontainers:testcontainers-postgresql")
 }
