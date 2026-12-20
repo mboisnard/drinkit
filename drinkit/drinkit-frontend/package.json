@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "nuxt build",
+    "check:links": "node scripts/check-links.ts",
     "dev": "nuxt dev",
     "lint": "eslint --max-warnings 0 . && stylelint 'app/**/*.{css,vue}' --allow-empty-input",
     "lint:fix": "eslint --fix --max-warnings 0 . && stylelint --fix 'app/**/*.{css,vue}' --allow-empty-input",
@@ -23,6 +24,7 @@
     "@drinkit/nuxt-starter": "workspace:*",
     "@drinkit/observability-starter": "workspace:*",
     "@drinkit/security-starter": "workspace:*",
+    "@drinkit/seo-starter": "workspace:*",
     "@drinkit/sse-starter": "workspace:*",
     "@drinkit/utils-starter": "workspace:*",
     "@iconify-json/lucide": "catalog:",

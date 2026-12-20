@@ -38,6 +38,10 @@ jobs:
       - name: Build
         run: pnpm --recursive --filter "$APPS" --filter "$DESIGN_SYSTEM" build
 
+      # A build of its own, which prerenders the pages a visitor reaches and fails on a broken link
+      - name: Check the links
+        run: pnpm --recursive --filter "$APPS" --if-present check:links
+
   ui:
     name: Test the UI in a headless browser
     runs-on: ubuntu-latest
