@@ -41,6 +41,7 @@ catalog:
   '@nuxt/test-utils': 4.4.0
   '@nuxt/ui': 4.13.1
   '@nuxtjs/i18n': 10.7.0
+  '@nuxtjs/seo': 6.2.0
   '@playwright/test': 1.65.1
   '@redocly/openapi-core': 2.87.0
   '@storybook-vue/nuxt': 11.0.0
@@ -49,6 +50,7 @@ catalog:
   '@storybook/addon-mcp': 11.0.2
   '@storybook/addon-vitest': 11.0.2
   '@stylistic/stylelint-config': 6.1.0
+  '@takumi-rs/core': 2.23.2
   '@terrazzo/cli': 2.11.0
   '@terrazzo/plugin-css': 2.11.0
   '@terrazzo/plugin-tailwind': 2.11.0
