@@ -2,7 +2,9 @@ package com.drinkit.rate.limit.http
 
 import com.drinkit.postgresql.JooqIntegrationTest
 import com.drinkit.rate.limit.generated.jooq.DrinkitStarters
+import com.drinkit.test.ControlledClock
 import io.kotest.matchers.shouldBe
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
@@ -17,11 +19,17 @@ import org.springframework.test.web.servlet.get
 @DirtiesContext
 @AutoConfigureMockMvc
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-internal class RateLimitedTest(private val mockMvc: MockMvc) {
+internal class RateLimitedTest(private val mockMvc: MockMvc, private val clock: ControlledClock) {
+
+    @AfterEach
+    fun resetClock() {
+        clock.reset()
+    }
 
     @Test
     fun `an annotated endpoint answers 429 with Retry-After once its limit is reached`() {
         // Given
+        clock.fix()
         repeat(2) { mockMvc.get("/limited/catalog") }
 
         // When
@@ -63,6 +71,7 @@ internal class RateLimitedTest(private val mockMvc: MockMvc) {
     @Test
     fun `a count made inside a transaction survives its rollback`() {
         // Given
+        clock.fix()
         mockMvc.get("/limited/imports").andExpect { status { isConflict() } }
 
         // When
