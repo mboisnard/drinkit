@@ -10,6 +10,7 @@ plugins {
     id("idea")
 
     id("com.drinkit.code-analysis-convention")
+    id("com.drinkit.coverage-convention")
     id("com.drinkit.test-convention")
 }
 

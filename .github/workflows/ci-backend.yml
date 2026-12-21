@@ -29,9 +29,10 @@ jobs:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
       # One Gradle run: `check` already runs detekt on every module, detektAll adds the analysis of
-      # the Gradle scripts at the root, --continue reports test and detekt failures together
+      # the Gradle scripts at the root, koverLog the coverage of each module and :koverHtmlReport the
+      # merged one, --continue reports test and detekt failures together
       - name: Build, test and analyse
-        run: ./gradlew build detektAll --continue
+        run: ./gradlew build detektAll koverLog :koverHtmlReport --continue
 
       - name: Publish the detekt findings
         if: (success() || failure()) && hashFiles('build/reports/detekt/detekt-all-projects.sarif') != ''
@@ -39,6 +40,83 @@ jobs:
         with:
           sarif_file: build/reports/detekt/detekt-all-projects.sarif
           category: detekt-code-analysis
+
+      # The job summary is what a pull request shows without a download, on a fork too, where the
+      # token cannot comment. A red build is when the reports matter most, so these run on a failure
+      - name: Summarise the test results
+        if: success() || failure()
+        uses: test-summary/action@37b508cfee6d4d080eedd00b5bb240a6a784a6a5 # v2.6
+        with:
+          paths: '**/build/test-results/**/TEST-*.xml'
+
+      # GitHub opens a non-zipped artifact in the browser only when it is one self-contained file:
+      # detekt writes one HTML report per task and Kover a folder, so they ship zipped
+      - name: Keep the detekt and coverage reports
+        id: reports
+        if: success() || failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-reports
+          path: |
+            **/build/reports/detekt/*.html
+            build/reports/kover/html/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Inputs: koverLog writes "<module> line coverage: <value>%" to each build/kover/coverage.txt, the
+      # root's module being Total, and each detekt task a Markdown report of its metrics and findings
+      - name: Summarise the coverage and detekt
+        if: success() || failure()
+        env:
+          REPORTS_URL: ${{ steps.reports.outputs.artifact-url }}
+          # A decimal point, whatever the locale, for awk to read and print the coverage
+          LC_ALL: C
+        run: |
+          coverage_row() {
+            awk -F ' line coverage: ' 'NF == 2 { printf "| `%s` | %.1f%% |\n", $1, $2 }' "$@"
+          }
+
+          complexity_row() {
+            awk -v module="$1" '
+              /logical lines of code/ { lines = $2 }
+              /cyclomatic complexity/ { cyclomatic = $2 }
+              /cognitive complexity/ { cognitive = $2 }
+              END { printf "| `%s` | %s | %s | %s |\n", module, lines, cyclomatic, cognitive }
+            ' "$2"
+          }
+
+          {
+            echo '## Coverage of the lines by the tests'
+            echo
+            echo '| Module, least covered first | Lines covered |'
+            echo '|---|---|'
+            # Missing when a test failed: Gradle then skips the merge
+            if [ -f build/kover/coverage.txt ]; then
+              coverage_row build/kover/coverage.txt
+            fi
+            find . -path './*/build/kover/coverage.txt' -exec cat {} + | coverage_row | sort -t '|' -k 3 -n
+
+            echo
+            echo '## detekt, production code'
+            echo
+            echo '| Module | Logical lines | Cyclomatic complexity | Cognitive complexity |'
+            echo '|---|---|---|---|'
+            find . -path '*/build/reports/detekt/main.md' | sort | while read -r report; do
+              module=${report#./}
+              complexity_row "${module%/build/reports/detekt/main.md}" "$report"
+            done
+
+            find . -path '*/build/reports/detekt/*.md' -exec grep -L '^## Issues (0)$' {} + | while read -r report; do
+              echo
+              echo "<details open><summary>Findings in ${report#./}</summary>"
+              echo
+              sed -n '/^## Issues/,$p' "$report"
+              echo '</details>'
+            done
+
+            echo
+            echo "The HTML reports of detekt and Kover are in the [quality-reports artifact]($REPORTS_URL)."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the test reports
         if: failure()

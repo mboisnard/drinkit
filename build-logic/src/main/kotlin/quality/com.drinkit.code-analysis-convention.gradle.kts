@@ -19,6 +19,9 @@ val enabledDetektTasks =
 dependencies {
     // Formatting rules, versioned off the tool so they cannot drift from the engine running them
     addProvider("detektPlugins", detekt.toolVersion.map { "dev.detekt:detekt-rules-ktlint-wrapper:$it" })
+
+    // The metrics and complexity sections of the reports, empty without it since detekt 2.0
+    addProvider("detektPlugins", detekt.toolVersion.map { "dev.detekt:detekt-report-complexity:$it" })
 }
 
 detekt {
@@ -78,10 +81,9 @@ tasks.withType<Detekt>().configureEach {
 
     excludeGeneratedCode()
 
-    // All four formats are on by default; only SARIF and HTML are wanted
+    // All four formats are on by default. SARIF feeds code scanning, Markdown the job summary of CI, HTML a reader
     reports {
         checkstyle.required = false
-        markdown.required = false
     }
 
     // Only enabled tasks feed the merge, or the disabled ones' stale reports are merged in too

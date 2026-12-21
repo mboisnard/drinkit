@@ -28,7 +28,13 @@ dependencies {
     implementation(pluginLibs.jooq.codegen.gradle.plugin)
     implementation(pluginLibs.jooq.meta)
     implementation(pluginLibs.konture.plugin)
+    implementation(pluginLibs.kover.plugin)
     implementation(pluginLibs.ksp.plugin)
     implementation(pluginLibs.openapi.generator.plugin)
     implementation(pluginLibs.spring.boot.gradle.plugin)
+
+    constraints {
+        // Kover renders its HTML report with FreeMarker 2.3.32, open to GHSA-27j2-h3m2-8237
+        implementation(pluginLibs.freemarker)
+    }
 }
