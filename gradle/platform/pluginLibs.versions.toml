@@ -1,10 +1,12 @@
 [versions]
 
 detekt = "2.0.0-alpha.7"
+freemarker = "2.3.35"
 graalvm-buildtools-native = "1.1.21"
 gradle-git-properties = "4.0.2"
 jooq = "3.21.10"
 konture = "1.0.4"
+kover = "0.9.11"
 kotlin = "2.5.0"
 ksp = "2.3.15"
 openapi-generator = "7.28.0"
@@ -14,12 +16,14 @@ spring-boot = "4.2.0"
 
 all-open-plugin = { module = "org.jetbrains.kotlin.plugin.allopen:org.jetbrains.kotlin.plugin.allopen.gradle.plugin", version.ref = "kotlin" }
 detekt-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+freemarker = { module = "org.freemarker:freemarker", version.ref = "freemarker" }
 graalvm-buildtools-native-plugin = { module = "org.graalvm.buildtools.native:org.graalvm.buildtools.native.gradle.plugin", version.ref = "graalvm-buildtools-native" }
 gradle-git-properties-plugin = { module = "com.gorylenko.gradle-git-properties:gradle-git-properties", version.ref = "gradle-git-properties" }
 gradle-kotlin-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 jooq-codegen-gradle-plugin = { module = "org.jooq.jooq-codegen-gradle:org.jooq.jooq-codegen-gradle.gradle.plugin", version.ref = "jooq" }
 jooq-meta = { module = "org.jooq:jooq-meta", version.ref = "jooq" }
 konture-plugin = { module = "io.github.baole.konture:plugin-gradle", version.ref = "konture" }
+kover-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
 ksp-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
 openapi-generator-plugin = { module = "org.openapitools:openapi-generator-gradle-plugin", version.ref = "openapi-generator" }
 spring-boot-gradle-plugin = { module = "org.springframework.boot:spring-boot-gradle-plugin", version.ref = "spring-boot" }
