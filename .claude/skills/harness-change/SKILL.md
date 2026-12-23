@@ -82,7 +82,7 @@ The header comment of a hook holds two lines at most, as `AGENTS.md` asks of eve
 - `SKILL.md` stays short, its steps and rules. Commands, models and long examples go in files beside it, such as
   `examples.md`, that `SKILL.md` links itself: Claude may read only the start of a file it reaches through another
   one.
-- A glob names a module by its role suffix, `**/*-domain/src/main/**/*.kt` or `**/*-frontend/src/**`, the way
+- A glob names a module by its role suffix, `**/*-domain/src/main/**/*.kt` or `**/*-frontend/app/**`, the way
   `Declarations.kt` of `architecture-tests` finds modules, never by an application folder such as `drinkit/`: the
   skill then loads on every application of the monorepo.
 - Each `paths:` glob matches tracked files: `git ls-files -- ':(glob)<pattern>'` lists them. A glob that matches

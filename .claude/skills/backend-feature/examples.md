@@ -5,8 +5,8 @@ Each model is named by class, as `AGENTS.md` says. Copy its shape, not its conte
 ## Domain types
 
 - An entity: `Cellar`, annotated `@CoreDomain`.
-- An identifier: `CellarId`, which extends `AbstractId` and checks itself in `init`. `AbstractIdJacksonModule`
-  in the `-backend` module serializes it as a plain string, with nothing to add.
+- An identifier: `CellarId`, which extends `AbstractId` of `identifier-starter`. `AbstractId` checks the format and,
+  through `@JsonValue`, serializes it as a plain string, with nothing to add.
 - An input value: `CellarName`, whose `validate()` returns its errors and never throws.
 
 ## Use case
@@ -19,7 +19,7 @@ Each model is named by class, as `AGENTS.md` says. Copy its shape, not its conte
   `User` aggregate, as [user-events.md](user-events.md) says: a use case that saves a state is `@Transactional`;
 - the core: an `internal object` named `<Action>Decider`, such as `UserDeletionDecider`, with a nested sealed
   `Decision`. It receives the date as `OffsetDateTime.now(clock)`, computed by the use case, and a new id the same
-  way: `generateId.invoke(UserId::class)` in `CreateNewUser`.
+  way: `UserId.create()` in `CreateNewUser`.
 
 A query: `FindExchangeRate`.
 

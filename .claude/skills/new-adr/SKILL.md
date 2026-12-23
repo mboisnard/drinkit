@@ -123,7 +123,7 @@ scratch.
 - [ ] The summary gives the decision and its main reason.
 - [ ] Each alternative is real, and the consequences include at least one cost.
 - [ ] The "Before you finish" list of the `documentation-change` skill passes for the ADR.
-- [ ] The index and the guideline page link the ADR.
+- [ ] The guideline page links the ADR.
 
 ## Sources
 

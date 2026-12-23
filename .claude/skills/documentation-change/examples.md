@@ -84,7 +84,10 @@ After. The conclusion comes first, each reason names the DrinkIt folder it appli
 section of their own:
 
 ```markdown
-# Monorepo
+---
+title: "Monorepo"
+description: "Why DrinkIt keeps every project in one repository, and what that costs."
+---
 
 DrinkIt keeps its applications, its tech starters, its build conventions and this documentation in one
 repository. A change to a shared piece and the code that uses it land in one pull request, and the build proves
