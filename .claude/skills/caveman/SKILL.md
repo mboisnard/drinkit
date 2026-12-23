@@ -36,8 +36,8 @@ level until the session ends. Confirm a switch in one line.
 5. **One idea per sentence.** Twenty words at most, active voice, the same word for the same thing.
 6. **Payload verbatim.** Code blocks unchanged. Commands, paths and API names exact. Errors quoted exactly, the
    shortest decisive line.
-7. **Bounded status during tool runs.** No text between routine calls: one line before a long run, one per phase,
-   one with the result.
+7. **Short status during tool runs.** One line before a long run, one when a phase starts or the plan changes, one
+   with the result.
 8. **The maintainer's language.** Compress the style, not the language: a French conversation stays French.
 9. **Never perform it.** No "caveman mode on", no "me think", no "Caveman:" prefix. When the plain sentence is
    shorter, use it.
