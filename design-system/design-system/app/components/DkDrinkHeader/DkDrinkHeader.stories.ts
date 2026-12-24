@@ -8,7 +8,7 @@ import { jacquesson746, lagavulin16, pontetCanet, tarasBoulba } from '../../stor
 import DkDrinkHeader from './DkDrinkHeader.vue';
 
 const YEAR = 2026;
-const PHASE_WORDS = { 'keep': 'Keep', 'drink': 'Drink', 'peak': 'Peak', 'drink-soon': 'Drink soon' };
+const PHASE_WORDS = { 'keep': 'Keep', 'drink': 'Drink', 'peak': 'Peak', 'drink-soon': 'Drink soon', 'past-window': 'To taste' };
 
 // The texts the app would give from its catalog
 function headerOf(bottle: Bottle) {

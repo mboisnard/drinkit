@@ -469,6 +469,21 @@
       "drink-soon": {
         "$value": "{ui.warning}",
         "$description": "Drink soon: the end of the drinking window."
+      },
+      "past-window": {
+        "$value": "{ui.text-muted}",
+        "$description": "Past its window: to taste before anyone calls it lost.",
+        "$extensions": {
+          "com.drinkit": {
+            "useFor": "The word and the icon of a bottle past its drinking window.",
+            "doNotUseFor": "A warning or a loss: the bottle may still be good.",
+            "pairWith": [
+              "ui.bg",
+              "ui.bg-elevated"
+            ],
+            "contrast": "text"
+          }
+        }
       }
     },
     "gain": {

@@ -17,10 +17,17 @@ describe('the vocabulary of the design system', () => {
   it('colors the word of each drinking phase as its status token', () => {
     // When
     const colors = Object.keys(drinkingWindowPhases)
-      .map((phase) => new RegExp(String.raw`--dk-status-${phase}: var\(--ui-(?<color>\w+)\)`).exec(SEMANTIC)?.groups?.color);
+      .map((phase) => new RegExp(String.raw`--dk-status-${phase}: var\(--ui-(?<color>[\w-]+)\)`).exec(SEMANTIC)?.groups?.color);
 
     // Then
-    expect(Object.values(drinkingWindowPhases).map((phase) => phase.color)).toEqual(colors);
+    // Nuxt UI has no --ui-neutral variable: its neutral is written with the text ramp
+    expect(Object.values(drinkingWindowPhases).map((phase) => phase.color === 'neutral' ? 'text-muted' : phase.color))
+      .toEqual(colors);
+  });
+
+  it('names the base spirits and aromatized wine of the classic cocktails', () => {
+    // When & Then
+    expect(drinkTypes).toEqual(expect.arrayContaining(['cachaca', 'genever', 'pisco', 'rye', 'vermouth']));
   });
 
   it('draws each reaction with its icon', () => {
@@ -63,8 +70,13 @@ describe('the phase of a drinking window', () => {
     expect(drinkingWindowPhaseOf(window, 2041)).toBe('drink-soon');
   });
 
-  it('still drinks a bottle soon once its window is over', () => {
+  it('still drinks a bottle soon in the last year of its window', () => {
     // When & Then
-    expect(drinkingWindowPhaseOf(window, 2050)).toBe('drink-soon');
+    expect(drinkingWindowPhaseOf(window, 2045)).toBe('drink-soon');
+  });
+
+  it('puts a bottle past its window the year after it ends', () => {
+    // When & Then
+    expect(drinkingWindowPhaseOf(window, 2046)).toBe('past-window');
   });
 });

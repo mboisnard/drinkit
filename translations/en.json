@@ -95,6 +95,7 @@
   "drink.window.drink": "Ready to drink",
   "drink.window.drinkSoon": "Drink soon",
   "drink.window.keep": "Keep",
+  "drink.window.pastWindow": "To taste",
   "drink.window.peak": "At its peak",
   "error.status.404": "Page not found",
   "error.status.default": "Something went wrong",

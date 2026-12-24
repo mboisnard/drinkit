@@ -12,12 +12,12 @@ export type DrinkFamily = typeof drinkFamilies[number];
 /** The types of drink drawn by an icon `i-drinkit-<type>`: the glass of their family with the mark of the type */
 export const drinkTypes = [
   'absinthe', 'agricole-rum', 'amaro', 'amber-rum', 'anise', 'aquavit', 'armagnac', 'baijiu', 'benedictine', 'bitter',
-  'blended-whisky', 'blonde-beer', 'bourbon', 'calvados', 'champagne', 'chartreuse', 'chouchen', 'cider', 'clairet',
-  'coffee-liqueur', 'cognac', 'cream-liqueur', 'cremant', 'fruit-brandy', 'fruit-liqueur', 'genepi', 'gin', 'highball',
-  'ipa', 'liqueur', 'madeira', 'marc-grappa', 'martini', 'mead', 'mezcal', 'muscat', 'nut-liqueur', 'old-fashioned',
-  'orange-liqueur', 'orange-wine', 'perry', 'pet-nat', 'port', 'prosecco', 'ready-to-drink', 'red-wine', 'rose-wine',
-  'sake', 'sherry', 'single-malt', 'soju', 'spritz', 'stout', 'sweet-wine', 'tequila', 'vodka', 'wheat-beer',
-  'white-rum', 'white-wine', 'wine-aperitif',
+  'blended-whisky', 'blonde-beer', 'bourbon', 'cachaca', 'calvados', 'champagne', 'chartreuse', 'chouchen', 'cider',
+  'clairet', 'coffee-liqueur', 'cognac', 'cream-liqueur', 'cremant', 'fruit-brandy', 'fruit-liqueur', 'genepi',
+  'genever', 'gin', 'highball', 'ipa', 'liqueur', 'madeira', 'marc-grappa', 'martini', 'mead', 'mezcal', 'muscat',
+  'nut-liqueur', 'old-fashioned', 'orange-liqueur', 'orange-wine', 'perry', 'pet-nat', 'pisco', 'port', 'prosecco',
+  'ready-to-drink', 'red-wine', 'rose-wine', 'rye', 'sake', 'sherry', 'single-malt', 'soju', 'spritz', 'stout',
+  'sweet-wine', 'tequila', 'vermouth', 'vodka', 'wheat-beer', 'white-rum', 'white-wine', 'wine-aperitif',
 ] as const;
 export type DrinkType = typeof drinkTypes[number];
 
@@ -28,6 +28,7 @@ export const drinkingWindowPhases = {
   'drink': { color: 'success', icon: 'i-lucide-check' },
   'peak': { color: 'primary', icon: 'i-lucide-star' },
   'drink-soon': { color: 'warning', icon: 'i-lucide-hourglass' },
+  'past-window': { color: 'neutral', icon: 'i-lucide-eye' },
 } as const satisfies Record<string, { color: Color; icon: string }>;
 export type DrinkingWindowPhase = keyof typeof drinkingWindowPhases;
 
@@ -39,7 +40,7 @@ export interface DrinkingWindow {
   to: number;
 }
 
-/** The phase of a year in a window: past its end, a bottle is still to drink soon rather than lost */
+/** The phase of a year in a window: past its end, a bottle is to taste before anyone calls it lost */
 export function drinkingWindowPhaseOf(window: DrinkingWindow, year: number): DrinkingWindowPhase {
   if (year < window.from) {
     return 'keep';
@@ -48,7 +49,11 @@ export function drinkingWindowPhaseOf(window: DrinkingWindow, year: number): Dri
     return 'drink';
   }
 
-  return year <= window.peakTo ? 'peak' : 'drink-soon';
+  if (year <= window.peakTo) {
+    return 'peak';
+  }
+
+  return year <= window.to ? 'drink-soon' : 'past-window';
 }
 
 /** What is left of one bottle */
