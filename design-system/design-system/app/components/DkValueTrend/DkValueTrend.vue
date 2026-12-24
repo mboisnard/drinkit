@@ -47,6 +47,12 @@
         vector-effect="non-scaling-stroke"
       />
     </svg>
+    <p
+      v-if="basis"
+      :class="size === 'sm' ? 'sr-only' : 'text-xs text-muted'"
+    >
+      {{ basis }}
+    </p>
     <slot />
   </div>
 </template>
@@ -57,13 +63,13 @@
   import { TREND_MIN_POINTS, trendLineOf, trendOf, trendStyles } from '../../config/gauges.ts';
   import type { DkValueTrendProps } from './types.ts';
 
-  const { series, paid, size = 'md' } = defineProps<DkValueTrendProps>();
+  const { series, paid, basis, size = 'md' } = defineProps<DkValueTrendProps>();
 
   defineSlots<{
     /** The source of the quote and its date, under the line */
     default?: () => unknown;
   }>();
 
-  const trend = computed(() => trendOf(series, paid));
+  const trend = computed(() => trendOf(series));
   const line = computed(() => trendLineOf(series, paid));
 </script>

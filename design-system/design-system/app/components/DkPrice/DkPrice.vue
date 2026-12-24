@@ -27,6 +27,12 @@
             {{ gapText }}
           </span>
         </dd>
+        <dd
+          v-if="quoteBasis"
+          class="text-xs text-muted"
+        >
+          {{ quoteBasis }}
+        </dd>
       </div>
     </dl>
     <slot />
@@ -36,21 +42,17 @@
 <script setup lang="ts">
   import { computed } from 'vue';
   import { UIcon } from '#components';
-  import { trendStyles } from '../../config/gauges.ts';
+  import { trendOf, trendStyles } from '../../config/gauges.ts';
   import type { DkPriceProps } from './types.ts';
 
-  const { paid, quote } = defineProps<DkPriceProps>();
+  const { quote, previousQuote } = defineProps<DkPriceProps>();
 
   defineSlots<{
-    /** Under the amounts: the gap in words with the source and date of the quote, or the action that estimates it */
+    /** Under the amounts: the change of the quote in words, its source and date, or the action that estimates it */
     default?: () => unknown;
   }>();
 
-  const way = computed(() => {
-    if (quote === undefined) {
-      return undefined;
-    }
-
-    return quote > paid ? 'up' : quote < paid ? 'down' : 'flat';
-  });
+  const way = computed(() => quote === undefined || previousQuote === undefined
+    ? undefined
+    : trendOf([{ value: previousQuote }, { value: quote }]));
 </script>

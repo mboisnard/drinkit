@@ -28,8 +28,8 @@
         class="flex justify-between font-mono text-xs text-muted"
         aria-hidden="true"
       >
-        <span>{{ servingTemperatures.min }} {{ servingTemperatures.unit }}</span>
-        <span>{{ servingTemperatures.max }} {{ servingTemperatures.unit }}</span>
+        <span>{{ bounds.min }} {{ SERVING_UNIT }}</span>
+        <span>{{ bounds.max }} {{ SERVING_UNIT }}</span>
       </p>
     </template>
     <ul
@@ -64,10 +64,10 @@
 <script setup lang="ts">
   import { computed, useId } from 'vue';
   import { UIcon } from '#components';
-  import { servingTemperatures, shareOf } from '../../config/gauges.ts';
+  import { gaugeBoundsOf, SERVING_UNIT, shareOf } from '../../config/gauges.ts';
   import type { DkServingGuideProps } from './types.ts';
 
-  const { temperature } = defineProps<DkServingGuideProps>();
+  const { family, temperature } = defineProps<DkServingGuideProps>();
 
   defineSlots<{
     /** A note of service under the advice, such as open it two hours ahead */
@@ -76,6 +76,7 @@
 
   const labelId = useId();
   const valueId = useId();
-  const start = computed(() => shareOf(temperature?.min ?? 0, servingTemperatures.min, servingTemperatures.max));
-  const end = computed(() => shareOf(temperature?.max ?? 0, servingTemperatures.min, servingTemperatures.max));
+  const bounds = computed(() => gaugeBoundsOf(family, temperature));
+  const start = computed(() => shareOf(temperature?.min ?? 0, bounds.value.min, bounds.value.max));
+  const end = computed(() => shareOf(temperature?.max ?? 0, bounds.value.min, bounds.value.max));
 </script>

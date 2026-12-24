@@ -2,7 +2,7 @@
 import type { DrinkFamily, DrinkType } from '../../config/vocabulary.ts';
 
 export interface DkServingGuideProps {
-  /** The family of the drink, which tints the range and the liquid of the glass */
+  /** The family of the drink, which tints the range and the liquid of the glass and sets the bounds of the gauge */
   family: DrinkFamily;
   /** The serving temperature in °C: without it, the bottle has no advice and no range is drawn */
   temperature?: { min: number; max: number };
