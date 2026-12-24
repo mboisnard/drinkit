@@ -19,8 +19,8 @@ export interface DkTastingSheetProps {
   reactionLabels: Record<Reaction, string>;
   /** The rating as the app says it, such as 4 / 5, or N/A before one is picked */
   ratingText: string;
-  /** The name of each star from 1 to 5, such as 1 star */
-  starLabels: string[];
+  /** The name of each of the ten values of the rating, from 0.5 to 5, such as 3.5 stars */
+  valueLabels: string[];
   /** A ghost form while a draft loads */
   loading?: boolean;
 }
