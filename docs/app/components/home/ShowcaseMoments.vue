@@ -1,16 +1,16 @@
 <template>
   <div class="flex flex-col gap-4">
-    <div class="rounded-xl border border-primary/30 bg-primary/5 p-4">
+    <div class="rounded-xl border border-primary/30 p-4">
       <p class="text-xs font-semibold uppercase tracking-wider text-primary">
         Planned · Sat, Dec 6
       </p>
       <div class="mt-2 flex items-center gap-3">
         <HomeDrinkTile
           icon="i-lucide-wine"
-          tile="rose"
+          family="wine"
         />
         <span>
-          <span class="block font-display text-lg font-bold">Tom's 40th</span>
+          <span class="block text-lg font-bold">Tom's 40th</span>
           <span class="block text-sm text-muted">Château Musar 2016 · Living room cellar</span>
         </span>
       </div>

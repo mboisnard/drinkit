@@ -14,6 +14,9 @@
   },
   "dependencies": {
     "@barzhsieh/nuxt-content-mermaid": "catalog:",
+    "@drinkit/design-tokens": "workspace:*",
+    "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/geist-mono": "catalog:",
     "@nuxt/content": "catalog:",
     "@nuxtjs/i18n": "catalog:",
     "docus": "catalog:",

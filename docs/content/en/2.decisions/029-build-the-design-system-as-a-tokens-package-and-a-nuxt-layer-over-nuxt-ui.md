@@ -58,8 +58,8 @@ tile, an icon, a map marker or a chart, never a button or a text, so that a colo
 `bg-cognac-600`, or a hand-written duration or curve, since the contrast test of the tokens sees only the semantic
 ones. Two lints refuse the rest, with no new dependency: `@drinkit/stylelint-config` in the CSS and the `<style>`
 blocks, where `@apply` is refused too, and `drinkit/semantic-tokens-only`, a rule of `@drinkit/eslint-config`, in the
-classes of a template, of a `ui` prop and of the files under `app/`. A surface with a palette of its own, such as the
-documentation site until it takes the tokens, opts out of both.
+classes of a template, of a `ui` prop and of the files under `app/`. A surface with a palette of its own opts out of
+both.
 
 **Fonts.** The app serves Geist and Geist Mono from an npm package, never from Google Fonts, so no visitor's address
 reaches a third party. The packages are `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`, read by the

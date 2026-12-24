@@ -2,7 +2,7 @@
   <div class="flex flex-col gap-4">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <p class="font-display text-lg font-bold">
+        <p class="text-lg font-bold">
           What can I make tonight?
         </p>
         <p class="text-sm text-muted">
@@ -32,7 +32,7 @@
         >
           <HomeDrinkTile
             icon="i-lucide-martini"
-            :tile="item.tile"
+            family="cocktail"
             small
           />
           <span class="min-w-0 flex-1">
@@ -42,7 +42,7 @@
           <UIcon
             v-if="item.favorite"
             name="i-lucide-heart"
-            class="size-4 fill-current text-pink-600"
+            class="size-4 fill-current text-primary"
           />
           <UBadge
             :color="missing(item) ? 'error' : 'success'"
@@ -94,7 +94,6 @@
 
   interface Cocktail {
     name: string;
-    tile: string;
     favorite?: boolean;
     ingredients: Array<{ name: string; from?: string }>;
   }
@@ -102,7 +101,6 @@
   const cocktails: Cocktail[] = [
     {
       name: 'Last Word',
-      tile: 'lime',
       favorite: true,
       ingredients: [
         { name: 'Gin', from: 'Monkey 47' },
@@ -113,12 +111,10 @@
     },
     {
       name: 'Old Fashioned',
-      tile: 'orange',
       ingredients: [{ name: 'Bourbon', from: 'Woodford Reserve' }, { name: 'Sugar', from: '' }, { name: 'Angostura', from: 'My Bar' }],
     },
     {
       name: 'Negroni',
-      tile: 'purple',
       ingredients: [{ name: 'Gin', from: 'Monkey 47' }, { name: 'Sweet vermouth', from: 'Cocchi' }, { name: 'Campari' }],
     },
   ];
