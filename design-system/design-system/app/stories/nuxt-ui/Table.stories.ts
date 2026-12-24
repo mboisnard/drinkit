@@ -3,6 +3,15 @@ import type { TableProps } from '@nuxt/ui';
 import UTable from '@nuxt/ui/components/Table.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
+/**
+ * Rows the user compares column by column, such as the bottles of a cellar on desktop.
+ *
+ * - **`columns`** name each header and format each cell; a figure aligns right.
+ * - **`loading`** while the API answers, `empty` once it answered nothing.
+ * - **Not for** a phone, where a list of `Card`s reads better than columns cut off.
+ *
+ * [Every prop of the Table of Nuxt UI](https://ui.nuxt.com/docs/components/table), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Display/Table',
   // The slots Nuxt UI types for this generic component fit no component type of Vue: its props type stands for it
@@ -10,15 +19,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '260px' },
-      description: {
-        component: `Rows the user compares column by column, such as the bottles of a cellar on desktop.
-
-- **\`columns\`** name each header and format each cell; a figure aligns right.
-- **\`loading\`** while the API answers, \`empty\` once it answered nothing.
-- **Not for** a phone, where a list of \`Card\`s reads better than columns cut off.
-
-[Every prop of the Table of Nuxt UI](https://ui.nuxt.com/docs/components/table), with its examples.`,
-      },
     },
   },
   args: {

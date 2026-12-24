@@ -5,22 +5,22 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/select-menu';
 
+/**
+ * A choice among a long list of known values, with a search, such as the region of a wine.
+ *
+ * - **Always inside a `FormField`**, which gives it its label.
+ * - **`multiple`** keeps several values, such as the grapes of a blend.
+ * - **Not for** a handful of values, which a `Select` shows at once, nor a value the user may invent, which an
+ *   `InputMenu` takes.
+ *
+ * [Every prop of the SelectMenu of Nuxt UI](https://ui.nuxt.com/docs/components/select-menu), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/SelectMenu',
   component: USelectMenu,
   parameters: {
     docs: {
       story: { height: '320px' },
-      description: {
-        component: `A choice among a long list of known values, with a search, such as the region of a wine.
-
-- **Always inside a \`FormField\`**, which gives it its label.
-- **\`multiple\`** keeps several values, such as the grapes of a blend.
-- **Not for** a handful of values, which a \`Select\` shows at once, nor a value the user may invent, which an
-  \`InputMenu\` takes.
-
-[Every prop of the SelectMenu of Nuxt UI](https://ui.nuxt.com/docs/components/select-menu), with its examples.`,
-      },
     },
   },
   args: {

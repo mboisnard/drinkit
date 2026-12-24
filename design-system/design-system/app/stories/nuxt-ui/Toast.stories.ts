@@ -4,25 +4,21 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/toast';
 
+/**
+ * The short outcome of an action, which goes away by itself, such as « Bottle added ».
+ *
+ * - **Called, never written in a template**: `useToast().add({ title, color })` from `#imports`, and the
+ *   `UToaster` of the layout shows it.
+ * - **An Undo action** rather than a confirmation, for an action that can be reversed.
+ * - **Not for** an error the user must act on: an `Alert` keeps it in the page.
+ *
+ * The stories below keep each toast open, with no progress bar.
+ *
+ * [Every prop of the Toast of Nuxt UI](https://ui.nuxt.com/docs/components/toast), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Feedback/Toast',
   component: UToast,
-  parameters: {
-    docs: {
-      description: {
-        component: `The short outcome of an action, which goes away by itself, such as « Bottle added ».
-
-- **Called, never written in a template**: \`useToast().add({ title, color })\` from \`#imports\`, and the
-  \`UToaster\` of the layout shows it.
-- **An Undo action** rather than a confirmation, for an action that can be reversed.
-- **Not for** an error the user must act on: an \`Alert\` keeps it in the page.
-
-The stories below keep each toast open, with no progress bar.
-
-[Every prop of the Toast of Nuxt UI](https://ui.nuxt.com/docs/components/toast), with its examples.`,
-      },
-    },
-  },
 } satisfies Meta<typeof UToast>;
 
 export default meta;

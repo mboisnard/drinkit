@@ -3,6 +3,15 @@ import type { CommandPaletteProps } from '@nuxt/ui';
 import UCommandPalette from '@nuxt/ui/components/CommandPalette.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
+/**
+ * A search across the app and its actions, opened from anywhere with ⌘K, such as finding a bottle.
+ *
+ * - **In a `Modal`**, opened by a shortcut that `defineShortcuts` binds and a search button of the header.
+ * - **Groups** set the bottles apart from the cellars and the actions; a group of the API takes `ignore-filter`.
+ * - **Not for** a filter of the list in sight, which an `Input` above it holds.
+ *
+ * [Every prop of the CommandPalette of Nuxt UI](https://ui.nuxt.com/docs/components/command-palette), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Overlays/CommandPalette',
   // The slots Nuxt UI types for this generic component fit no component type of Vue: its props type stands for it
@@ -10,15 +19,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '340px' },
-      description: {
-        component: `A search across the app and its actions, opened from anywhere with ⌘K, such as finding a bottle.
-
-- **In a \`Modal\`**, opened by a shortcut that \`defineShortcuts\` binds and a search button of the header.
-- **Groups** set the bottles apart from the cellars and the actions; a group of the API takes \`ignore-filter\`.
-- **Not for** a filter of the list in sight, which an \`Input\` above it holds.
-
-[Every prop of the CommandPalette of Nuxt UI](https://ui.nuxt.com/docs/components/command-palette), with its examples.`,
-      },
     },
   },
   args: {

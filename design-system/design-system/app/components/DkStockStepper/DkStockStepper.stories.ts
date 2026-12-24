@@ -7,24 +7,20 @@ function bottles(quantity: number): string {
   return quantity === 1 ? '1 bottle' : `${String(quantity)} bottles`;
 }
 
+/**
+ * How many bottles of a wine the cellar holds, one less when the user drinks one: − n +, the quantity read
+ * out at each change, and a removal that can always be undone. It composes `UInputNumber`.
+ *
+ * - **`label`** names the field; **`valueText`** says the quantity with its unit, read out at each change.
+ * - **After a removal**, `removedText` and the `undoLabel` button stay until the next change: the undo puts the
+ *   bottle back.
+ * - **The default slot** holds a hint, such as that this is the last bottle.
+ * - **Not for** the state of an open bottle, nor a quantity past 99 or in an import, which is a plain number field.
+ */
 const meta = {
   title: 'DrinkIt/Cellar/DkStockStepper',
   tags: ['beta'],
   component: DkStockStepper,
-  parameters: {
-    docs: {
-      description: {
-        component: `How many bottles of a wine the cellar holds, one less when the user drinks one: − n +, the quantity read
-out at each change, and a removal that can always be undone. It composes \`UInputNumber\`.
-
-- **\`label\`** names the field; **\`valueText\`** says the quantity with its unit, read out at each change.
-- **After a removal**, \`removedText\` and the \`undoLabel\` button stay until the next change: the undo puts the
-  bottle back.
-- **The default slot** holds a hint, such as that this is the last bottle.
-- **Not for** the state of an open bottle, nor a quantity past 99 or in an import, which is a plain number field.`,
-      },
-    },
-  },
   args: {
     modelValue: pontetCanet.quantity,
     label: 'Bottles of this wine',

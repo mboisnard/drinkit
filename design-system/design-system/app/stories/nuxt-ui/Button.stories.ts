@@ -3,24 +3,20 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/button';
 
+/**
+ * The action of a page, a form or a dialog. Its label is a verb, such as « Add a bottle ».
+ *
+ * - **One `primary` `solid` button per screen**, for its main action. The other actions take `neutral` with
+ *   `outline` or `ghost`.
+ * - **`error`** for a deletion, which a `Modal` confirms first.
+ * - **An icon alone** needs an `aria-label`, the text a screen reader reads.
+ * - **Not for** a link inside a text: give the button a `to` and it renders a link, styled as a button.
+ *
+ * [Every prop of the Button of Nuxt UI](https://ui.nuxt.com/docs/components/button), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Actions/Button',
   component: UButton,
-  parameters: {
-    docs: {
-      description: {
-        component: `The action of a page, a form or a dialog. Its label is a verb, such as « Add a bottle ».
-
-- **One \`primary\` \`solid\` button per screen**, for its main action. The other actions take \`neutral\` with
-  \`outline\` or \`ghost\`.
-- **\`error\`** for a deletion, which a \`Modal\` confirms first.
-- **An icon alone** needs an \`aria-label\`, the text a screen reader reads.
-- **Not for** a link inside a text: give the button a \`to\` and it renders a link, styled as a button.
-
-[Every prop of the Button of Nuxt UI](https://ui.nuxt.com/docs/components/button), with its examples.`,
-      },
-    },
-  },
   args: { label: 'Add a bottle', color: 'primary', variant: 'solid', size: 'md' },
 } satisfies Meta<typeof UButton>;
 

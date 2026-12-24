@@ -45,6 +45,15 @@ const TEMPLATE = `<DkDrinkHeader v-bind="{ ...args, ...header.props }" @back="on
 
 const onBack = fn();
 
+/**
+ * The top of the page of a bottle: its glass in the color of its family, its appellation above, its
+ * name as the only heading of the page, its producer, its badges, and the way back.
+ *
+ * - **`collapsed`** as the page scrolls: a bar that keeps the name, the glass and the actions.
+ * - **The badges** say the type, strength, format, quantity and status, the status in a word and an icon, never a color
+ *   alone.
+ * - **Not for** a list or a grid, which take `DkDrinkCard`, nor a page without a bottle, such as a moment.
+ */
 const meta = {
   title: 'DrinkIt/Identity/DkDrinkHeader',
   tags: ['beta'],
@@ -52,15 +61,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '320px' },
-      description: {
-        component: `The top of the page of a bottle: its glass in the color of its family, its appellation above, its
-name as the only heading of the page, its producer, its badges, and the way back.
-
-- **\`collapsed\`** as the page scrolls: a bar that keeps the name, the glass and the actions.
-- **The badges** say the type, strength, format, quantity and status, the status in a word and an icon, never a color
-  alone.
-- **Not for** a list or a grid, which take \`DkDrinkCard\`, nor a page without a bottle, such as a moment.`,
-      },
     },
   },
   args: { ...headerOf(pontetCanet).props, class: 'max-w-md' },

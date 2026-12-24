@@ -4,22 +4,18 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/input-tags';
 
+/**
+ * Free words the user adds one by one, such as the aromas noted at a tasting.
+ *
+ * - **Always inside a `FormField`**, which gives it its label.
+ * - **Enter adds a tag**, Backspace removes the last one.
+ * - **Not for** values from a known list, which an `InputMenu` with `multiple` suggests.
+ *
+ * [Every prop of the InputTags of Nuxt UI](https://ui.nuxt.com/docs/components/input-tags), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/InputTags',
   component: UInputTags,
-  parameters: {
-    docs: {
-      description: {
-        component: `Free words the user adds one by one, such as the aromas noted at a tasting.
-
-- **Always inside a \`FormField\`**, which gives it its label.
-- **Enter adds a tag**, Backspace removes the last one.
-- **Not for** values from a known list, which an \`InputMenu\` with \`multiple\` suggests.
-
-[Every prop of the InputTags of Nuxt UI](https://ui.nuxt.com/docs/components/input-tags), with its examples.`,
-      },
-    },
-  },
   args: { defaultValue: ['Cherry', 'Leather'], placeholder: 'Add an aroma' },
   render: (args) => ({
     components: { UFormField, UInputTags },

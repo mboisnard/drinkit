@@ -1,21 +1,21 @@
 import UAccordion from '@nuxt/ui/components/Accordion.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
+/**
+ * Sections the user opens one by one, such as the questions of a help page.
+ *
+ * - **`type="multiple"`** when the user compares sections, `single`, the default, otherwise.
+ * - **The title of each section** says what it holds, since the rest stays closed.
+ * - **Not for** one block to show or hide, which a `Collapsible` does.
+ *
+ * [Every prop of the Accordion of Nuxt UI](https://ui.nuxt.com/docs/components/accordion), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Display/Accordion',
   component: UAccordion,
   parameters: {
     docs: {
       story: { height: '220px' },
-      description: {
-        component: `Sections the user opens one by one, such as the questions of a help page.
-
-- **\`type="multiple"\`** when the user compares sections, \`single\`, the default, otherwise.
-- **The title of each section** says what it holds, since the rest stays closed.
-- **Not for** one block to show or hide, which a \`Collapsible\` does.
-
-[Every prop of the Accordion of Nuxt UI](https://ui.nuxt.com/docs/components/accordion), with its examples.`,
-      },
     },
   },
   args: {

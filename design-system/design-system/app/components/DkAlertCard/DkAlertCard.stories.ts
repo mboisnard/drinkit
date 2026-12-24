@@ -11,6 +11,14 @@ const TEXTS = {
   lastBottle: { label: 'One bottle of Lagavulin 16 years left', description: 'Add it to your wishlist?' },
 };
 
+/**
+ * An alert of the app about a bottle: to drink soon, the end of its window, a quote going up or the
+ * last bottle. Its kind gives its icon and its color, the app gives its words.
+ *
+ * - **`unreadLabel`** marks an alert not read yet with a word, never a dot alone.
+ * - **The `actions` slot** holds what to do about it, such as a button to the bottle.
+ * - **Not for** what happened after an action, which is a toast, nor the settings of the alerts.
+ */
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkAlertCard',
   tags: ['beta'],
@@ -18,14 +26,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '160px' },
-      description: {
-        component: `An alert of the app about a bottle: to drink soon, the end of its window, a quote going up or the
-last bottle. Its kind gives its icon and its color, the app gives its words.
-
-- **\`unreadLabel\`** marks an alert not read yet with a word, never a dot alone.
-- **The \`actions\` slot** holds what to do about it, such as a button to the bottle.
-- **Not for** what happened after an action, which is a toast, nor the settings of the alerts.`,
-      },
     },
   },
   args: { kind: 'drinkSoon', ...TEXTS.drinkSoon, unreadLabel: 'New', class: 'w-96' },

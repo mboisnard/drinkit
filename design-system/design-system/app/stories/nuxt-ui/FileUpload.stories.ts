@@ -3,21 +3,21 @@ import UFileUpload from '@nuxt/ui/components/FileUpload.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { showcase } from './showcase.ts';
 
+/**
+ * A file the user drops or picks, such as the photo of a label.
+ *
+ * - **`accept`** says the types the backend takes, such as `image/*`.
+ * - **`area`** when the file is the point of the screen, `button` beside other fields.
+ * - **The color** draws the focus ring and the area dragged over.
+ *
+ * [Every prop of the FileUpload of Nuxt UI](https://ui.nuxt.com/docs/components/file-upload), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/FileUpload',
   component: UFileUpload,
   parameters: {
     docs: {
       story: { height: '240px' },
-      description: {
-        component: `A file the user drops or picks, such as the photo of a label.
-
-- **\`accept\`** says the types the backend takes, such as \`image/*\`.
-- **\`area\`** when the file is the point of the screen, \`button\` beside other fields.
-- **The color** draws the focus ring and the area dragged over.
-
-[Every prop of the FileUpload of Nuxt UI](https://ui.nuxt.com/docs/components/file-upload), with its examples.`,
-      },
     },
   },
   args: {

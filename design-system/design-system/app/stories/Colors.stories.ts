@@ -5,17 +5,17 @@ const COLORS = tokensMatching(/^(?:ui|dk)\./)
   .filter((token) => token.type === 'color')
   .sort((first, second) => Number(first.name.startsWith('dk.')) - Number(second.name.startsWith('dk.')));
 
+/**
+ * The semantic colors of `@drinkit/design-tokens`, which the components and the pages read. Nuxt UI reads
+ * the `ui.*` ones under its own names, the layer maps the `dk.*` ones. A page never names a shade of a ramp, such as
+ * `bg-primary-500`: the lint refuses it. The toolbar switches the values between light and dark.
+ */
 const meta = {
   title: 'Foundations/Colors',
   parameters: {
     docs: {
       // Its only story, so in the page rather than in a frame of a fixed height
       story: { inline: true },
-      description: {
-        component: `The semantic colors of \`@drinkit/design-tokens\`, which the components and the pages read. Nuxt UI reads
-the \`ui.*\` ones under its own names, the layer maps the \`dk.*\` ones. A page never names a shade of a ramp, such as
-\`bg-primary-500\`: the lint refuses it. The toolbar switches the values between light and dark.`,
-      },
     },
   },
 } satisfies Meta;

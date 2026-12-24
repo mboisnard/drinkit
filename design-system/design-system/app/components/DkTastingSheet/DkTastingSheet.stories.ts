@@ -11,6 +11,15 @@ const REACTIONS: Record<Reaction, string> = {
   cheers: 'Cheers', favorite: 'Favorite', again: 'Again', surprise: 'Surprise', memory: 'Memory',
 };
 
+/**
+ * The notes of a bottle the user just drank: its aromas, a reaction and a rating out of 5, every field
+ * optional, in `v-model`, sent by `submit`.
+ *
+ * - **The default slot** adds the fieldsets of the kind of drink, such as the eye and the palate of a wine.
+ * - **Aromas are picked** with a `DkTasteTags`, the rating with a `DkRating` in input.
+ * - **The draft is the app's**: it keeps it while offline or after a failed send.
+ * - **Not for** a public review, whose moderation DrinkIt does not hold.
+ */
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkTastingSheet',
   tags: ['beta'],
@@ -18,15 +27,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '520px' },
-      description: {
-        component: `The notes of a bottle the user just drank: its aromas, a reaction and a rating out of 5, every field
-optional, in \`v-model\`, sent by \`submit\`.
-
-- **The default slot** adds the fieldsets of the kind of drink, such as the eye and the palate of a wine.
-- **Aromas are picked** with a \`DkTasteTags\`, the rating with a \`DkRating\` in input.
-- **The draft is the app's**: it keeps it while offline or after a failed send.
-- **Not for** a public review, whose moderation DrinkIt does not hold.`,
-      },
     },
   },
   args: {

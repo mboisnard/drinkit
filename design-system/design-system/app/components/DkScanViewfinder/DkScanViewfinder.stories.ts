@@ -4,6 +4,16 @@ import DkScanViewfinder from './DkScanViewfinder.vue';
 
 const onWithoutCamera = fn();
 
+/**
+ * The viewfinder of a scan: a frame shaped by its mode, a tip, the switch between a label, a wine list
+ * and a barcode, the torch and the round button that takes the photo. The app draws the camera in the default slot and
+ * handles the photo: the viewfinder never touches the camera.
+ *
+ * - **Dark whatever the theme**, as a camera view.
+ * - **`withoutCameraLabel`** is always offered, the way in when the camera is refused or missing.
+ * - **The `hint` slot** is announced as it changes, such as « Label detected » with `detected`.
+ * - **Not for** typing a bottle in, which is a form, nor an import of a file, which is a screen.
+ */
 const meta = {
   title: 'DrinkIt/Scan and AI/DkScanViewfinder',
   tags: ['beta'],
@@ -11,16 +21,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '720px' },
-      description: {
-        component: `The viewfinder of a scan: a frame shaped by its mode, a tip, the switch between a label, a wine list
-and a barcode, the torch and the round button that takes the photo. The app draws the camera in the default slot and
-handles the photo: the viewfinder never touches the camera.
-
-- **Dark whatever the theme**, as a camera view.
-- **\`withoutCameraLabel\`** is always offered, the way in when the camera is refused or missing.
-- **The \`hint\` slot** is announced as it changes, such as « Label detected » with \`detected\`.
-- **Not for** typing a bottle in, which is a form, nor an import of a file, which is a screen.`,
-      },
     },
   },
   args: {

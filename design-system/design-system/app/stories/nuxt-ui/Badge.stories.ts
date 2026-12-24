@@ -3,23 +3,19 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/badge';
 
+/**
+ * A short status or attribute beside what it qualifies, such as a format or the state of a bottle.
+ *
+ * - **A word of the domain** with its own color and icon goes through its `Dk` component, such as the phase of a
+ *   drinking window, which the vocabulary of the layer binds to a color.
+ * - **`soft` or `subtle`** in a dense list, `solid` for the one status that must catch the eye.
+ * - **Not for** an action, which is a `Button`, nor a sentence, which is an `Alert`.
+ *
+ * [Every prop of the Badge of Nuxt UI](https://ui.nuxt.com/docs/components/badge), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Display/Badge',
   component: UBadge,
-  parameters: {
-    docs: {
-      description: {
-        component: `A short status or attribute beside what it qualifies, such as a format or the state of a bottle.
-
-- **A word of the domain** with its own color and icon goes through its \`Dk\` component, such as the phase of a
-  drinking window, which the vocabulary of the layer binds to a color.
-- **\`soft\` or \`subtle\`** in a dense list, \`solid\` for the one status that must catch the eye.
-- **Not for** an action, which is a \`Button\`, nor a sentence, which is an \`Alert\`.
-
-[Every prop of the Badge of Nuxt UI](https://ui.nuxt.com/docs/components/badge), with its examples.`,
-      },
-    },
-  },
   args: { label: 'Magnum', color: 'neutral', variant: 'soft', size: 'md' },
 } satisfies Meta<typeof UBadge>;
 

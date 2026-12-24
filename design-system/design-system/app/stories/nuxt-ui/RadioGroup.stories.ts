@@ -3,21 +3,21 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/radio-group';
 
+/**
+ * One choice among a few options the user should all see, such as the kind of a drink.
+ *
+ * - **`legend`** names the group, as the label of a field does.
+ * - **`card`** when an option needs its description, `list` otherwise.
+ * - **Not for** more than five options, which a `Select` holds.
+ *
+ * [Every prop of the RadioGroup of Nuxt UI](https://ui.nuxt.com/docs/components/radio-group), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/RadioGroup',
   component: URadioGroup,
   parameters: {
     docs: {
       story: { height: '140px' },
-      description: {
-        component: `One choice among a few options the user should all see, such as the kind of a drink.
-
-- **\`legend\`** names the group, as the label of a field does.
-- **\`card\`** when an option needs its description, \`list\` otherwise.
-- **Not for** more than five options, which a \`Select\` holds.
-
-[Every prop of the RadioGroup of Nuxt UI](https://ui.nuxt.com/docs/components/radio-group), with its examples.`,
-      },
     },
   },
   args: {

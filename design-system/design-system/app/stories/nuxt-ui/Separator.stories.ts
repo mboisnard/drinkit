@@ -3,22 +3,18 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/separator';
 
+/**
+ * A line between two groups of content, such as « or » between two ways to sign in.
+ *
+ * - **`neutral`**, the default: a separator sets apart, it draws no attention.
+ * - **`label`** names the break when it helps, such as « or ».
+ * - **Not for** the outline of a block, which a `Card` draws.
+ *
+ * [Every prop of the Separator of Nuxt UI](https://ui.nuxt.com/docs/components/separator), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Display/Separator',
   component: USeparator,
-  parameters: {
-    docs: {
-      description: {
-        component: `A line between two groups of content, such as « or » between two ways to sign in.
-
-- **\`neutral\`**, the default: a separator sets apart, it draws no attention.
-- **\`label\`** names the break when it helps, such as « or ».
-- **Not for** the outline of a block, which a \`Card\` draws.
-
-[Every prop of the Separator of Nuxt UI](https://ui.nuxt.com/docs/components/separator), with its examples.`,
-      },
-    },
-  },
   args: { label: 'or', class: 'w-80' },
 } satisfies Meta<typeof USeparator>;
 

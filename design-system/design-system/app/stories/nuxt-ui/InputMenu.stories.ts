@@ -5,21 +5,21 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/input-menu';
 
+/**
+ * A field that suggests values as the user types, such as the estate of a bottle.
+ *
+ * - **Always inside a `FormField`**, which gives it its label.
+ * - **`create-item`** lets the user add a value the list lacks, such as an estate not known yet.
+ * - **Not for** a closed list, which a `SelectMenu` keeps to its values.
+ *
+ * [Every prop of the InputMenu of Nuxt UI](https://ui.nuxt.com/docs/components/input-menu), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/InputMenu',
   component: UInputMenu,
   parameters: {
     docs: {
       story: { height: '120px' },
-      description: {
-        component: `A field that suggests values as the user types, such as the estate of a bottle.
-
-- **Always inside a \`FormField\`**, which gives it its label.
-- **\`create-item\`** lets the user add a value the list lacks, such as an estate not known yet.
-- **Not for** a closed list, which a \`SelectMenu\` keeps to its values.
-
-[Every prop of the InputMenu of Nuxt UI](https://ui.nuxt.com/docs/components/input-menu), with its examples.`,
-      },
     },
   },
   args: {

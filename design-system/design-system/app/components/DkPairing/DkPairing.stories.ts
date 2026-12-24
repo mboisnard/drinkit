@@ -6,6 +6,15 @@ import DkPairing from './DkPairing.vue';
 
 const STRENGTHS: Record<PairingStrength, string> = { clear: 'Clear', strong: 'Strong', subtle: 'Subtle' };
 
+/**
+ * What goes together: the dishes for a bottle, or the bottles of the cellar for a dish, each a link
+ * with the word of its strength and three segments that draw it.
+ *
+ * - **The app orders the list**: the bottles of the cellar first, then from the clearest pairing to the most subtle.
+ * - **It describes**, it never ranks one pairing as the one to choose nor urges the user to drink.
+ * - **A pairing an AI wrote** takes a `DkAiLabel` beside the title of the list.
+ * - **Not for** a purchase advice, which the assistant gives.
+ */
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkPairing',
   tags: ['beta'],
@@ -13,15 +22,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '240px' },
-      description: {
-        component: `What goes together: the dishes for a bottle, or the bottles of the cellar for a dish, each a link
-with the word of its strength and three segments that draw it.
-
-- **The app orders the list**: the bottles of the cellar first, then from the clearest pairing to the most subtle.
-- **It describes**, it never ranks one pairing as the one to choose nor urges the user to drink.
-- **A pairing an AI wrote** takes a \`DkAiLabel\` beside the title of the list.
-- **Not for** a purchase advice, which the assistant gives.`,
-      },
     },
   },
   args: {

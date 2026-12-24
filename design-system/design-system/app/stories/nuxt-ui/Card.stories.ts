@@ -2,22 +2,18 @@ import UCard from '@nuxt/ui/components/Card.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { showcase } from './showcase.ts';
 
+/**
+ * A block of content that belongs together, such as a cellar in a list, with an optional header and footer.
+ *
+ * - **`outline`**, the default, on the page background; `soft` or `subtle` to set a block apart.
+ * - **`solid`** inverts the colors: keep it for one block that must stand out.
+ * - **A bottle** shows through its `Dk` card once it exists, which composes this one.
+ *
+ * [Every prop of the Card of Nuxt UI](https://ui.nuxt.com/docs/components/card), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Display/Card',
   component: UCard,
-  parameters: {
-    docs: {
-      description: {
-        component: `A block of content that belongs together, such as a cellar in a list, with an optional header and footer.
-
-- **\`outline\`**, the default, on the page background; \`soft\` or \`subtle\` to set a block apart.
-- **\`solid\`** inverts the colors: keep it for one block that must stand out.
-- **A bottle** shows through its \`Dk\` card once it exists, which composes this one.
-
-[Every prop of the Card of Nuxt UI](https://ui.nuxt.com/docs/components/card), with its examples.`,
-      },
-    },
-  },
 } satisfies Meta<typeof UCard>;
 
 export default meta;

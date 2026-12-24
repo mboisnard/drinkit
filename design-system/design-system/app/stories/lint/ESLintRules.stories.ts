@@ -4,17 +4,13 @@ import { drinkitRules } from '@drinkit/eslint-config/rules';
 
 type RuleName = keyof typeof drinkitRules;
 
+/**
+ * The rules of the `drinkit` plugin of `@drinkit/eslint-config`, each read from its own meta: what it refuses and what
+ * it says when it does. Every finding is an error. The rules of the presets have their page on the site of their
+ * plugin, and the Overview gives each setting DrinkIt changes.
+ */
 const meta = {
   title: 'Lint/ESLint/Rules',
-  parameters: {
-    docs: {
-      description: {
-        component: `The rules of the \`drinkit\` plugin of \`@drinkit/eslint-config\`, each read from its own meta: what it
-refuses and what it says when it does. Every finding is an error. The rules of the presets have their page on the site
-of their plugin, and the Overview gives each setting DrinkIt changes.`,
-      },
-    },
-  },
 } satisfies Meta;
 
 export default meta;

@@ -18,22 +18,22 @@ function validate(bottle: Partial<Bottle>): FormError[] {
   return bottle.name ? [] : [{ name: 'name', message: 'Name the bottle.' }];
 }
 
+/**
+ * The form that holds the fields, validates them and shows each error on its `FormField`.
+ *
+ * - **`state`** holds the values, `validate` or `schema` the rules: a `FormField` with the same `name` shows
+ *   the error.
+ * - **The errors of the backend** go through `setErrors` on the form, on the field the API names.
+ * - **One `primary` button** of `type="submit"` sends it.
+ *
+ * [Every prop of the Form of Nuxt UI](https://ui.nuxt.com/docs/components/form), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/Form',
   component: UForm,
   parameters: {
     docs: {
       story: { height: '330px' },
-      description: {
-        component: `The form that holds the fields, validates them and shows each error on its \`FormField\`.
-
-- **\`state\`** holds the values, \`validate\` or \`schema\` the rules: a \`FormField\` with the same \`name\` shows
-  the error.
-- **The errors of the backend** go through \`setErrors\` on the form, on the field the API names.
-- **One \`primary\` button** of \`type="submit"\` sends it.
-
-[Every prop of the Form of Nuxt UI](https://ui.nuxt.com/docs/components/form), with its examples.`,
-      },
     },
   },
   render: () => ({

@@ -2,21 +2,21 @@ import UButton from '@nuxt/ui/components/Button.vue';
 import UModal from '@nuxt/ui/components/Modal.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
+/**
+ * A dialog over the page, which asks a confirmation or holds a short form.
+ *
+ * - **Before a destructive action**, such as deleting a cellar: its title asks, its description says what is lost.
+ * - **The destructive button** takes `error`, the other one `neutral` `outline`.
+ * - **Not for** content that could be a page of its own.
+ *
+ * [Every prop of the Modal of Nuxt UI](https://ui.nuxt.com/docs/components/modal), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Overlays/Modal',
   component: UModal,
   parameters: {
     docs: {
       story: { height: '340px' },
-      description: {
-        component: `A dialog over the page, which asks a confirmation or holds a short form.
-
-- **Before a destructive action**, such as deleting a cellar: its title asks, its description says what is lost.
-- **The destructive button** takes \`error\`, the other one \`neutral\` \`outline\`.
-- **Not for** content that could be a page of its own.
-
-[Every prop of the Modal of Nuxt UI](https://ui.nuxt.com/docs/components/modal), with its examples.`,
-      },
     },
   },
   // Rendered in the story rather than in a portal, so that the accessibility check reaches it

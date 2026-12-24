@@ -4,22 +4,18 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/input-number';
 
+/**
+ * A number with its bounds, such as a vintage or the quantity of a bottle.
+ *
+ * - **Always inside a `FormField`**, which gives it its label.
+ * - **`min`, `max` and `step`** say what the backend accepts, such as a vintage from 1900 to this year.
+ * - **Not for** a price, which formats its currency through `format-options`, nor a code such as a postcode.
+ *
+ * [Every prop of the InputNumber of Nuxt UI](https://ui.nuxt.com/docs/components/input-number), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/InputNumber',
   component: UInputNumber,
-  parameters: {
-    docs: {
-      description: {
-        component: `A number with its bounds, such as a vintage or the quantity of a bottle.
-
-- **Always inside a \`FormField\`**, which gives it its label.
-- **\`min\`, \`max\` and \`step\`** say what the backend accepts, such as a vintage from 1900 to this year.
-- **Not for** a price, which formats its currency through \`format-options\`, nor a code such as a postcode.
-
-[Every prop of the InputNumber of Nuxt UI](https://ui.nuxt.com/docs/components/input-number), with its examples.`,
-      },
-    },
-  },
   args: { defaultValue: 6, min: 1, max: 999 },
   render: (args) => ({
     components: { UFormField, UInputNumber },

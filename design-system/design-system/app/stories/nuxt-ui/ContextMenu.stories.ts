@@ -2,22 +2,22 @@ import UContextMenu from '@nuxt/ui/components/ContextMenu.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { fireEvent, within } from 'storybook/test';
 
+/**
+ * The actions on an item, on a right click or a long press, such as those of a bottle in a rack.
+ *
+ * - **A shortcut** for the actions a `DropdownMenu` or a button also offers: a user who never right-clicks loses
+ *   nothing.
+ * - **Groups**, one array each, set the destructive action apart, last and in `error`.
+ * - **Not for** an action found nowhere else.
+ *
+ * [Every prop of the ContextMenu of Nuxt UI](https://ui.nuxt.com/docs/components/context-menu), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Overlays/ContextMenu',
   component: UContextMenu,
   parameters: {
     docs: {
       story: { height: '240px' },
-      description: {
-        component: `The actions on an item, on a right click or a long press, such as those of a bottle in a rack.
-
-- **A shortcut** for the actions a \`DropdownMenu\` or a button also offers: a user who never right-clicks loses
-  nothing.
-- **Groups**, one array each, set the destructive action apart, last and in \`error\`.
-- **Not for** an action found nowhere else.
-
-[Every prop of the ContextMenu of Nuxt UI](https://ui.nuxt.com/docs/components/context-menu), with its examples.`,
-      },
     },
   },
   // Rendered in the story rather than in a portal, so that the accessibility check reaches it

@@ -5,22 +5,18 @@ import DkDrinkingWindow from './DkDrinkingWindow.vue';
 
 const LABEL = 'Keep until 2025, drink from 2026 to 2030, at its peak from 2031 to 2040, drink soon until 2045';
 
+/**
+ * Where a bottle stands in its drinking window: a timeline of its years, each in the color of its phase,
+ * keep, drink, peak, drink soon and, past its end, to taste, the year given marked, and the word of its phase.
+ *
+ * - **`label`** says the whole timeline in a sentence, each phase with its years: the timeline is an image it names.
+ * - **`phaseLabel`** is the word of the phase of `year`, `drinkingWindowPhaseOf` of `config/vocabulary` gives its key.
+ * - **Not for** a beer and the date to drink it by, nor a sealed spirit, which has no window.
+ */
 const meta = {
   title: 'DrinkIt/Time and value/DkDrinkingWindow',
   tags: ['beta'],
   component: DkDrinkingWindow,
-  parameters: {
-    docs: {
-      description: {
-        component: `Where a bottle stands in its drinking window: a timeline of its years, each in the color of its phase,
-keep, drink, peak, drink soon and, past its end, to taste, the year given marked, and the word of its phase.
-
-- **\`label\`** says the whole timeline in a sentence, each phase with its years: the timeline is an image it names.
-- **\`phaseLabel\`** is the word of the phase of \`year\`, \`drinkingWindowPhaseOf\` of \`config/vocabulary\` gives its key.
-- **Not for** a beer and the date to drink it by, nor a sealed spirit, which has no window.`,
-      },
-    },
-  },
   args: {
     window: pontetCanet.window,
     year: 2027,

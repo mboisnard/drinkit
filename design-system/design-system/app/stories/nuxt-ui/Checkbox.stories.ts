@@ -3,21 +3,17 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/checkbox';
 
+/**
+ * An option of a form, which applies once the form is sent.
+ *
+ * - **Its label says the option turned on**, such as « Show the finished bottles ».
+ * - **Not for** a setting that applies at once, which is a `Switch`.
+ *
+ * [Every prop of the Checkbox of Nuxt UI](https://ui.nuxt.com/docs/components/checkbox), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/Checkbox',
   component: UCheckbox,
-  parameters: {
-    docs: {
-      description: {
-        component: `An option of a form, which applies once the form is sent.
-
-- **Its label says the option turned on**, such as « Show the finished bottles ».
-- **Not for** a setting that applies at once, which is a \`Switch\`.
-
-[Every prop of the Checkbox of Nuxt UI](https://ui.nuxt.com/docs/components/checkbox), with its examples.`,
-      },
-    },
-  },
   args: { label: 'Show the finished bottles' },
 } satisfies Meta<typeof UCheckbox>;
 

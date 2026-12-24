@@ -5,21 +5,21 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/textarea';
 
+/**
+ * A free text of several lines, such as the notes of a tasting.
+ *
+ * - **Always inside a `FormField`**, which gives it its label and its hint.
+ * - **`autoresize`** grows it with its text, up to `maxrows`.
+ * - **Not for** one line, which is an `Input`.
+ *
+ * [Every prop of the Textarea of Nuxt UI](https://ui.nuxt.com/docs/components/textarea), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/Textarea',
   component: UTextarea,
   parameters: {
     docs: {
       story: { height: '140px' },
-      description: {
-        component: `A free text of several lines, such as the notes of a tasting.
-
-- **Always inside a \`FormField\`**, which gives it its label and its hint.
-- **\`autoresize\`** grows it with its text, up to \`maxrows\`.
-- **Not for** one line, which is an \`Input\`.
-
-[Every prop of the Textarea of Nuxt UI](https://ui.nuxt.com/docs/components/textarea), with its examples.`,
-      },
     },
   },
   args: { placeholder: 'Ripe fruit, a long finish.', rows: 3 },

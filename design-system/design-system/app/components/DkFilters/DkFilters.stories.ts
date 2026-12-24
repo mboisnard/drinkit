@@ -29,6 +29,16 @@ const FACETS = [
   facetOf('region', 'Region', (region) => region),
 ];
 
+/**
+ * The filters of a long list, such as the cellar: the same facets in a sheet on a phone and in a panel
+ * on a desktop, with a badge for each value kept.
+ *
+ * - **`layout="sheet"`** keeps the selection in the sheet until `apply`, whose button says what it keeps, such as
+ *   « See 9 bottles », announced as it changes.
+ * - **`layout="panel"`** applies each change at once, its sections folded.
+ * - **A slot `facet-<id>`** replaces the checkboxes of a facet, such as a price range or the aromas.
+ * - **Not for** a single filter, which is a `Select`, nor a sort alone, which is a `DropdownMenu`.
+ */
 const meta = {
   title: 'DrinkIt/Search and media/DkFilters',
   tags: ['beta'],
@@ -36,16 +46,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '520px' },
-      description: {
-        component: `The filters of a long list, such as the cellar: the same facets in a sheet on a phone and in a panel
-on a desktop, with a badge for each value kept.
-
-- **\`layout="sheet"\`** keeps the selection in the sheet until \`apply\`, whose button says what it keeps, such as
-  « See 9 bottles », announced as it changes.
-- **\`layout="panel"\`** applies each change at once, its sections folded.
-- **A slot \`facet-<id>\`** replaces the checkboxes of a facet, such as a price range or the aromas.
-- **Not for** a single filter, which is a \`Select\`, nor a sort alone, which is a \`DropdownMenu\`.`,
-      },
     },
   },
   args: { facets: FACETS, label: 'Filters', applyLabel: '', resetLabel: 'Clear all', class: 'max-w-xs' },

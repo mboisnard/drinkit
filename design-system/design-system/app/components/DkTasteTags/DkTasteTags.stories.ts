@@ -15,6 +15,15 @@ function tagsOf(aromas: string[], mine: string[] = []): TasteTag[] {
 
 const AROMAS = tagsOf(pontetCanet.aromas);
 
+/**
+ * The dominant aromas of a bottle, or the dishes it goes with, each a word with the pictogram of its
+ * group: three to five, the others in a drawer.
+ *
+ * - **`mine`** marks a tag the user noted, tonal and checked: the color never says it alone.
+ * - **`mode="picker"`** lets the user choose tags, each a button that says whether it is pressed, in `v-model`.
+ * - **A tag an AI read** takes a `DkAiLabel` « To verify » beside the list.
+ * - **Not for** a flavor measured on a scale, which is a `DkScale` or a `DkTasteBars`.
+ */
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkTasteTags',
   tags: ['beta'],
@@ -22,15 +31,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '160px' },
-      description: {
-        component: `The dominant aromas of a bottle, or the dishes it goes with, each a word with the pictogram of its
-group: three to five, the others in a drawer.
-
-- **\`mine\`** marks a tag the user noted, tonal and checked: the color never says it alone.
-- **\`mode="picker"\`** lets the user choose tags, each a button that says whether it is pressed, in \`v-model\`.
-- **A tag an AI read** takes a \`DkAiLabel\` « To verify » beside the list.
-- **Not for** a flavor measured on a scale, which is a \`DkScale\` or a \`DkTasteBars\`.`,
-      },
     },
   },
   args: { kind: 'aroma', items: AROMAS, label: 'Aromas', max: 3, moreLabel: '+2 · See all' },

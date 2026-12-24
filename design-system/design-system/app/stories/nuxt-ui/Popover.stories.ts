@@ -2,21 +2,21 @@ import UButton from '@nuxt/ui/components/Button.vue';
 import UPopover from '@nuxt/ui/components/Popover.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
+/**
+ * Content the user opens beside its trigger, such as the details of a drinking window.
+ *
+ * - **`mode="click"`**, the default, for content the user reads or acts on; `hover` for a preview only.
+ * - **Short content**, which closes on Escape or a click outside.
+ * - **Not for** a label of a few words, which a `Tooltip` shows.
+ *
+ * [Every prop of the Popover of Nuxt UI](https://ui.nuxt.com/docs/components/popover), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Overlays/Popover',
   component: UPopover,
   parameters: {
     docs: {
       story: { height: '220px' },
-      description: {
-        component: `Content the user opens beside its trigger, such as the details of a drinking window.
-
-- **\`mode="click"\`**, the default, for content the user reads or acts on; \`hover\` for a preview only.
-- **Short content**, which closes on Escape or a click outside.
-- **Not for** a label of a few words, which a \`Tooltip\` shows.
-
-[Every prop of the Popover of Nuxt UI](https://ui.nuxt.com/docs/components/popover), with its examples.`,
-      },
     },
   },
   // Rendered in the story rather than in a portal, so that the accessibility check reaches it

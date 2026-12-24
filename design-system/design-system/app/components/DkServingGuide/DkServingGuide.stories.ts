@@ -3,6 +3,17 @@ import { expect, within } from 'storybook/test';
 import { jacquesson746Serving, pontetCanetServing, jacquesson746, pontetCanet } from '../../stories/fixture.ts';
 import DkServingGuide from './DkServingGuide.vue';
 
+/**
+ * How to serve a bottle, each advice written before it is drawn: its temperature as a range on the
+ * scale of serving temperatures, its glass and the air it needs.
+ *
+ * - **`family`** sets the bounds of the scale, 4 to 20 °C, wider for a drink served warm or from the freezer; a range
+ *   outside them stretches the scale, it is never clamped.
+ *
+ * - **`temperatureText`** says the range in words: the gauge is an image named by `label` and it.
+ * - **Without `temperature`**, the bottle has no advice: no range is drawn, and `temperatureText` says so.
+ * - **Not for** a setting of a cellar, which the user types in.
+ */
 const meta = {
   title: 'DrinkIt/Time and value/DkServingGuide',
   tags: ['beta'],
@@ -10,17 +21,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '220px' },
-      description: {
-        component: `How to serve a bottle, each advice written before it is drawn: its temperature as a range on the
-scale of serving temperatures, its glass and the air it needs.
-
-- **\`family\`** sets the bounds of the scale, 4 to 20 °C, wider for a drink served warm or from the freezer; a range
-  outside them stretches the scale, it is never clamped.
-
-- **\`temperatureText\`** says the range in words: the gauge is an image named by \`label\` and it.
-- **Without \`temperature\`**, the bottle has no advice: no range is drawn, and \`temperatureText\` says so.
-- **Not for** a setting of a cellar, which the user types in.`,
-      },
     },
   },
   args: {

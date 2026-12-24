@@ -4,21 +4,17 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/select';
 
+/**
+ * A choice among a short list of known values, such as the format of a bottle or a cellar.
+ *
+ * - **Always inside a `FormField`**, which gives it its label.
+ * - **Not for** a free text, which is an `Input`, nor for two options, which a `Switch` or a `Checkbox` says.
+ *
+ * [Every prop of the Select of Nuxt UI](https://ui.nuxt.com/docs/components/select), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/Select',
   component: USelect,
-  parameters: {
-    docs: {
-      description: {
-        component: `A choice among a short list of known values, such as the format of a bottle or a cellar.
-
-- **Always inside a \`FormField\`**, which gives it its label.
-- **Not for** a free text, which is an \`Input\`, nor for two options, which a \`Switch\` or a \`Checkbox\` says.
-
-[Every prop of the Select of Nuxt UI](https://ui.nuxt.com/docs/components/select), with its examples.`,
-      },
-    },
-  },
   args: { items: ['Half bottle', 'Bottle', 'Magnum'], defaultValue: 'Bottle' },
   render: (args) => ({
     components: { UFormField, USelect },

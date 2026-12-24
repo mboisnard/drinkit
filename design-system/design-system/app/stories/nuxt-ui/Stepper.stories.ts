@@ -3,21 +3,21 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/stepper';
 
+/**
+ * The steps of a task done in order, such as adding a bottle: its label, its wine, its place.
+ *
+ * - **Three to five steps**, each titled by what the user does.
+ * - **`linear`**, the default, keeps the user from skipping a step that the next one needs.
+ * - **Not for** views of one subject, which `Tabs` switch in any order.
+ *
+ * [Every prop of the Stepper of Nuxt UI](https://ui.nuxt.com/docs/components/stepper), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Navigation/Stepper',
   component: UStepper,
   parameters: {
     docs: {
       story: { height: '150px' },
-      description: {
-        component: `The steps of a task done in order, such as adding a bottle: its label, its wine, its place.
-
-- **Three to five steps**, each titled by what the user does.
-- **\`linear\`**, the default, keeps the user from skipping a step that the next one needs.
-- **Not for** views of one subject, which \`Tabs\` switch in any order.
-
-[Every prop of the Stepper of Nuxt UI](https://ui.nuxt.com/docs/components/stepper), with its examples.`,
-      },
     },
   },
   args: {

@@ -3,6 +3,14 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { dinnerPhotos, pontetCanet } from '../../stories/fixture.ts';
 import DkGallery from './DkGallery.vue';
 
+/**
+ * The photos of a bottle or of a moment, each opened full screen in a dialog, and the glyph of the
+ * drink when there is none.
+ *
+ * - **`alt`** of each photo says what it shows, and names the button that opens it.
+ * - **`layout`**: `grid` on a page of photos, `strip` in a section of a page, `single` for one photo.
+ * - **Not for** taking or sending a photo, which waits for the file storage of the app.
+ */
 const meta = {
   title: 'DrinkIt/Search and media/DkGallery',
   tags: ['beta'],
@@ -10,14 +18,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '300px' },
-      description: {
-        component: `The photos of a bottle or of a moment, each opened full screen in a dialog, and the glyph of the
-drink when there is none.
-
-- **\`alt\`** of each photo says what it shows, and names the button that opens it.
-- **\`layout\`**: \`grid\` on a page of photos, \`strip\` in a section of a page, \`single\` for one photo.
-- **Not for** taking or sending a photo, which waits for the file storage of the app.`,
-      },
     },
   },
   args: { items: dinnerPhotos, family: pontetCanet.family, type: pontetCanet.type, label: 'Photos of the dinner', class: 'w-80' },

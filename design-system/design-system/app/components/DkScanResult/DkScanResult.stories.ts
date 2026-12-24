@@ -15,6 +15,18 @@ function fieldsOf(scan: LabelScan): DkScanResultProps['fields'] {
 
 const onSubmit = fn();
 
+/**
+ * The label a scan read, field by field, before anything goes into the cellar: the device proposes,
+ * the user decides.
+ *
+ * - **A field read from 90 %** says so; **from 60 %** it is marked « to verify » through `DkAiLabel` until the user
+ *   keeps or corrects it; **under 60 %** it stays empty, never guessed. `certaintyOf` of `config/scan` sets the
+ *   thresholds.
+ * - **The add button** stays disabled until every field is read, checked or typed in: a reading is never confirmed on
+ *   its own.
+ * - **`summary`** is announced as the state changes, such as « Result ready, 1 field to verify ».
+ * - **Not for** an import of a file, nor a photographed wine list, which are screens of their own.
+ */
 const meta = {
   title: 'DrinkIt/Scan and AI/DkScanResult',
   tags: ['beta'],
@@ -22,18 +34,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '460px' },
-      description: {
-        component: `The label a scan read, field by field, before anything goes into the cellar: the device proposes,
-the user decides.
-
-- **A field read from 90 %** says so; **from 60 %** it is marked « to verify » through \`DkAiLabel\` until the user
-  keeps or corrects it; **under 60 %** it stays empty, never guessed. \`certaintyOf\` of \`config/scan\` sets the
-  thresholds.
-- **The add button** stays disabled until every field is read, checked or typed in: a reading is never confirmed on
-  its own.
-- **\`summary\`** is announced as the state changes, such as « Result ready, 1 field to verify ».
-- **Not for** an import of a file, nor a photographed wine list, which are screens of their own.`,
-      },
     },
   },
   args: {

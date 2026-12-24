@@ -3,22 +3,18 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/kbd';
 
+/**
+ * A key of the keyboard, such as the shortcut of the search.
+ *
+ * - **`value`** takes a key or a name such as `meta`, which shows ⌘ on a Mac and Ctrl elsewhere.
+ * - **`outline`**, the default, beside a text; inside a `Tooltip` or a menu, they show by themselves.
+ * - **Not for** a code the user types, which is a `<code>`.
+ *
+ * [Every prop of the Kbd of Nuxt UI](https://ui.nuxt.com/docs/components/kbd), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Display/Kbd',
   component: UKbd,
-  parameters: {
-    docs: {
-      description: {
-        component: `A key of the keyboard, such as the shortcut of the search.
-
-- **\`value\`** takes a key or a name such as \`meta\`, which shows ⌘ on a Mac and Ctrl elsewhere.
-- **\`outline\`**, the default, beside a text; inside a \`Tooltip\` or a menu, they show by themselves.
-- **Not for** a code the user types, which is a \`<code>\`.
-
-[Every prop of the Kbd of Nuxt UI](https://ui.nuxt.com/docs/components/kbd), with its examples.`,
-      },
-    },
-  },
   args: { value: 'K' },
 } satisfies Meta<typeof UKbd>;
 
