@@ -35,6 +35,19 @@ records why.
 
   `dk-line` drops the liquid and draws the line of its surface instead, for print, a disabled state or a button.
 
+- **Brand.** The layer serves `app/assets/brand/` at `/brand/`, and gives each page the favicon, the icon iOS puts on
+  the home screen and the color of a phone's bar, the `ui.bg` token. The bar follows the light or dark mode of the
+  system, not the one chosen in the app.
+  `icon-*.png` are the mark of `logo.svg` on the light `ui.bg`, smaller in the icons a phone cuts to its own shape.
+  After a change to `logo.svg` or to the token, draw them again from `app/assets/brand/`:
+
+  ```bash
+  rsvg-convert -b '#fbfaf8' -z 5.837 --page-width 192 --page-height 192 --left 8.45 --top 9.18 logo.svg -o icon-192.png
+  rsvg-convert -b '#fbfaf8' -z 15.565 --page-width 512 --page-height 512 --left 22.53 --top 24.47 logo.svg -o icon-512.png
+  rsvg-convert -b '#fbfaf8' -z 11.469 --page-width 512 --page-height 512 --left 83.97 --top 85.4 logo.svg -o icon-maskable-512.png
+  rsvg-convert -b '#fbfaf8' -z 4.896 --page-width 180 --page-height 180 --left 16.56 --top 17.17 logo.svg -o icon-apple-touch-180.png
+  ```
+
 - **Map.** `DkRegionMap` draws its SVG with `d3-geo` from the countries of `world-atlas`, Natural Earth in the
   public domain, a file the app serves itself and fetches once a map shows. The Content Security Policy opens no
   origin and no visitor's address reaches a map service.
@@ -85,7 +98,8 @@ page under its Design system tab. It reads like the documentation of the design 
 - **Foundations**: the colors, the radius and elevation and the motion, read from `tokens.json` with what each one is
   for, the typography, the drink icons, the logo with its variants and its loader, SVGs of `app/assets/brand/` that
   the docs site serves too, beside `logo.png`, the logo of the emails, drawn from `logo.svg` at twice its size by
-  `rsvg-convert -w 266 -h 60`, and the rules of accessibility with the test that proves each.
+  `rsvg-convert -w 266 -h 60`, and `icon-*.png`, its mark on the page background for an installed app, and the rules
+  of accessibility with the test that proves each.
 - **DrinkIt**, by kind, in the order of the `storySorts` of `.storybook/main.ts`: a page per `Dk` component, with what
   it is for, its props table read from its types, a story per state, and one on a phone when the layout changes there.
   Its tag `beta` or `stable` says whether a screen of an app uses it yet, which the sidebar filters on.

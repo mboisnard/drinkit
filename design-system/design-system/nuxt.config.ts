@@ -1,12 +1,28 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { defineNuxtConfig } from 'nuxt/config';
+import tokens from '@drinkit/design-tokens/tokens.json' with { type: 'json' };
+
+const background = tokens.tokens['ui.bg'];
 
 export default defineNuxtConfig({
   extends: ['@drinkit/nuxt-starter'],
   modules: ['@nuxt/ui'],
   // A Dk component sits in its folder beside its story and its props type: only its .vue is a component
   components: [{ path: join(import.meta.dirname, 'app/components'), extensions: ['vue'] }],
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/brand/symbol.svg' },
+        { rel: 'apple-touch-icon', href: '/brand/icon-apple-touch-180.png' },
+      ],
+      // The bar of a phone: a meta reads no CSS variable
+      meta: [
+        { name: 'theme-color', media: '(prefers-color-scheme: light)', content: background.light.value },
+        { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: background.dark.value },
+      ],
+    },
+  },
   css: [join(import.meta.dirname, 'app/assets/css/main.css')],
   colorMode: {
     // Nuxt UI pauses the transitions while the mode changes with a style added without a nonce, which the CSP refuses
@@ -14,6 +30,7 @@ export default defineNuxtConfig({
     // Read by the server, which renders the page in the chosen mode rather than letting the browser fix it
     storage: 'cookie',
   },
+  nitro: { publicAssets: [{ dir: join(import.meta.dirname, 'app/assets/brand'), baseURL: '/brand' }] },
   // The type-aware lint reads no .vue file: the shim types a component there, while vue-tsc keeps reading its props
   typescript: { shim: true },
   // Geist served by the app from the packages of this layer: no font provider is asked, at build as in the browser

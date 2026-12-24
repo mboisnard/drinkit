@@ -10,6 +10,9 @@ The app replaces the error page of `nuxt-starter` with one of Nuxt UI, in `app/e
 while a navigation in the browser waits for its page. Without the backend, a page says that the server cannot be
 reached: start it, then reload.
 
+A browser installs the built app on a phone or a computer, where it opens on the cellars. Its icons, its
+favicon and the color of the phone's bar come from the [design system](../../design-system/design-system/README.md).
+
 With the backend running (`./gradlew :drinkit-backend:bootRun`), sign in on `http://localhost:3000/sign-in` with the
 code that Mailpit shows on `http://localhost:8025`.
 
