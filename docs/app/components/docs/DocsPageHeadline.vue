@@ -18,21 +18,17 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, inject } from 'vue';
-  import type { Ref } from 'vue';
+  import { computed } from 'vue';
   import { UIcon } from '#components';
   import { useAppConfig } from '#imports';
   import type { ContentNavigationItem } from '@nuxt/content';
-
-  type Folder = ContentNavigationItem & { icon?: string; step?: number; tile?: string };
+  import { useSectionFolder } from '../../composables/useSectionFolder';
 
   const props = defineProps<{ path: string; record?: string }>();
 
-  const navigation = inject<Ref<ContentNavigationItem[]>>('navigation');
   const appConfig = useAppConfig();
 
-  const trail = computed(() => findTrail(navigation?.value ?? [], props.path) ?? []);
-  const folder = computed(() => trail.value.findLast((item): item is Folder => Boolean(item.icon)));
+  const { navigation, trail, folder } = useSectionFolder(() => props.path);
 
   const tile = computed(() => appConfig.tiles[folder.value?.tile ?? ''] ?? '');
   const ink = computed(() => tile.value.split(' ').filter((c) => c.includes('text-')).join(' '));
@@ -42,18 +38,6 @@
     if (folder.value?.step) return `Step ${twoDigits(folder.value.step)} of ${twoDigits(lastStep(navigation?.value ?? []))}`;
     return trail.value[0]?.title;
   });
-
-  function findTrail(items: ContentNavigationItem[], path: string): ContentNavigationItem[] | undefined {
-    for (const item of items) {
-      if (!item.children?.length) {
-        if (item.path === path) return [];
-        continue;
-      }
-
-      const below = findTrail(item.children, path);
-      if (below) return [item, ...below];
-    }
-  }
 
   function lastStep(items: ContentNavigationItem[]): number {
     return Math.max(0, ...items.map((item) => Math.max(Number(item.step ?? 0), lastStep(item.children ?? []))));
