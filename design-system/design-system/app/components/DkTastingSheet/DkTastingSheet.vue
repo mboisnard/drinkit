@@ -51,7 +51,7 @@
       :value="notes.rating"
       :label="labels.rating"
       :value-text="ratingText"
-      :star-labels
+      :value-labels
       @update:value="notes = { ...notes, rating: $event }"
     />
     <UButton

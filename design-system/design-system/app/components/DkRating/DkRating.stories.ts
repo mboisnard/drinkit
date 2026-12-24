@@ -4,7 +4,9 @@ import { expect, userEvent, within } from 'storybook/test';
 import { pontetCanet } from '../../stories/fixture.ts';
 import DkRating from './DkRating.vue';
 
-const STARS = ['1 star', '2 stars', '3 stars', '4 stars', '5 stars'];
+const VALUES = [
+  '0.5 star', '1 star', '1.5 stars', '2 stars', '2.5 stars', '3 stars', '3.5 stars', '4 stars', '4.5 stars', '5 stars',
+];
 
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkRating',
@@ -18,7 +20,7 @@ star differ by their shape, not their color alone.
 
 - **One rating per component**: the user's and the community's sit side by side, never merged.
 - **\`valueText\`** says the rating, and the number of reviews for the community: the stars are an image it names.
-- **\`mode="input"\`** lets the user pick a rating among five stars, each named by \`starLabels\`.
+- **\`mode="input"\`** lets the user pick a rating by half points, from 0.5 to 5, each value named by \`valueLabels\`.
 - **A critic's score** out of 100 shows only quoted, with its source, in the default slot.
 - **Not for** a score out of 20 or 100 of its own, a match in percent, nor a ranking of bottles.`,
       },
@@ -71,19 +73,21 @@ export const CriticQuoted: Story = {
   }),
 };
 
-/** The user picks a rating: a star a click or the arrow keys away */
+/** The user picks a rating: the left half of a star gives its half point, the arrow keys move by half a point */
 export const Input: Story = {
-  args: { mode: 'input', value: 3, valueText: 'Pick a star', starLabels: STARS },
+  args: { mode: 'input', value: 3, valueText: '3 / 5', valueLabels: VALUES, class: 'w-64' },
   render: (args) => ({
     components: { DkRating },
     setup: () => ({ args }),
-    template: '<DkRating v-bind="args" v-model:value="args.value" />',
+    template: `<DkRating v-bind="args" v-model:value="args.value" :value-text="args.value + ' / 5'" />`,
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    await userEvent.click(canvas.getByRole('radio', { name: '4 stars' }));
+    // The name of a value sits in its half of the star, the left half of the 4th one here
+    await userEvent.click(canvas.getByText('3.5 stars'));
 
-    await expect(canvas.getByRole('radio', { name: '4 stars' })).toBeChecked();
+    await expect(canvas.getByRole('radio', { name: '3.5 stars' })).toBeChecked();
+    await expect(canvas.getByText('3.5 / 5')).toBeVisible();
   },
 };

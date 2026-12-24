@@ -34,7 +34,9 @@ optional, in \`v-model\`, sent by \`submit\`.
     labels: { aromas: 'Nose', reaction: 'How was it?', rating: 'My rating', submit: 'Save my notes' },
     reactionLabels: REACTIONS,
     ratingText: 'N/A',
-    starLabels: ['1 star', '2 stars', '3 stars', '4 stars', '5 stars'],
+    valueLabels: [
+      '0.5 star', '1 star', '1.5 stars', '2 stars', '2.5 stars', '3 stars', '3.5 stars', '4 stars', '4.5 stars', '5 stars',
+    ],
     class: 'w-96',
   },
   render: (args) => ({
