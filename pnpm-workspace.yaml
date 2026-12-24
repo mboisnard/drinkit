@@ -57,7 +57,7 @@ catalog:
   '@testing-library/vue': 8.1.0
   '@types/d3-geo': 3.1.1
   '@types/estree': 1.0.11
-  '@types/node': 26.6.11
+  '@types/node': 26.6.12
   '@types/topojson-client': 3.1.5
   '@vite-pwa/nuxt': 2.0.5
   '@vitest/browser-playwright': 5.1.2
