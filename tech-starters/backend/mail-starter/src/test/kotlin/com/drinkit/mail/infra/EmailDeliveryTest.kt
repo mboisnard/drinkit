@@ -26,6 +26,8 @@ import org.springframework.boot.test.system.CapturedOutput
 import org.springframework.boot.test.system.OutputCaptureExtension
 import org.springframework.mail.javamail.JavaMailSender
 import org.springframework.mail.javamail.JavaMailSenderImpl
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.measureTime
 
@@ -39,9 +41,10 @@ internal class EmailDeliveryTest {
 
     @Test
     fun `returns before a slow mail server answers`() {
+        val serverAnswers = CountDownLatch(1)
         val slowServer = object : JavaMailSenderImpl() {
             override fun doSend(mimeMessages: Array<MimeMessage>, originalMessages: Array<out Any>?) {
-                Thread.sleep(5_000)
+                serverAnswers.await(SLOW_SERVER_TIMEOUT_SECONDS, TimeUnit.SECONDS)
             }
         }
 
@@ -51,6 +54,7 @@ internal class EmailDeliveryTest {
 
             // Then
             elapsed shouldBeLessThan 1.seconds
+            serverAnswers.countDown()
         }
     }
 
@@ -122,5 +126,6 @@ internal class EmailDeliveryTest {
 
     companion object {
         private const val CONTENT = "Your code is 731904"
+        private const val SLOW_SERVER_TIMEOUT_SECONDS = 10L
     }
 }
