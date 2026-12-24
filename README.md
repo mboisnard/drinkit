@@ -1,7 +1,8 @@
 # DrinkIt
 
-DrinkIt manages wine and spirit cellars, and the cocktails you make from them. It is also a sandbox to try
-engineering practices on a real product, from the architecture to the coding agents that work on it.
+DrinkIt manages cellars of wines, spirits, beers, ciders and sakes, and the cocktails you make from them. It is
+also a sandbox to try engineering practices on a real product, from the architecture to the coding agents that
+work on it.
 
 <p align="center">
   <a href="docs/files/DrinkIt-Domains.png"><img src="docs/files/DrinkIt-Domains.png" alt="DrinkIt domains mind map" width="59%"></a>
@@ -14,19 +15,29 @@ what is built and in which order.
 
 ## The product
 
-A cellar manager comes first. Its users keep track of what they own, what they drank and with whom.
+A cellar manager comes first, for amateurs on their phone and for connoisseurs and professionals on a computer. Most
+of what follows is planned, in the order of the roadmap. Users keep track of what they own, what they drank and with
+whom, in the words of the trade: a legal mention, such as Brut or XO, shows as the label declares it, never derived
+from a figure. Every fact the app did not get from the user keeps its source, so that anyone can check it.
 
-- **Cellars and bottles.** Create cellars and add wines, champagnes, beers and spirits, each with its purchase
-  date and price, quantity, photos and tasting notes. My Wines and My Bar show the wines and the spirits apart.
-- **Moments.** Record when and at which event a bottle was drunk, plan one for a date with an email reminder,
-  or offer it to someone, a member or not.
-- **Search and import.** Find a bottle by name or origin, or from a photo of its label read by a vision language
-  model. Import bottles from Vivino and other sources, and keep their prices up to date.
-- **Cocktails.** Write recipes whose ingredients link to your bottles, find a cocktail from a picture of
-  bottles, and keep your favorites.
-- **Recommendations and sharing.** Bottles similar to the ones in your cellar, cocktails to your taste, and
-  cellars and activity shared with other members.
-- **A conversational assistant.** One entry point where an agent carries out every action for you.
+- **Filling the cellar.** Scan a barcode, photograph a label read by a vision language model, or import a
+  spreadsheet or the export of another cellar app, then pick the right one among the three closest catalog matches.
+- **The catalog.** One reference of products and their releases, such as a vintage, a batch or a cask, built on
+  open references, [LWIN](https://www.liv-ex.com/lwin/) and Wikidata, and on sources whose terms allow their reuse.
+  An admin API takes the files of these sources, and the collectors that produce them live outside this repository.
+- **Cellars and bottles.** Bottles bought together form a lot, with their price and where they were bought. Each
+  bottle has its place, its state and, once opened, how much is left. Drinking windows send alerts, and the sealed
+  bottles get an estimated value as a range, since prices vary by seller and date. A cellar can be shared with the
+  people you live with.
+- **Moments and tastings.** Record when, where and with whom a bottle was opened, guests without an account
+  included, and run blind tastings from a QR code on the table.
+- **Cocktails.** Recipes matched against your bottles: what you can make now, by opening a bottle, or with one more.
+- **Taste and recommendations.** A taste profile per family of drinks, such as wines or whiskies, a score for you on
+  each bottle, and bottles close to those you loved, each recommendation saying why, so that you can judge it.
+- **Restaurants.** A sommelier publishes the wine list on DrinkIt, and guests add the wines of their evening to
+  their cellar from a QR code on the bill.
+- **AI where it removes friction.** Scanning, importing and choosing what to open tonight use models, and the screen
+  says so, as the European AI Act requires. An assistant comes later, over the same actions as the screens.
 
 ## The engineering sandbox
 
