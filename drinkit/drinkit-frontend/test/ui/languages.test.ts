@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { expect, expectSameServerRender, test } from '@drinkit/test-starter/playwright';
-import { CURRENT_USER_PATH, EMAIL, cellarBackend, member, pick } from './cellar-backend.ts';
+import { BORDEAUX, CURRENT_USER_PATH, EMAIL, cellarBackend, member, pick } from './cellar-backend.ts';
 
 function langOf(html: string): string | undefined {
   return /<html[^>]* lang="([^"]+)"/.exec(html)?.[1];
@@ -102,6 +102,31 @@ test('a member reads the pages without a prefix in the language of their account
   expect({ cellars, home: await page.locator('html').getAttribute('lang') })
     .toStrictEqual({ cellars: { title: 'Mes caves', lang: 'fr-FR', alternates: 0 }, home: 'en-GB' });
   expect((await page.request.get('/fr/cellars')).status()).toBe(404);
+});
+
+test('the components of the interface name their own buttons in the language of the member', async ({ page, goto, context, fakeBackend, baseURL }) => {
+  // Given
+  await cellarBackend(fakeBackend).openSession(context, baseURL, { ...member(), locale: 'fr' });
+  await goto('/cellars', { waitUntil: 'hydration' });
+
+  // When
+  await page.getByRole('button', { name: `Supprimer ${BORDEAUX.name}` }).click();
+
+  // Then
+  await expect(page.getByRole('dialog').getByRole('button', { name: 'Fermer' })).toBeVisible();
+});
+
+test('the components of the interface follow the member into the language they pick', async ({ page, goto, context, fakeBackend, baseURL }) => {
+  // Given
+  await cellarBackend(fakeBackend).openSession(context, baseURL, { ...member(), locale: 'en' });
+  await goto('/cellars', { waitUntil: 'hydration' });
+
+  // When
+  await pick(page, 'Language', 'Français');
+  await page.getByRole('button', { name: `Supprimer ${BORDEAUX.name}` }).click();
+
+  // Then
+  await expect(page.getByRole('dialog').getByRole('button', { name: 'Fermer' })).toBeVisible();
 });
 
 test('a member who picks another language reads the pages without a prefix in it from then on', async ({ page, goto, context, fakeBackend, baseURL }) => {
