@@ -25,13 +25,14 @@ export interface DkRegionMapProps {
   countries: RegionMapCountry[];
   /** The places of the bottles, such as their appellations, grouped into one pin where they crowd */
   markers?: RegionMapMarker[];
-  /** The name of the map and of its list, such as Where the cellar comes from */
+  /** The name of the map, such as Where the cellar comes from */
   label: string;
-  /** The word of the button that shows every pin again, what shows when the countries do not load, and how a count
-   * reads, such as 3 bottles */
+  /** The word of the button that shows every pin again, what shows when the countries do not load, the name of the
+   * list under the map, and how a count reads, such as 3 bottles */
   labels: {
     recenter: string;
     unavailable: string;
+    list: string;
     count: (count: number) => string;
   };
 }

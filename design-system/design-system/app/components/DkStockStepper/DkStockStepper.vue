@@ -42,7 +42,7 @@
         <UButton
           :label="undoLabel"
           variant="link"
-          class="p-0"
+          class="min-h-(--dk-target-min) min-w-(--dk-target-min) justify-center p-0"
           @click="undo"
         />
       </template>

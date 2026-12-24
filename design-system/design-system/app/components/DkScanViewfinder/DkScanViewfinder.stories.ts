@@ -47,7 +47,19 @@ export const Playground: Story = {
     const canvas = within(canvasElement);
 
     await expect(canvas.getByRole('button', { name: 'Take a photo' })).toBeVisible();
+    await expect(Math.round(canvas.getByRole('button', { name: 'Add without the camera' }).getBoundingClientRect().height))
+      .toBeGreaterThanOrEqual(44);
     await expect(canvas.getByRole('tab', { name: 'Label' })).toHaveAttribute('aria-selected', 'true');
+    await expect(Math.round(canvas.getByRole('tab', { name: 'Label' }).getBoundingClientRect().height))
+      .toBeGreaterThanOrEqual(44);
+
+    // The whole row of the torch switches it, up to its top edge
+    const torch = canvas.getByRole('switch', { name: 'Torch' });
+    const row = torch.closest<HTMLElement>('[data-slot="root"]:not([role="switch"])') ?? torch;
+    row.scrollIntoView({ block: 'center' });
+    const { x, y, width, height } = row.getBoundingClientRect();
+    await expect(Math.round(height)).toBeGreaterThanOrEqual(44);
+    await expect(canvasElement.ownerDocument.elementFromPoint(x + width - 2, y + 2)?.closest('label')).not.toBeNull();
 
     await userEvent.click(canvas.getByRole('button', { name: 'Add without the camera' }));
     await expect(onWithoutCamera).toHaveBeenCalled();

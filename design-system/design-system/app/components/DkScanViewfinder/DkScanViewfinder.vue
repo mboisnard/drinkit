@@ -19,12 +19,14 @@
       v-model="mode"
       :items
       :content="false"
+      :ui="{ trigger: 'min-h-(--dk-target-min)' }"
     />
     <div class="flex items-center justify-between gap-2">
       <USwitch
         v-if="torchLabel"
         v-model="torch"
         :label="torchLabel"
+        :ui="{ root: 'min-h-(--dk-target-min) items-center', label: 'after:absolute after:inset-0' }"
       />
       <UButton
         :aria-label="captureLabel"
@@ -37,6 +39,7 @@
         :label="withoutCameraLabel"
         color="neutral"
         variant="link"
+        class="min-h-(--dk-target-min)"
         @click="emit('withoutCamera')"
       />
     </div>

@@ -34,6 +34,7 @@ place, grouped where they crowd, its ring cut into the share of each family.
     labels: {
       recenter: 'Show every place',
       unavailable: 'The map could not load: the list below gives the same places.',
+      list: 'Countries and places of the cellar',
       count: (count: number) => (count === 1 ? '1 bottle' : `${String(count)} bottles`),
     },
     class: 'w-[36rem]',
@@ -51,7 +52,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const list = within(canvas.getByRole('list', { name: 'Where the cellar comes from' }));
+    const list = within(canvas.getByRole('list', { name: 'Countries and places of the cellar' }));
 
     await expect(list.getAllByRole('listitem')).toHaveLength(cellarCountries.length + cellarPlaces.length);
     await expect(list.getByText('France').closest('li')).toHaveTextContent('56 bottles');
@@ -59,15 +60,24 @@ export const Playground: Story = {
 
     // The countries come once the map has fetched them, and the pins of Bordeaux crowd into one
     const map = within(await canvas.findByRole('group', { name: 'Where the cellar comes from' }, { timeout: 10_000 }));
-    await userEvent.click(map.getByRole('button', { name: 'Meursault, 12 bottles' }));
+    const meursault = map.getByRole('button', { name: 'Meursault, 12 bottles' });
+    // Drawn small, touched at the size of a finger, at any width of the map
+    await waitFor(async () => {
+      await expect(Math.round(meursault.getBoundingClientRect().width)).toBeGreaterThanOrEqual(44);
+    });
+    await userEvent.click(meursault);
     await expect(onSelect).toHaveBeenCalledWith('meursault');
-    await userEvent.click(map.getByRole('button', { name: '14 bottles' }));
+    // Two groups hold 15 bottles: the pins follow the order of the places, so the first one is that of Pauillac
+    const [bordeaux = canvasElement] = map.getAllByRole('button', { name: '15 bottles' });
+    await userEvent.click(bordeaux);
 
     await waitFor(async () => {
       await expect(map.getByRole('button', { name: 'Pauillac, 3 bottles' })).toBeVisible();
     });
     await userEvent.click(canvas.getByRole('button', { name: 'Show every place' }));
-    await expect(map.getByRole('button', { name: '14 bottles' })).toBeVisible();
+    await waitFor(async () => {
+      await expect(map.queryByRole('button', { name: 'Pauillac, 3 bottles' })).toBeNull();
+    });
   },
 };
 
@@ -111,6 +121,6 @@ export const Unavailable: Story = {
 
     await expect(await canvas.findByText('The map could not load: the list below gives the same places.')).toBeVisible();
     await expect(canvas.queryByRole('group', { name: 'Where the cellar comes from' })).not.toBeInTheDocument();
-    await expect(canvas.getByRole('list', { name: 'Where the cellar comes from' })).toBeVisible();
+    await expect(canvas.getByRole('list', { name: 'Countries and places of the cellar' })).toBeVisible();
   },
 };

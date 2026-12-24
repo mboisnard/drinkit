@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clustersOf, ringOf, spreadOf } from '../../app/components/DkRegionMap/region-map.ts';
+import { clustersOf, pinGapOf, ringOf, spreadOf } from '../../app/components/DkRegionMap/region-map.ts';
 
 describe('clustersOf', () => {
   it('groups the places closer than the radius, at the first of them, with the sum of their counts', () => {
@@ -32,13 +32,31 @@ describe('clustersOf', () => {
   });
 });
 
+describe('pinGapOf', () => {
+  it('keeps two pins a target apart on the screen, in the units of a map drawn narrower than them', () => {
+    // When
+    const gap = pinGapOf({ target: 44, drawn: 28, width: 320, viewWidth: 640 });
+
+    // Then
+    expect(gap).toBe(88);
+  });
+
+  it('never goes under the drawn pin, on a wide map or one not measured yet', () => {
+    // When
+    const gaps = [1280, 0].map((width) => pinGapOf({ target: 44, drawn: 28, width, viewWidth: 640 }));
+
+    // Then
+    expect(gaps).toStrictEqual([28, 28]);
+  });
+});
+
 describe('spreadOf', () => {
   it('lays the places of a group on a circle around it, each a pin of its own, the gap apart', () => {
     // Given
     const places = [{ id: 'one', x: 100, y: 100, count: 1 }, { id: 'other', x: 100, y: 100, count: 2 }];
 
     // When
-    const spread = spreadOf({ x: 100, y: 100, count: 3, members: places }, 32);
+    const spread = spreadOf({ x: 100, y: 100, count: 3, members: places }, 32, { width: 640, height: 400 });
 
     // Then
     expect(spread.map(({ members }) => members)).toStrictEqual([[places[0]], [places[1]]]);
@@ -47,12 +65,23 @@ describe('spreadOf', () => {
       .toBeCloseTo(32);
   });
 
+  it('keeps every pin of a crowded group whole inside the map, even one near its edge', () => {
+    // Given
+    const places = Array.from({ length: 20 }, (_, index) => ({ id: String(index), x: 620, y: 30, count: 1 }));
+
+    // When
+    const spread = spreadOf({ x: 620, y: 30, count: 20, members: places }, 80, { width: 640, height: 400 });
+
+    // Then
+    expect(spread.filter(({ x, y }) => x < 40 || x > 600 || y < 40 || y > 360)).toStrictEqual([]);
+  });
+
   it('leaves a pin of one place where it is', () => {
     // Given
     const pin = { x: 10, y: 20, count: 1, members: [{ id: 'one', x: 10, y: 20, count: 1 }] };
 
     // When
-    const spread = spreadOf(pin, 32);
+    const spread = spreadOf(pin, 32, { width: 640, height: 400 });
 
     // Then
     expect(spread).toStrictEqual([pin]);

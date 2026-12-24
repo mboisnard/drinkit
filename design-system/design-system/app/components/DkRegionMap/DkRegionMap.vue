@@ -1,6 +1,9 @@
 <template>
   <div class="grid gap-3">
-    <div class="relative aspect-[8/5] overflow-hidden rounded-lg border border-default bg-muted">
+    <div
+      ref="frame"
+      class="relative aspect-[8/5] overflow-hidden rounded-lg border border-default bg-muted"
+    >
       <svg
         v-if="world"
         :viewBox="`0 0 ${WIDTH} ${HEIGHT}`"
@@ -33,6 +36,10 @@
           @click="choose(pin)"
           @keydown.enter.space.prevent="choose(pin)"
         >
+          <circle
+            :r="gap / 2"
+            fill="transparent"
+          />
           <circle
             :r="PIN_RADIUS"
             class="fill-(--ui-bg)"
@@ -68,13 +75,13 @@
         icon="i-lucide-locate-fixed"
         color="neutral"
         variant="outline"
-        class="absolute top-2 right-2 bg-default"
+        class="absolute top-2 right-2 size-(--dk-target-min) justify-center bg-default"
         :aria-label="labels.recenter"
         @click="focus = undefined"
       />
     </div>
     <ul
-      :aria-label="label"
+      :aria-label="labels.list"
       class="grid gap-1 text-sm"
     >
       <li
@@ -95,13 +102,14 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onMounted, shallowRef, watch } from 'vue';
+  import { computed, onMounted, shallowRef, useTemplateRef, watch } from 'vue';
   import { UButton } from '#components';
+  import { useCssVar, useElementSize } from '@vueuse/core';
   import { geoCircle, geoMercator, geoPath } from 'd3-geo';
   import type { ExtendedFeature, GeoPermissibleObjects } from 'd3-geo';
   import { feature } from 'topojson-client';
   import worldUrl from 'world-atlas/countries-50m.json?url';
-  import { clustersOf, ringOf, spreadOf } from './region-map.ts';
+  import { clustersOf, pinGapOf, ringOf, spreadOf } from './region-map.ts';
   import type { Cluster } from './region-map.ts';
   import type { DkRegionMapProps, RegionMapMarker } from './types.ts';
 
@@ -138,6 +146,18 @@
     ...markers.map((marker) => ({ key: `marker-${marker.id}`, label: marker.label, count: marker.count, family: marker.family })),
   ]);
 
+  const frame = useTemplateRef('frame');
+  const { width } = useElementSize(frame);
+  const target = useCssVar('--dk-target-min', frame);
+
+  // The SVG scales with its frame: a hit area of the target size on screen takes more of its units as it narrows
+  const gap = computed(() => pinGapOf({
+    target: Number.parseFloat(target.value ?? '') || 0,
+    drawn: PIN_RADIUS * 2,
+    width: width.value,
+    viewWidth: WIDTH,
+  }));
+
   // Framed on the places shown, each with a margin around it, or on the whole world when there is none
   const projection = computed(() => {
     const places = focus.value ?? markers;
@@ -163,8 +183,9 @@
     const clusters = clustersOf((focus.value ?? markers).map((marker) => {
       const [x = 0, y = 0] = projection.value([marker.longitude, marker.latitude]) ?? [];
       return { marker, x, y, count: marker.count };
-    }), PIN_RADIUS * 2);
-    return focus.value ? clusters.flatMap((cluster) => spreadOf(cluster, PIN_RADIUS * 2 + 4)) : clusters;
+    }), gap.value);
+    const view = { width: WIDTH, height: HEIGHT };
+    return focus.value ? clusters.flatMap((cluster) => spreadOf(cluster, gap.value + 4, view)) : clusters;
   });
 
   watch(() => markers, () => {

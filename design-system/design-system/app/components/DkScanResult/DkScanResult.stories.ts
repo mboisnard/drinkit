@@ -69,6 +69,8 @@ export const ToVerify: Story = {
 
     await expect(canvas.getByText('To verify')).toBeVisible();
     await expect(add).toBeDisabled();
+    await expect(Math.round(canvas.getByRole('textbox', { name: 'Vintage' }).getBoundingClientRect().height))
+      .toBeGreaterThanOrEqual(44);
 
     await userEvent.click(canvas.getByRole('button', { name: 'It is right' }));
     await expect(canvas.queryByText('To verify')).toBeNull();

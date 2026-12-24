@@ -38,6 +38,7 @@
     <UModal
       v-model:open="open"
       :title="label"
+      :ui="{ close: 'top-2.5 end-2.5 size-(--dk-target-min) justify-center' }"
     >
       <template #body>
         <img

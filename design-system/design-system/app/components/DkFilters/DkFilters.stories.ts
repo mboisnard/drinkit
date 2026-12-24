@@ -70,13 +70,25 @@ export const Sheet: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
 
+    await expect(Math.round(within(canvasElement).getByRole('button', { name: 'Filters' }).getBoundingClientRect().height))
+      .toBeGreaterThanOrEqual(44);
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Filters' }));
     await waitFor(async () => {
       await expect(body.getByRole('button', { name: 'Family' })).toBeVisible();
     });
 
     await userEvent.click(body.getByRole('button', { name: 'Family' }));
-    await userEvent.click(body.getByRole('checkbox', { name: /Whisky/ }));
+
+    // The whole row of an option checks it, its count included
+    const option = body.getByRole('checkbox', { name: /Whisky/ });
+    const row = option.parentElement?.parentElement ?? option;
+    await waitFor(async () => {
+      row.scrollIntoView({ block: 'center' });
+      const { x, y, width, height } = row.getBoundingClientRect();
+      await expect(Math.round(height)).toBeGreaterThanOrEqual(44);
+      await expect(canvasElement.ownerDocument.elementFromPoint(x + width - 2, y + height - 2)?.closest('label')).not.toBeNull();
+    });
+    await userEvent.click(option);
     await expect(body.getByRole('button', { name: 'See 1 bottles' })).toBeVisible();
   },
 };
@@ -88,6 +100,8 @@ export const Panel: Story = {
     const canvas = within(canvasElement);
 
     await expect(canvas.getByText('Wine')).toBeVisible();
+    await expect(Math.round(canvas.getByRole('button', { name: 'Clear all' }).getBoundingClientRect().height))
+      .toBeGreaterThanOrEqual(44);
 
     await userEvent.click(canvas.getByRole('button', { name: 'Clear all' }));
     await expect(canvas.queryByText('Wine')).toBeNull();
