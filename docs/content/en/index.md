@@ -163,7 +163,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-hexagon
       to: /en/engineering/architecture/monorepo
       ui:
-        leadingIcon: bg-(--dk-primary-soft) text-(--dk-on-primary-soft)
+        leadingIcon: bg-(--topic-night-soft) text-(--topic-night-ink)
       ---
       #title
       [01]{.block .font-mono .text-xs .font-normal .text-muted} The shape of the code
@@ -177,7 +177,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-layers
       to: /en/engineering/domain/event-sourcing
       ui:
-        leadingIcon: bg-(--dk-secondary-soft) text-(--dk-on-secondary-soft)
+        leadingIcon: bg-(--topic-plum-soft) text-(--topic-plum-ink)
       ---
       #title
       [02]{.block .font-mono .text-xs .font-normal .text-muted} Inside the domain
@@ -191,7 +191,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-database
       to: /en/engineering/build-and-data/build-tool
       ui:
-        leadingIcon: bg-(--dk-primary-soft) text-(--dk-on-primary-soft)
+        leadingIcon: bg-(--topic-verdigris-soft) text-(--topic-verdigris-ink)
       ---
       #title
       [03]{.block .font-mono .text-xs .font-normal .text-muted} Building and storing
@@ -205,7 +205,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-code
       to: /en/engineering/writing-code/best-practices/craft-manifesto
       ui:
-        leadingIcon: bg-(--dk-secondary-soft) text-(--dk-on-secondary-soft)
+        leadingIcon: bg-(--topic-olive-soft) text-(--topic-olive-ink)
       ---
       #title
       [04]{.block .font-mono .text-xs .font-normal .text-muted} Writing code here
@@ -219,7 +219,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-bot
       to: /en/engineering/coding-assistants/harness
       ui:
-        leadingIcon: bg-(--dk-secondary-soft) text-(--dk-on-secondary-soft)
+        leadingIcon: bg-(--topic-rosewood-soft) text-(--topic-rosewood-ink)
       ---
       #title
       [05]{.block .font-mono .text-xs .font-normal .text-muted} With a coding assistant
@@ -233,7 +233,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-git-merge
       to: /en/engineering/delivery/ci-cd
       ui:
-        leadingIcon: bg-(--dk-primary-soft) text-(--dk-on-primary-soft)
+        leadingIcon: bg-(--topic-cognac-soft) text-(--topic-cognac-ink)
       ---
       #title
       [06]{.block .font-mono .text-xs .font-normal .text-muted} From a change to master
