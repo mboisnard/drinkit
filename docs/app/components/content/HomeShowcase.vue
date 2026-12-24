@@ -22,10 +22,7 @@
       }"
     />
 
-    <div
-      class="relative overflow-hidden rounded-3xl border border-default bg-default
-        shadow-[0_24px_48px_-16px_rgba(23,23,23,.18)]"
-    >
+    <div class="relative overflow-hidden rounded-xl border border-default bg-default shadow-e3">
       <span
         v-if="playing"
         :key="active"
@@ -41,7 +38,7 @@
           alt=""
           class="size-6"
         >
-        <span class="font-display text-lg font-extrabold tracking-tight">DrinkIt</span>
+        <span class="text-lg font-extrabold tracking-tight">DrinkIt</span>
         <span
           class="ms-auto hidden flex-1 items-center gap-2 rounded-full bg-elevated px-3 py-1.5 text-xs text-muted
             sm:flex"
@@ -129,6 +126,7 @@
 
 <style scoped>
   .showcase-progress {
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- the tokens time no loop nor progress */
     animation: fill linear forwards;
   }
 
@@ -138,7 +136,9 @@
 
   .panel-enter-active,
   .panel-leave-active {
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition:
+      opacity var(--motion-hover) var(--ease-enter),
+      transform var(--motion-hover) var(--ease-enter);
   }
 
   .panel-enter-from {

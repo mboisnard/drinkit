@@ -20,7 +20,7 @@ ui:
   :::
 
 #title
-Every bottle, every moment, [shared.]{.font-accent .italic .font-medium .text-primary}
+Every bottle, every moment, [shared.]{.text-primary}
 
 #description
 DrinkIt keeps your wines, spirits, beers and cocktails, and the evenings you opened them. It is also an open
@@ -63,7 +63,7 @@ ui:
 Product
 
 #title
-Everything your cellar [remembers]{.font-accent .italic .font-medium .text-primary}
+Everything your cellar [remembers]{.text-primary}
 
 #description
 What DrinkIt is built to do: keep the bottles, the moments they were opened, and the recipes they make.
@@ -77,7 +77,7 @@ What DrinkIt is built to do: keep the bottles, the moments they were opened, and
     description: Wines, champagnes, beers and spirits, with price, quantity, photos and tasting notes.
     icon: i-lucide-wine
     ui:
-      leadingIcon: bg-rose-50 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300
+      leadingIcon: bg-(--dk-primary-soft) text-(--dk-on-primary-soft)
     ---
     ::::
 
@@ -87,7 +87,7 @@ What DrinkIt is built to do: keep the bottles, the moments they were opened, and
     description: When, where and with whom a bottle was opened. Plan one with a reminder, or offer it.
     icon: i-lucide-calendar-heart
     ui:
-      leadingIcon: bg-pink-50 text-pink-600 dark:bg-pink-400/15 dark:text-pink-300
+      leadingIcon: bg-(--dk-primary-soft) text-(--dk-on-primary-soft)
     ---
     ::::
 
@@ -97,7 +97,7 @@ What DrinkIt is built to do: keep the bottles, the moments they were opened, and
     description: Find a bottle by name, origin, or a photo of its label read by a vision model.
     icon: i-lucide-scan-line
     ui:
-      leadingIcon: bg-blue-50 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300
+      leadingIcon: bg-(--dk-secondary-soft) text-(--dk-on-secondary-soft)
     ---
     ::::
 
@@ -107,7 +107,7 @@ What DrinkIt is built to do: keep the bottles, the moments they were opened, and
     description: Bring bottles in from Vivino and other sources, and keep their prices up to date.
     icon: i-lucide-download
     ui:
-      leadingIcon: bg-yellow-50 text-yellow-700 dark:bg-yellow-400/15 dark:text-yellow-300
+      leadingIcon: bg-elevated text-toned
     ---
     ::::
 
@@ -117,7 +117,7 @@ What DrinkIt is built to do: keep the bottles, the moments they were opened, and
     description: Recipes whose ingredients link to your bottles, and what you can make tonight.
     icon: i-lucide-martini
     ui:
-      leadingIcon: bg-lime-50 text-lime-700 dark:bg-lime-400/15 dark:text-lime-300
+      leadingIcon: bg-(--dk-secondary-soft) text-(--dk-on-secondary-soft)
     ---
     ::::
 
@@ -127,7 +127,7 @@ What DrinkIt is built to do: keep the bottles, the moments they were opened, and
     description: Shared cellars, activity from the people you follow, and bottles they recommend.
     icon: i-lucide-users
     ui:
-      leadingIcon: bg-purple-50 text-purple-700 dark:bg-purple-400/15 dark:text-purple-300
+      leadingIcon: bg-(--dk-secondary-soft) text-(--dk-on-secondary-soft)
     ---
     ::::
   :::
@@ -138,7 +138,7 @@ What DrinkIt is built to do: keep the bottles, the moments they were opened, and
 Engineering
 
 #title
-The engineering, [in seven pours]{.font-accent .italic .font-medium .text-primary}
+The engineering, [in seven pours]{.text-primary}
 
 #description
 How DrinkIt is built, and why: hexagonal architecture, event sourcing, tech starters and coding agents. Each step
@@ -163,7 +163,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-hexagon
       to: /en/engineering/architecture/monorepo
       ui:
-        leadingIcon: bg-rose-50 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300
+        leadingIcon: bg-(--topic-night-soft) text-(--topic-night-ink)
       ---
       #title
       [01]{.block .font-mono .text-xs .font-normal .text-muted} The shape of the code
@@ -177,7 +177,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-layers
       to: /en/engineering/domain/event-sourcing
       ui:
-        leadingIcon: bg-purple-50 text-purple-700 dark:bg-purple-400/15 dark:text-purple-300
+        leadingIcon: bg-(--topic-plum-soft) text-(--topic-plum-ink)
       ---
       #title
       [02]{.block .font-mono .text-xs .font-normal .text-muted} Inside the domain
@@ -191,7 +191,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-database
       to: /en/engineering/build-and-data/build-tool
       ui:
-        leadingIcon: bg-cognac-50 text-cognac-700 dark:bg-cognac-400/15 dark:text-cognac-300
+        leadingIcon: bg-(--topic-verdigris-soft) text-(--topic-verdigris-ink)
       ---
       #title
       [03]{.block .font-mono .text-xs .font-normal .text-muted} Building and storing
@@ -205,7 +205,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-code
       to: /en/engineering/writing-code/best-practices/craft-manifesto
       ui:
-        leadingIcon: bg-lime-50 text-lime-700 dark:bg-lime-400/15 dark:text-lime-300
+        leadingIcon: bg-(--topic-olive-soft) text-(--topic-olive-ink)
       ---
       #title
       [04]{.block .font-mono .text-xs .font-normal .text-muted} Writing code here
@@ -219,7 +219,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-bot
       to: /en/engineering/coding-assistants/harness
       ui:
-        leadingIcon: bg-blue-50 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300
+        leadingIcon: bg-(--topic-rosewood-soft) text-(--topic-rosewood-ink)
       ---
       #title
       [05]{.block .font-mono .text-xs .font-normal .text-muted} With a coding assistant
@@ -233,7 +233,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-git-merge
       to: /en/engineering/delivery/ci-cd
       ui:
-        leadingIcon: bg-pink-50 text-pink-600 dark:bg-pink-400/15 dark:text-pink-300
+        leadingIcon: bg-(--topic-cognac-soft) text-(--topic-cognac-ink)
       ---
       #title
       [06]{.block .font-mono .text-xs .font-normal .text-muted} From a change to master
@@ -247,7 +247,7 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       icon: i-lucide-book-open
       to: /en/decisions
       ui:
-        leadingIcon: bg-yellow-50 text-yellow-700 dark:bg-yellow-400/15 dark:text-yellow-300
+        leadingIcon: bg-elevated text-toned
       ---
       #title
       [07]{.block .font-mono .text-xs .font-normal .text-muted} Why it is this way
@@ -262,10 +262,10 @@ presents a practice, how DrinkIt applies it, and sources to go further.
       to: /en/engineering
       variant: solid
       ui:
-        root: bg-cognac-500 hover:bg-cognac-400
+        root: bg-primary hover:bg-(--dk-primary-hover)
         container: flex-row-reverse items-center justify-between gap-3 p-4 sm:p-4
-        title: text-sm text-neutral-900
-        leadingIcon: size-5 p-0 text-neutral-900
+        title: text-sm text-(--dk-on-primary)
+        leadingIcon: size-5 p-0 text-(--dk-on-primary)
       ---
       #title
       [New here? Start at step 01.]{.block .text-xs .font-normal} Follow the reading path

@@ -210,7 +210,7 @@
         v-for="group in groups"
         :key="group.quadrant"
       >
-        <h3 class="flex items-baseline gap-2 border-b border-default pt-4 pb-2 font-display text-lg font-bold">
+        <h3 class="flex items-baseline gap-2 border-b border-default pt-4 pb-2 text-lg font-bold">
           {{ group.quadrant }} <span class="font-mono text-xs font-normal text-muted">{{ group.blips.length }}</span>
         </h3>
         <ULink
@@ -373,7 +373,7 @@
 
   function QuadrantTitle(attrs: { name?: string; count: number }) {
     return h('span', { class: 'flex flex-col' }, [
-      h('b', { class: 'font-display font-bold text-highlighted' }, attrs.name),
+      h('b', { class: 'font-bold text-highlighted' }, attrs.name),
       h('span', { class: 'text-xs text-muted' }, `${String(attrs.count)} ${attrs.count === 1 ? 'entry' : 'entries'}`),
     ]);
   }
@@ -384,16 +384,10 @@
 </script>
 
 <style scoped>
-  /* The ring colors of the A+ design, the ones of the decision statuses, lighter on the dark background */
-  .ring-adopt { --ring: #4d7c0f; }
-  .ring-trial { --ring: #b4500f; }
-  .ring-assess { --ring: #1d4ed8; }
-  .ring-hold { --ring: #b91c47; }
-
-  .dark .ring-adopt { --ring: #a3e635; }
-  .dark .ring-trial { --ring: #f0a060; }
-  .dark .ring-assess { --ring: #60a5fa; }
-  .dark .ring-hold { --ring: #fb7185; }
+  .ring-adopt { --ring: var(--ui-success); }
+  .ring-trial { --ring: var(--ui-primary); }
+  .ring-assess { --ring: var(--ui-info); }
+  .ring-hold { --ring: var(--ui-error); }
 
   .band {
     fill: var(--ui-bg);
@@ -454,7 +448,7 @@
     border: 1px solid var(--ui-border);
     border-radius: 14px;
     background: var(--ui-bg);
-    box-shadow: 0 16px 32px -12px rgb(23 23 23 / 25%);
+    box-shadow: var(--dk-shadow-e3);
     color: var(--ui-text-toned);
     font-size: 13px;
     line-height: 1.5;
@@ -462,9 +456,10 @@
   }
 
   .ring-badge {
-    padding: 3px 9px;
+    padding: 2px 8px;
+    border: 1px solid color-mix(in oklab, var(--ring) 40%, transparent);
     border-radius: 999px;
-    background: color-mix(in oklab, var(--ring) 12%, transparent);
+    background: var(--ui-bg-elevated);
     color: var(--ring);
     font-size: 11.5px;
     font-weight: 700;

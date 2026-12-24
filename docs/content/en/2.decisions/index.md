@@ -3,7 +3,7 @@ title: "Architecture decision records"
 navigation:
   title: About decision records
   icon: i-lucide-book-open
-  tile: yellow
+  tile: neutral
 description: "When DrinkIt writes an ADR, and how to read and write one."
 ---
 

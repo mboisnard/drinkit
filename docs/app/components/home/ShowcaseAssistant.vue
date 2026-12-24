@@ -133,12 +133,15 @@
       0 0 / 200% 100%;
     background-clip: text;
     color: transparent;
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- the tokens time no loop nor progress */
     animation: shimmer 1.6s linear infinite;
   }
 
   .step-enter-active,
   .step-leave-active {
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition:
+      opacity var(--motion-hover) var(--ease-enter),
+      transform var(--motion-hover) var(--ease-enter);
   }
 
   .step-enter-from {

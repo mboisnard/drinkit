@@ -2,7 +2,7 @@
   <div class="flex flex-col gap-3.5">
     <div class="flex items-center justify-between gap-3">
       <div>
-        <p class="font-display text-lg font-bold">
+        <p class="text-lg font-bold">
           Living room cellar
         </p>
         <p class="text-sm text-muted">
@@ -43,7 +43,7 @@
       >
         <HomeDrinkTile
           :icon="bottle.icon"
-          :tile="bottle.tile"
+          :family="bottle.family"
         />
         <span class="flex-1">
           <span class="block text-sm font-semibold">{{ bottle.name }}</span>
@@ -64,11 +64,11 @@
   import { HomeDrinkTile, UAvatar, UAvatarGroup, UBadge, UButton } from '#components';
 
   const bottles = [
-    { name: 'Château Musar', detail: 'Red · 2016 · Bekaa Valley', kind: 'wine', icon: 'i-lucide-wine', tile: 'rose', count: 3 },
-    { name: 'Huet Le Mont', detail: 'White · 2019 · Vouvray', kind: 'wine', icon: 'i-lucide-wine', tile: 'lime', count: 2 },
-    { name: 'Yamazaki 12', detail: 'Whisky · Japan', kind: 'bar', icon: 'i-lucide-glass-water', tile: 'orange', count: 1 },
-    { name: 'Monkey 47', detail: 'Gin · Black Forest', kind: 'bar', icon: 'i-lucide-martini', tile: 'cyan', count: 1 },
-    { name: 'Orval', detail: 'Beer · Trappist · Belgium', kind: 'beer', icon: 'i-lucide-beer', tile: 'yellow', count: 6 },
+    { name: 'Château Musar', detail: 'Red · 2016 · Bekaa Valley', kind: 'wine', icon: 'i-lucide-wine', family: 'wine' as const, count: 3 },
+    { name: 'Huet Le Mont', detail: 'White · 2019 · Vouvray', kind: 'wine', icon: 'i-lucide-wine', family: 'wine' as const, count: 2 },
+    { name: 'Yamazaki 12', detail: 'Whisky · Japan', kind: 'bar', icon: 'i-lucide-glass-water', family: 'whisky' as const, count: 1 },
+    { name: 'Monkey 47', detail: 'Gin · Black Forest', kind: 'bar', icon: 'i-lucide-martini', family: 'clear-spirits' as const, count: 1 },
+    { name: 'Orval', detail: 'Beer · Trappist · Belgium', kind: 'beer', icon: 'i-lucide-beer', family: 'beer' as const, count: 6 },
   ];
 
   const filters = [

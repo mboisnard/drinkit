@@ -1,22 +1,19 @@
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { defineNuxtConfig } from 'nuxt/config';
 import { githubAlerts } from './remark/github-alerts';
 
-// The module types Mermaid's `themeVariables`, an `any`, as never, but passes it on to Mermaid
-const mermaidThemeVariables = {
-  mainBkg: '#73737308',
-  nodeBorder: '#a3a3a3',
-  primaryBorderColor: '#a3a3a3',
-  lineColor: '#737373',
-  signalColor: '#737373',
-  actorBkg: '#e0812c1f',
-  actorBorder: '#e0812c',
-  activationBkgColor: '#e0812c33',
-  activationBorderColor: '#e0812c',
-  noteBkgColor: '#eab30826',
-  noteBorderColor: '#ca8a04',
-  noteTextColor: '#a16207',
-};
+// One stylesheet for both color modes: the tokens it reads carry each mode
+const mermaidThemeCss = `
+  .actor, .activation0, .activation1, .activation2 {
+    fill: var(--dk-primary-soft) !important;
+    stroke: var(--ui-primary) !important;
+  }
+  text.actor > tspan { fill: var(--dk-on-primary-soft) !important; stroke: none !important; }
+  .note { fill: var(--ui-bg-elevated) !important; stroke: var(--ui-warning) !important; }
+  .noteText, .noteText > tspan { fill: var(--ui-text) !important; }
+  .edgeLabel, .edgeLabel p { background: var(--ui-bg-elevated) !important; color: var(--ui-text) !important; }
+`;
 
 export default defineNuxtConfig({
   extends: ['docus'],
@@ -37,6 +34,8 @@ export default defineNuxtConfig({
         // Added to the languages Docus loads into Shiki: a block in a language it does not load renders as plain text
         highlight: {
           langs: ['kotlin', 'sql', 'properties', 'markdown'],
+          // The default themes of Docus fall under 4.5:1 on the muted background of the tokens
+          theme: { default: 'github-light-high-contrast', light: 'github-light-high-contrast', dark: 'github-dark-default' },
         },
         remarkPlugins: {
           'github-alerts': { instance: githubAlerts },
@@ -71,13 +70,12 @@ export default defineNuxtConfig({
       dir: '../.claude/skills',
     },
   },
-  // The module gives both color modes one set of variables: colors with an alpha read on either background
   contentMermaid: {
     theme: { light: 'neutral', dark: 'dark' },
     loader: {
       init: {
-        fontFamily: 'Inter, sans-serif',
-        themeVariables: mermaidThemeVariables as never,
+        fontFamily: 'Geist, sans-serif',
+        themeCSS: mermaidThemeCss,
       },
     },
   },
@@ -86,16 +84,13 @@ export default defineNuxtConfig({
       enabled: false,
     },
   },
-  // The fonts of the text and the titles are preloaded, or the page paints first in the fallback and then swaps
+  // Geist served by the site from its packages, as the layer of the design system does: no font provider is asked
   fonts: {
-    defaults: {
-      subsets: ['latin'],
-    },
+    npm: { remote: false, resolve: createRequire(import.meta.url).resolve },
+    providers: { google: false, googleicons: false, bunny: false, fontshare: false, fontsource: false, adobe: false },
     families: [
-      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700], preload: true },
-      { name: 'Bricolage Grotesque', provider: 'google', weights: [700, 800], preload: true },
-      { name: 'Fraunces', provider: 'google', weights: [500], styles: ['italic'] },
-      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
+      { name: 'Geist', provider: 'npm', providerOptions: { npm: fontsource('geist') } },
+      { name: 'Geist Mono', provider: 'npm', providerOptions: { npm: fontsource('geist-mono') } },
     ],
   },
   i18n: {
@@ -122,3 +117,8 @@ export default defineNuxtConfig({
     robotsTxt: false,
   },
 });
+
+// Its stylesheet names the family Geist Variable: reading the whole file keeps the faces under the name Geist
+function fontsource(slug: string): { package: string; file: string } {
+  return { package: `@fontsource-variable/${slug}`, file: 'index.css' };
+}

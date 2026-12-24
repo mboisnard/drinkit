@@ -91,8 +91,8 @@ A diagram is read at a glance, in light and dark mode, so it carries one idea wi
   defenses, a rule and its check, read better in rows than in twenty crossing arrows.
 - **One `subgraph` per zone**, such as the browser, the backend or the database, named as the text names it.
   Color a zone with `style <id> fill:#1d4ed814,stroke:#1d4ed8`: a hex color with an alpha reads on both themes.
-  Blue is the client, cognac `#e0812c` the backend, purple `#7a2e8e` a store, slate `#475569` the outside.
-- **Two classes, no other color.** `classDef enforce fill:#e0812c1f,stroke:#e0812c,stroke-width:2px` marks the
+  Blue is the client, cognac `#c67838` the backend, purple `#7a2e8e` a store, slate `#475569` the outside.
+- **Two classes, no other color.** `classDef enforce fill:#c678381f,stroke:#c67838,stroke-width:2px` marks the
   node that enforces a rule, `classDef external stroke-dasharray:4 3` what DrinkIt does not run.
 - **A plain arrow is a call, a dashed one is asynchronous.** An edge label is two or three words.
 - **A sequence diagram numbers its messages** with `autonumber` and keeps each message to a few words.
