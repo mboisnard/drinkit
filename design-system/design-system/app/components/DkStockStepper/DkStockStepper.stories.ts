@@ -55,7 +55,9 @@ export const UndoARemoval: Story = {
     await expect(canvas.getByRole('spinbutton', { name: 'Bottles of this wine' })).toHaveValue('2');
     await expect(canvas.getByText('1 bottle removed')).toBeVisible();
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }));
+    const undo = canvas.getByRole('button', { name: 'Undo' });
+    await expect(Math.round(undo.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+    await userEvent.click(undo);
     await expect(canvas.getByRole('spinbutton', { name: 'Bottles of this wine' })).toHaveValue('3');
     await expect(canvas.queryByRole('button', { name: 'Undo' })).toBeNull();
   },

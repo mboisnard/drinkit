@@ -9,6 +9,7 @@
       :aria-label="backLabel"
       color="neutral"
       variant="ghost"
+      :class="TARGET"
       @click="emit('back')"
     />
     <DkTypeGlyph
@@ -33,6 +34,7 @@
         color="neutral"
         variant="soft"
         class="rounded-full"
+        :class="TARGET"
         @click="emit('back')"
       />
       <div class="flex gap-2">
@@ -102,4 +104,6 @@
     /** Beside the back button, such as share and a menu */
     actions?: () => unknown;
   }>();
+
+  const TARGET = 'size-(--dk-target-min) justify-center';
 </script>

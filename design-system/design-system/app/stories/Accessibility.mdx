@@ -17,7 +17,9 @@ DrinkIt aims at WCAG 2.2 AA. Each rule below has the test that proves it, or the
 ## Given by the tokens
 
 - **Focus.** `dk.focus-ring` and `dk.focus-offset` draw the outline of `:focus-visible`: a focus is never hidden.
-- **Tap areas.** `dk.target-min`, 44 pixels, is the least height and width of what a finger taps.
+- **Tap areas.** `dk.target-min`, 44 pixels, is the least height and width of what a finger taps. One exception: each
+  half star of `DkRating`'s input is 44 pixels high and 24 wide, the least of WCAG 2.5.8, so that five stars keep
+  their half points in one row.
 - **Motion.** Under `prefers-reduced-motion`, a transition keeps its opacity and drops its transform. The
   [durations](?path=/docs/foundations-motion--docs) are those of the tokens.
 

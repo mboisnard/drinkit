@@ -39,7 +39,7 @@ const TEMPLATE = `<DkDrinkHeader v-bind="{ ...args, ...header.props }" @back="on
     <UBadge v-if="header.status" v-bind="header.status" variant="subtle" />
   </template>
   <template #actions>
-    <UButton icon="i-lucide-share" aria-label="Share" color="neutral" variant="soft" class="rounded-full" />
+    <UButton icon="i-lucide-share" aria-label="Share" color="neutral" variant="soft" class="rounded-full size-(--dk-target-min) justify-center" />
   </template>
 </DkDrinkHeader>`;
 
@@ -81,7 +81,9 @@ export const Playground: Story = {
     await expect(canvas.getByRole('heading', { level: 1, name: 'Château Pontet-Canet 2016' })).toBeVisible();
     await expect(canvas.getByText('Drink')).toBeVisible();
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Back to the cellar' }));
+    const back = canvas.getByRole('button', { name: 'Back to the cellar' });
+    await expect(Math.round(back.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+    await userEvent.click(back);
     await expect(onBack).toHaveBeenCalled();
   },
 };

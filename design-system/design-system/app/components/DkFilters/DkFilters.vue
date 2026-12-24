@@ -15,6 +15,7 @@
             <UCheckboxGroup
               :model-value="model[item.value] ?? []"
               :items="item.options"
+              :ui="{ item: 'min-h-(--dk-target-min) items-center', label: 'after:absolute after:inset-0' }"
               @update:model-value="model = { ...model, [item.value]: $event }"
             />
           </slot>
@@ -39,6 +40,7 @@
           icon="i-lucide-sliders-horizontal"
           color="neutral"
           variant="outline"
+          class="min-h-(--dk-target-min)"
         />
         <template #body>
           <reuse-facets />
@@ -47,6 +49,7 @@
           <UButton
             :label="applyLabel"
             block
+            class="min-h-(--dk-target-min)"
             @click="apply"
           />
           <UButton
@@ -54,6 +57,7 @@
             color="neutral"
             variant="ghost"
             block
+            class="min-h-(--dk-target-min)"
             @click="model = {}"
           />
         </template>
@@ -77,6 +81,7 @@
           :label="resetLabel"
           color="neutral"
           variant="link"
+          class="min-h-(--dk-target-min)"
           @click="model = {}"
         />
       </div>

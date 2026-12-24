@@ -58,6 +58,7 @@
           <UInput
             :model-value="row.value"
             class="flex-1"
+            :ui="{ base: 'min-h-(--dk-target-min)' }"
             @update:model-value="edits[row.id] = String($event)"
           />
           <UButton
@@ -65,6 +66,7 @@
             :label="confirmLabel"
             color="neutral"
             variant="outline"
+            class="min-h-(--dk-target-min)"
             @click="confirmed.add(row.id)"
           />
         </div>
@@ -73,6 +75,7 @@
         :label="submitLabel"
         :disabled="!ready"
         block
+        class="min-h-(--dk-target-min)"
         @click="emit('submit', Object.fromEntries(rows.map((row) => [row.id, row.value])))"
       />
     </template>

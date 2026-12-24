@@ -32,19 +32,40 @@ export function clustersOf<T extends Placed>(places: T[], radius: number): Array
   return clusters;
 }
 
-/** The places of a group laid on a circle around it, the gap apart, for a group that zooming cannot split */
-export function spreadOf<T extends Placed>(cluster: Cluster<T>, gap: number): Array<Cluster<T>> {
+/** The distance two pins keep, in the units of the map, for their hit areas not to overlap on screen */
+export function pinGapOf(
+  { target, drawn, width, viewWidth }: { target: number; drawn: number; width: number; viewWidth: number },
+): number {
+  return width ? Math.max(drawn, target * viewWidth / width) : drawn;
+}
+
+/**
+ * The places of a group laid on a circle around it, the gap apart, for a group that zooming cannot split. The circle
+ * stays inside the map, its pins closer than the gap when they are too many for it.
+ */
+export function spreadOf<T extends Placed>(
+  cluster: Cluster<T>,
+  gap: number,
+  view: { width: number; height: number },
+): Array<Cluster<T>> {
   const { members } = cluster;
   if (members.length < 2) {
     return [cluster];
   }
 
-  const radius = gap / (2 * Math.sin(Math.PI / members.length));
+  // shortcut: one ring capped by the map, whose pins on a phone fall under the 44 px target past some thirteen places
+  // at one spot and under the 24 px of WCAG past some twenty, add rings then
+  const margin = gap / 2;
+  const fits = Math.min(view.width, view.height) / 2 - margin;
+  const radius = Math.min(gap / (2 * Math.sin(Math.PI / members.length)), fits);
+  const edge = radius + margin;
+  const x = Math.min(Math.max(cluster.x, edge), view.width - edge);
+  const y = Math.min(Math.max(cluster.y, edge), view.height - edge);
   return members.map((member, index) => {
     const angle = 2 * Math.PI * index / members.length;
     return {
-      x: cluster.x + radius * Math.cos(angle),
-      y: cluster.y + radius * Math.sin(angle),
+      x: x + radius * Math.cos(angle),
+      y: y + radius * Math.sin(angle),
       count: member.count,
       members: [member],
     };

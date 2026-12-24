@@ -35,6 +35,13 @@ export const Playground: Story = {
       await expect(within(canvasElement.ownerDocument.body).getByRole('dialog', { name: 'Photos of the dinner' }))
         .toBeVisible();
     });
+
+    const close = within(canvasElement.ownerDocument.body).getByRole('button', { name: 'Close' });
+    // Measured once the dialog has finished scaling in
+    await waitFor(async () => {
+      await expect(Math.round(close.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+      await expect(Math.round(close.getBoundingClientRect().width)).toBeGreaterThanOrEqual(44);
+    });
   },
 };
 
