@@ -3,21 +3,21 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/tabs';
 
+/**
+ * Views of one subject, one shown at a time, such as the bottles, the tastings and the moves of a cellar.
+ *
+ * - **`pill`** for views of a screen, `link` under a title or in a card.
+ * - **Two to five tabs**, each named by a noun.
+ * - **Not for** steps the user goes through in order, which a `Stepper` shows.
+ *
+ * [Every prop of the Tabs of Nuxt UI](https://ui.nuxt.com/docs/components/tabs), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Navigation/Tabs',
   component: UTabs,
   parameters: {
     docs: {
       story: { height: '150px' },
-      description: {
-        component: `Views of one subject, one shown at a time, such as the bottles, the tastings and the moves of a cellar.
-
-- **\`pill\`** for views of a screen, \`link\` under a title or in a card.
-- **Two to five tabs**, each named by a noun.
-- **Not for** steps the user goes through in order, which a \`Stepper\` shows.
-
-[Every prop of the Tabs of Nuxt UI](https://ui.nuxt.com/docs/components/tabs), with its examples.`,
-      },
     },
   },
   args: {

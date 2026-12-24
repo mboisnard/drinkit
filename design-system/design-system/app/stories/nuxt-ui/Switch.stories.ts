@@ -3,21 +3,17 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/switch';
 
+/**
+ * A setting that applies at once, such as an alert before the end of a drinking window.
+ *
+ * - **`loading`** while the backend saves the setting.
+ * - **Not for** an option of a form sent later, which is a `Checkbox`.
+ *
+ * [Every prop of the Switch of Nuxt UI](https://ui.nuxt.com/docs/components/switch), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/Switch',
   component: USwitch,
-  parameters: {
-    docs: {
-      description: {
-        component: `A setting that applies at once, such as an alert before the end of a drinking window.
-
-- **\`loading\`** while the backend saves the setting.
-- **Not for** an option of a form sent later, which is a \`Checkbox\`.
-
-[Every prop of the Switch of Nuxt UI](https://ui.nuxt.com/docs/components/switch), with its examples.`,
-      },
-    },
-  },
   args: { label: 'Alert me before the end of the window' },
 } satisfies Meta<typeof USwitch>;
 

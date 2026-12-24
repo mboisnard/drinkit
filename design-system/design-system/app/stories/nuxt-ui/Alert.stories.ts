@@ -3,22 +3,18 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/alert';
 
+/**
+ * A message that stays in the page, beside the content it is about.
+ *
+ * - **`error`** for what failed and must be fixed, such as the error of a form the backend refused.
+ * - **`warning`** for a risk, **`info`** for a hint, **`success`** after a change the page now shows.
+ * - **Not for** the outcome of an action that leaves the page as it is: a `Toast` says it and goes away.
+ *
+ * [Every prop of the Alert of Nuxt UI](https://ui.nuxt.com/docs/components/alert), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Feedback/Alert',
   component: UAlert,
-  parameters: {
-    docs: {
-      description: {
-        component: `A message that stays in the page, beside the content it is about.
-
-- **\`error\`** for what failed and must be fixed, such as the error of a form the backend refused.
-- **\`warning\`** for a risk, **\`info\`** for a hint, **\`success\`** after a change the page now shows.
-- **Not for** the outcome of an action that leaves the page as it is: a \`Toast\` says it and goes away.
-
-[Every prop of the Alert of Nuxt UI](https://ui.nuxt.com/docs/components/alert), with its examples.`,
-      },
-    },
-  },
   args: {
     title: 'The cellar is full',
     description: 'Move a bottle to another rack before adding one.',

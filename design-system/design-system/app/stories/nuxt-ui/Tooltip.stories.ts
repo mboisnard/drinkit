@@ -2,21 +2,21 @@ import UButton from '@nuxt/ui/components/Button.vue';
 import UTooltip from '@nuxt/ui/components/Tooltip.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
+/**
+ * A label of a few words on hover or focus, such as what an icon button does, with its shortcut.
+ *
+ * - **An addition**, never the only place of an information: a touch screen has no hover.
+ * - **`kbds`** shows the keyboard shortcut of the action, from the `lg` breakpoint, where a keyboard is likely.
+ * - **Not for** content the user reads or acts on, which a `Popover` holds.
+ *
+ * [Every prop of the Tooltip of Nuxt UI](https://ui.nuxt.com/docs/components/tooltip), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Overlays/Tooltip',
   component: UTooltip,
   parameters: {
     docs: {
       story: { height: '180px' },
-      description: {
-        component: `A label of a few words on hover or focus, such as what an icon button does, with its shortcut.
-
-- **An addition**, never the only place of an information: a touch screen has no hover.
-- **\`kbds\`** shows the keyboard shortcut of the action, from the \`lg\` breakpoint, where a keyboard is likely.
-- **Not for** content the user reads or acts on, which a \`Popover\` holds.
-
-[Every prop of the Tooltip of Nuxt UI](https://ui.nuxt.com/docs/components/tooltip), with its examples.`,
-      },
     },
   },
   // Rendered in the story rather than in a portal, so that the accessibility check reaches it

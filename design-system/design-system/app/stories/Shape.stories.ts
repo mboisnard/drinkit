@@ -5,17 +5,13 @@ import { tokensMatching } from './tokens.ts';
 const RADII = tokensMatching(/^radius\./).sort((first, second) => parseFloat(first.light?.value ?? '') - parseFloat(second.light?.value ?? ''));
 const SHADOWS = tokensMatching(/^dk\.shadow\./);
 
+/**
+ * The corners and the shadows of `@drinkit/design-tokens`. A component reads them through the classes
+ * `rounded-*` and `shadow-e1` to `shadow-e3`, or the variables beside each: Nuxt UI derives the radius of its
+ * components from `ui.radius`. A shadow lifts only what floats or overlaps the page.
+ */
 const meta = {
   title: 'Foundations/Radius and elevation',
-  parameters: {
-    docs: {
-      description: {
-        component: `The corners and the shadows of \`@drinkit/design-tokens\`. A component reads them through the classes
-\`rounded-*\` and \`shadow-e1\` to \`shadow-e3\`, or the variables beside each: Nuxt UI derives the radius of its
-components from \`ui.radius\`. A shadow lifts only what floats or overlaps the page.`,
-      },
-    },
-  },
 } satisfies Meta;
 
 export default meta;

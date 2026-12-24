@@ -5,6 +5,18 @@ import { expect, within } from 'storybook/test';
 import { pontetCanet, tempierRose } from '../../stories/fixture.ts';
 import DkPrice from './DkPrice.vue';
 
+/**
+ * What one bottle cost and what it is worth today, with the change of the quote: its sign, its arrow and
+ * its words go together, the color of a gain or a loss never alone.
+ *
+ * - **`quote`** and **`previousQuote`** set the way of the change, up, down or flat: two readings of one kind. The
+ *   price paid is shown beside them, never compared: a cellar-door price against an asking price is a gain no sale
+ *   backs.
+ * - **`quoteBasis`** names that kind, asking or hammer price, with or without fees and taxes.
+ * - **The default slot** says the change in words, with the source and the date of the quote, or offers to estimate a
+ *   quote that is missing: a quote never shows without its source and its date.
+ * - **Not for** a value over time, which is `DkValueTrend`, nor an advice to buy or sell.
+ */
 const meta = {
   title: 'DrinkIt/Time and value/DkPrice',
   tags: ['beta'],
@@ -12,17 +24,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '150px' },
-      description: {
-        component: `What one bottle cost and what it is worth today, with the change of the quote: its sign, its arrow and
-its words go together, the color of a gain or a loss never alone.
-
-- **\`quote\`** and **\`previousQuote\`** set the way of the change, up, down or flat: two readings of one kind. The price
-  paid is shown beside them, never compared: a cellar-door price against an asking price is a gain no sale backs.
-- **\`quoteBasis\`** names that kind, asking or hammer price, with or without fees and taxes.
-- **The default slot** says the change in words, with the source and the date of the quote, or offers to estimate a
-  quote that is missing: a quote never shows without its source and its date.
-- **Not for** a value over time, which is \`DkValueTrend\`, nor an advice to buy or sell.`,
-      },
     },
   },
   args: {

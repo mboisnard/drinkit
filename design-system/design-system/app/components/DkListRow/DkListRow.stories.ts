@@ -7,23 +7,19 @@ import DkListRow from './DkListRow.vue';
 
 const [paris] = cellars;
 
+/**
+ * The row of a list, without a card: a rule under it, one link across it, a value on the right and an
+ * action out of the link. The rows of a cellar, a guest, an ingredient or a wish are recipes of it.
+ *
+ * - **Its slots** `leading`, `title`, `meta`, `value` and `action` hold what the row shows.
+ * - **`to`** makes the whole row but its action one link; the action stays a named button of its own.
+ * - **The density** of the page, `provideDensity('compact')`, makes it 48 px high instead of 68.
+ * - **Not for** a bottle, which is a `DkDrinkCard`, nor a table sorted by column, which is a `UTable`.
+ */
 const meta = {
   title: 'DrinkIt/Identity/DkListRow',
   tags: ['stable'],
   component: DkListRow,
-  parameters: {
-    docs: {
-      description: {
-        component: `The row of a list, without a card: a rule under it, one link across it, a value on the right and an
-action out of the link. The rows of a cellar, a guest, an ingredient or a wish are recipes of it.
-
-- **Its slots** \`leading\`, \`title\`, \`meta\`, \`value\` and \`action\` hold what the row shows.
-- **\`to\`** makes the whole row but its action one link; the action stays a named button of its own.
-- **The density** of the page, \`provideDensity('compact')\`, makes it 48 px high instead of 68.
-- **Not for** a bottle, which is a \`DkDrinkCard\`, nor a table sorted by column, which is a \`UTable\`.`,
-      },
-    },
-  },
   args: { to: '/cellars/paris' },
   render: (args) => ({
     components: { DkListRow, UButton },

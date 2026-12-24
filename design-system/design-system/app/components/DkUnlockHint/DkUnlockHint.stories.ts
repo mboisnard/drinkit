@@ -6,6 +6,14 @@ import DkUnlockHint from './DkUnlockHint.vue';
 
 const LABEL = `${ginBottle.name} unlocks ${String(ginCocktails.length)} cocktails`;
 
+/**
+ * On the page of a bottle, the cocktails it makes possible with the rest of the cellar: a sentence, a few
+ * names and a link.
+ *
+ * - **Under one cocktail, it renders nothing**: no « 0 cocktail », no empty card.
+ * - **The count is written** in the sentence, never in a mute badge.
+ * - **Not for** a missing ingredient of a cocktail, which its recipe says.
+ */
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkUnlockHint',
   tags: ['beta'],
@@ -13,14 +21,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '140px' },
-      description: {
-        component: `On the page of a bottle, the cocktails it makes possible with the rest of the cellar: a sentence, a few
-names and a link.
-
-- **Under one cocktail, it renders nothing**: no « 0 cocktail », no empty card.
-- **The count is written** in the sentence, never in a mute badge.
-- **Not for** a missing ingredient of a cocktail, which its recipe says.`,
-      },
     },
   },
   args: {

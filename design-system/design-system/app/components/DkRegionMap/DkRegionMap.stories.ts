@@ -5,6 +5,19 @@ import DkRegionMap from './DkRegionMap.vue';
 
 const onSelect = fn();
 
+/**
+ * Where the bottles of a cellar come from: the countries tinted by their bottles, and a pin per
+ * place, grouped where they crowd, its ring cut into the share of each family.
+ *
+ * - **Framed** on the pins, or on the whole world when there is none. Choosing a group zooms on its places.
+ * - **Drawn** in SVG with `d3-geo`, in the colors of the theme, from the countries of Natural Earth that the app
+ *   serves itself through `world-atlas`, fetched once a map shows. No other origin is asked, so the Content Security
+ *   Policy stays as it is.
+ * - **Choosing** a pin of one place emits `select` with its id. Places that zooming cannot split open into a ring.
+ * - **Unavailable**, when its countries do not load, it says so and the list stays.
+ * - **The list** under the map says the same: each country and each pin with its count, for a screen reader.
+ * - **Not for** an address or a route, which a mapping service gives.
+ */
 const meta = {
   title: 'DrinkIt/Search and media/DkRegionMap',
   tags: ['beta'],
@@ -12,19 +25,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '640px' },
-      description: {
-        component: `Where the bottles of a cellar come from: the countries tinted by their bottles, and a pin per
-place, grouped where they crowd, its ring cut into the share of each family.
-
-- **Framed** on the pins, or on the whole world when there is none. Choosing a group zooms on its places.
-- **Drawn** in SVG with \`d3-geo\`, in the colors of the theme, from the countries of Natural Earth that the app
-  serves itself through \`world-atlas\`, fetched once a map shows. No other origin is asked, so the Content Security
-  Policy stays as it is.
-- **Choosing** a pin of one place emits \`select\` with its id. Places that zooming cannot split open into a ring.
-- **Unavailable**, when its countries do not load, it says so and the list stays.
-- **The list** under the map says the same: each country and each pin with its count, for a screen reader.
-- **Not for** an address or a route, which a mapping service gives.`,
-      },
     },
   },
   args: {

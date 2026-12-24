@@ -4,22 +4,18 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/slider';
 
+/**
+ * A value or a range picked along a scale, such as the vintages a filter keeps.
+ *
+ * - **Two values** make a range: `:default-value="[2010, 2020]"`.
+ * - **`tooltip`** shows the value under the thumb, since the scale has no figures.
+ * - **Not for** an exact value the user knows, which an `InputNumber` types faster.
+ *
+ * [Every prop of the Slider of Nuxt UI](https://ui.nuxt.com/docs/components/slider), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/Slider',
   component: USlider,
-  parameters: {
-    docs: {
-      description: {
-        component: `A value or a range picked along a scale, such as the vintages a filter keeps.
-
-- **Two values** make a range: \`:default-value="[2010, 2020]"\`.
-- **\`tooltip\`** shows the value under the thumb, since the scale has no figures.
-- **Not for** an exact value the user knows, which an \`InputNumber\` types faster.
-
-[Every prop of the Slider of Nuxt UI](https://ui.nuxt.com/docs/components/slider), with its examples.`,
-      },
-    },
-  },
   args: { defaultValue: [2010, 2020], min: 1990, max: 2026, tooltip: true },
   render: (args) => ({
     components: { UFormField, USlider },

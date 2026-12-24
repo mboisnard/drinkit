@@ -4,6 +4,14 @@ import DkAiLabel from './DkAiLabel.vue';
 
 const EXPLANATION = 'Written by the DrinkIt assistant from the sheet, your notes and public reviews. Nobody has read it.';
 
+/**
+ * The only place where DrinkIt says that an AI wrote or read something, in one of three mentions:
+ *
+ * - **`chip`** beside the title of a generated block; it opens the explanation of the default slot.
+ * - **`provenance`** under a generated text, its `action` link opening the same explanation.
+ * - **`toVerify`** beside a value an AI read with a low confidence, such as the vintage of a scanned label.
+ * - **Not for** a text a person wrote or corrected, which says nothing of an AI.
+ */
 const meta = {
   title: 'DrinkIt/Scan and AI/DkAiLabel',
   tags: ['beta'],
@@ -11,14 +19,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '220px' },
-      description: {
-        component: `The only place where DrinkIt says that an AI wrote or read something, in one of three mentions:
-
-- **\`chip\`** beside the title of a generated block; it opens the explanation of the default slot.
-- **\`provenance\`** under a generated text, its \`action\` link opening the same explanation.
-- **\`toVerify\`** beside a value an AI read with a low confidence, such as the vintage of a scanned label.
-- **Not for** a text a person wrote or corrected, which says nothing of an AI.`,
-      },
     },
   },
   args: { mention: 'chip', label: 'AI' },

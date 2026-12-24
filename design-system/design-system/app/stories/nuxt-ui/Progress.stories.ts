@@ -4,22 +4,18 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/progress';
 
+/**
+ * How far a task has gone, such as an import of bottles, or how full a cellar is.
+ *
+ * - **No value** while the end is unknown: the bar moves without a figure.
+ * - **`status`** writes the percentage above the bar.
+ * - **Not for** content that loads, which a `Skeleton` shows in its place.
+ *
+ * [Every prop of the Progress of Nuxt UI](https://ui.nuxt.com/docs/components/progress), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Feedback/Progress',
   component: UProgress,
-  parameters: {
-    docs: {
-      description: {
-        component: `How far a task has gone, such as an import of bottles, or how full a cellar is.
-
-- **No value** while the end is unknown: the bar moves without a figure.
-- **\`status\`** writes the percentage above the bar.
-- **Not for** content that loads, which a \`Skeleton\` shows in its place.
-
-[Every prop of the Progress of Nuxt UI](https://ui.nuxt.com/docs/components/progress), with its examples.`,
-      },
-    },
-  },
   args: { modelValue: 70, status: true, class: 'w-80' },
 } satisfies Meta<typeof UProgress>;
 

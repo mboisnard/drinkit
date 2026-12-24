@@ -3,26 +3,22 @@ import { expect, within } from 'storybook/test';
 import { jacquesson746, lagavulin16, oldFashioned, pontetCanet, tarasBoulba } from '../../stories/fixture.ts';
 import DkScale from './DkScale.vue';
 
+/**
+ * A value placed on the scale of its kind, such as the dosage of a champagne or the peat of a whisky:
+ * a segment per step of `config/scales`, filled up to the step of the value.
+ *
+ * - **`step`** is the mention the label declares, for the dosage and the age: the legal dosage ranges overlap and the
+ *   age behind a mention depends on the appellation, so `value` never picks one. Without it, no segment is filled.
+ *
+ * - **`valueText`** says the value in words, its step and its figure: the gauge is an image named by `label` and it.
+ * - **A scale with `verified: false`** has thresholds no source confirms: the default slot says so under the gauge.
+ * - **`size="sm"`** in a list row, the label then read by a screen reader only.
+ * - **Not for** a rating, out of 5, nor for a share of a whole.
+ */
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkScale',
   tags: ['beta'],
   component: DkScale,
-  parameters: {
-    docs: {
-      description: {
-        component: `A value placed on the scale of its kind, such as the dosage of a champagne or the peat of a whisky:
-a segment per step of \`config/scales\`, filled up to the step of the value.
-
-- **\`step\`** is the mention the label declares, for the dosage and the age: the legal dosage ranges overlap and the age
-  behind a mention depends on the appellation, so \`value\` never picks one. Without it, no segment is filled.
-
-- **\`valueText\`** says the value in words, its step and its figure: the gauge is an image named by \`label\` and it.
-- **A scale with \`verified: false\`** has thresholds no source confirms: the default slot says so under the gauge.
-- **\`size="sm"\`** in a list row, the label then read by a screen reader only.
-- **Not for** a rating, out of 5, nor for a share of a whole.`,
-      },
-    },
-  },
   args: {
     kind: 'dosage',
     value: jacquesson746.characteristics.dosage,

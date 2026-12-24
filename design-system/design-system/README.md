@@ -123,7 +123,9 @@ Rules of a story:
   `play` function, and `addon-a11y`, which fails the story on any axe violation, in light and in dark: one Vitest
   project per color mode, each with its `initialGlobals`. A `play` that depends on the mode reads `globals.theme`. A
   story `OnAPhone` sets `globals.viewport` to `mobile`, which the run applies too.
-- **Documented.** A component's description says when to use it and when not. `showcase()` of
+- **Documented.** A component's description says when to use it and when not. It is the `/** */` docblock above
+  `meta`, which the docs page and the components manifest both read: the manifest ignores
+  `parameters.docs.description.component`. `showcase()` of
   `app/stories/nuxt-ui/showcase.ts` draws a story from a template that its page shows as code. A story of colors reads
   them from `#build/ui/<component>`, the theme Nuxt UI builds, so a color added to the theme shows without touching
   it, and its `play` checks that each `ui.<color>` token has its element.

@@ -4,22 +4,18 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/input-date';
 
+/**
+ * A date typed segment by segment, such as the day a bottle was bought.
+ *
+ * - **Always inside a `FormField`**, which gives it its label.
+ * - **Its value is a `CalendarDate`** of `@internationalized/date`, which the locale of the app formats.
+ * - **Not for** a year alone, such as a vintage, which is an `InputNumber`.
+ *
+ * [Every prop of the InputDate of Nuxt UI](https://ui.nuxt.com/docs/components/input-date), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/InputDate',
   component: UInputDate,
-  parameters: {
-    docs: {
-      description: {
-        component: `A date typed segment by segment, such as the day a bottle was bought.
-
-- **Always inside a \`FormField\`**, which gives it its label.
-- **Its value is a \`CalendarDate\`** of \`@internationalized/date\`, which the locale of the app formats.
-- **Not for** a year alone, such as a vintage, which is an \`InputNumber\`.
-
-[Every prop of the InputDate of Nuxt UI](https://ui.nuxt.com/docs/components/input-date), with its examples.`,
-      },
-    },
-  },
   render: (args) => ({
     components: { UFormField, UInputDate },
     setup: () => ({ args }),

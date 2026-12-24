@@ -41,22 +41,18 @@ function cardOf(bottle: Bottle, year = 2027): DkDrinkCardProps & { quantity: num
   };
 }
 
+/**
+ * A bottle in a list or a grid: the tile of its family, its name, one line of detail, the word of its
+ * phase and, in the `trailing` slot, its quantity or its price. Five elements at most, the whole card one link.
+ *
+ * - **`status`** gives the phase of its window and the word the app names it: the badge takes its color and icon.
+ * - **`layout="grid"`** draws a card of a grid; the density of the page, `provideDensity('compact')`, a dense row.
+ * - **Not for** a cocktail, an event or a cellar, which are rows of `DkListRow`, nor a card inside a card.
+ */
 const meta = {
   title: 'DrinkIt/Identity/DkDrinkCard',
   tags: ['beta'],
   component: DkDrinkCard,
-  parameters: {
-    docs: {
-      description: {
-        component: `A bottle in a list or a grid: the tile of its family, its name, one line of detail, the word of its
-phase and, in the \`trailing\` slot, its quantity or its price. Five elements at most, the whole card one link.
-
-- **\`status\`** gives the phase of its window and the word the app names it: the badge takes its color and icon.
-- **\`layout="grid"\`** draws a card of a grid; the density of the page, \`provideDensity('compact')\`, a dense row.
-- **Not for** a cocktail, an event or a cellar, which are rows of \`DkListRow\`, nor a card inside a card.`,
-      },
-    },
-  },
   args: cardOf(pontetCanet),
 } satisfies Meta<typeof DkDrinkCard>;
 

@@ -1,17 +1,13 @@
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, within } from 'storybook/test';
 
+/**
+ * Geist for the text, Geist Mono for the codes and the vintages, served by the app from their npm packages. The sizes,
+ * the weights, the spacing and the breakpoints are those of Tailwind, which the tokens do not repeat: a page keeps to
+ * the few below. A number that lines up in a column takes `tabular-nums`.
+ */
 const meta = {
   title: 'Foundations/Typography',
-  parameters: {
-    docs: {
-      description: {
-        component: `Geist for the text, Geist Mono for the codes and the vintages, served by the app from their npm
-packages. The sizes, the weights, the spacing and the breakpoints are those of Tailwind, which the tokens do not repeat:
-a page keeps to the few below. A number that lines up in a column takes \`tabular-nums\`.`,
-      },
-    },
-  },
 } satisfies Meta;
 
 export default meta;

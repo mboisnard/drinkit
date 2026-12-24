@@ -2,21 +2,21 @@ import UButton from '@nuxt/ui/components/Button.vue';
 import UCollapsible from '@nuxt/ui/components/Collapsible.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 
+/**
+ * One block the user shows or hides, such as the full notes of a tasting under its summary.
+ *
+ * - **Its trigger** is a button that says what it opens, with a chevron that turns.
+ * - **Closed by default**, unless the user came for its content.
+ * - **Not for** several sections, which an `Accordion` holds.
+ *
+ * [Every prop of the Collapsible of Nuxt UI](https://ui.nuxt.com/docs/components/collapsible), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Display/Collapsible',
   component: UCollapsible,
   parameters: {
     docs: {
       story: { height: '180px' },
-      description: {
-        component: `One block the user shows or hides, such as the full notes of a tasting under its summary.
-
-- **Its trigger** is a button that says what it opens, with a chevron that turns.
-- **Closed by default**, unless the user came for its content.
-- **Not for** several sections, which an \`Accordion\` holds.
-
-[Every prop of the Collapsible of Nuxt UI](https://ui.nuxt.com/docs/components/collapsible), with its examples.`,
-      },
     },
   },
   args: { defaultOpen: true, class: 'w-80' },

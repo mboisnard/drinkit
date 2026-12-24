@@ -3,21 +3,21 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/checkbox-group';
 
+/**
+ * Several choices among a few options the user should all see, such as the families a filter keeps.
+ *
+ * - **`legend`** names the group, as the label of a field does.
+ * - **`card`** when an option needs its description, `list` otherwise.
+ * - **Not for** a long list, which an `InputMenu` or a `SelectMenu` with `multiple` holds.
+ *
+ * [Every prop of the CheckboxGroup of Nuxt UI](https://ui.nuxt.com/docs/components/checkbox-group), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/CheckboxGroup',
   component: UCheckboxGroup,
   parameters: {
     docs: {
       story: { height: '160px' },
-      description: {
-        component: `Several choices among a few options the user should all see, such as the families a filter keeps.
-
-- **\`legend\`** names the group, as the label of a field does.
-- **\`card\`** when an option needs its description, \`list\` otherwise.
-- **Not for** a long list, which an \`InputMenu\` or a \`SelectMenu\` with \`multiple\` holds.
-
-[Every prop of the CheckboxGroup of Nuxt UI](https://ui.nuxt.com/docs/components/checkbox-group), with its examples.`,
-      },
     },
   },
   args: {

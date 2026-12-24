@@ -8,17 +8,13 @@ interface Scope {
   message?: string;
 }
 
+/**
+ * The rules `@drinkit/stylelint-config` sets beyond the Stylistic preset, each read from the config: where
+ * it applies, its setting and what it says when it refuses. Every finding is an error. The Overview gives the reason of
+ * each.
+ */
 const meta = {
   title: 'Lint/Stylelint/Rules',
-  parameters: {
-    docs: {
-      description: {
-        component: `The rules \`@drinkit/stylelint-config\` sets beyond the Stylistic preset, each read from the config: where
-it applies, its setting and what it says when it refuses. Every finding is an error. The Overview gives the reason of
-each.`,
-      },
-    },
-  },
 } satisfies Meta;
 
 export default meta;

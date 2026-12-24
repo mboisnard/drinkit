@@ -8,22 +8,18 @@ const ITEMS = [
   { label: 'Wishlist', icon: 'i-lucide-heart', badge: 4 },
 ];
 
+/**
+ * The sections of the app, in its header on desktop or its sidebar.
+ *
+ * - **Each item** takes a `to`: the router marks the current section `active`.
+ * - **`horizontal`** in a header, `vertical` in a sidebar or the menu of a phone.
+ * - **Not for** the actions of a page, which are buttons.
+ *
+ * [Every prop of the NavigationMenu of Nuxt UI](https://ui.nuxt.com/docs/components/navigation-menu), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Navigation/NavigationMenu',
   component: UNavigationMenu,
-  parameters: {
-    docs: {
-      description: {
-        component: `The sections of the app, in its header on desktop or its sidebar.
-
-- **Each item** takes a \`to\`: the router marks the current section \`active\`.
-- **\`horizontal\`** in a header, \`vertical\` in a sidebar or the menu of a phone.
-- **Not for** the actions of a page, which are buttons.
-
-[Every prop of the NavigationMenu of Nuxt UI](https://ui.nuxt.com/docs/components/navigation-menu), with its examples.`,
-      },
-    },
-  },
   args: { items: ITEMS },
 } satisfies Meta<typeof UNavigationMenu>;
 

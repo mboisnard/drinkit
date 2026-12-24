@@ -4,18 +4,14 @@ import { tokensMatching } from './tokens.ts';
 
 const DURATIONS = tokensMatching(/^motion\./);
 
+/**
+ * The durations and the curves of `@drinkit/design-tokens`: `motion.press` for a tap, `motion.hover`
+ * for a pointer, `motion.page` and `motion.sheet` for what enters, with `ease.enter` as it comes and `ease.exit`
+ * as it goes. Under `prefers-reduced-motion`, a transition keeps its opacity and drops its transform: each component
+ * that moves says so in its style. A pointer over a row plays its duration.
+ */
 const meta = {
   title: 'Foundations/Motion',
-  parameters: {
-    docs: {
-      description: {
-        component: `The durations and the curves of \`@drinkit/design-tokens\`: \`motion.press\` for a tap, \`motion.hover\`
-for a pointer, \`motion.page\` and \`motion.sheet\` for what enters, with \`ease.enter\` as it comes and \`ease.exit\`
-as it goes. Under \`prefers-reduced-motion\`, a transition keeps its opacity and drops its transform: each component
-that moves says so in its style. A pointer over a row plays its duration.`,
-      },
-    },
-  },
 } satisfies Meta;
 
 export default meta;

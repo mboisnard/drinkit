@@ -8,24 +8,20 @@ const VALUES = [
   '0.5 star', '1 star', '1.5 stars', '2 stars', '2.5 stars', '3 stars', '3.5 stars', '4 stars', '4.5 stars', '5 stars',
 ];
 
+/**
+ * A rating out of 5, the user's own or the community's, drawn as stars: a full, a half and an empty
+ * star differ by their shape, not their color alone.
+ *
+ * - **One rating per component**: the user's and the community's sit side by side, never merged.
+ * - **`valueText`** says the rating, and the number of reviews for the community: the stars are an image it names.
+ * - **`mode="input"`** lets the user pick a rating by half points, from 0.5 to 5, each value named by `valueLabels`.
+ * - **A critic's score** out of 100 shows only quoted, with its source, in the default slot.
+ * - **Not for** a score out of 20 or 100 of its own, a match in percent, nor a ranking of bottles.
+ */
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkRating',
   tags: ['beta'],
   component: DkRating,
-  parameters: {
-    docs: {
-      description: {
-        component: `A rating out of 5, the user's own or the community's, drawn as stars: a full, a half and an empty
-star differ by their shape, not their color alone.
-
-- **One rating per component**: the user's and the community's sit side by side, never merged.
-- **\`valueText\`** says the rating, and the number of reviews for the community: the stars are an image it names.
-- **\`mode="input"\`** lets the user pick a rating by half points, from 0.5 to 5, each value named by \`valueLabels\`.
-- **A critic's score** out of 100 shows only quoted, with its source, in the default slot.
-- **Not for** a score out of 20 or 100 of its own, a match in percent, nor a ranking of bottles.`,
-      },
-    },
-  },
   args: { value: pontetCanet.rating.mine, label: 'My rating', valueText: '4.5 / 5', class: 'w-56' },
 } satisfies Meta<typeof DkRating>;
 

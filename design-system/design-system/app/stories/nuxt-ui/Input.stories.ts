@@ -5,23 +5,19 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/input';
 
+/**
+ * A field of one line, such as the name of a cellar or a search.
+ *
+ * - **Always inside a `FormField`**, which gives it its label, its hint and the error the backend answers.
+ * - **`outline`**, the default, in a form; `soft` or `ghost` for a search in a toolbar.
+ * - **The color** draws the ring once the field is focused or `highlight`ed: `error` comes from the `FormField`.
+ * - **Not for** a choice among known values, which is a `Select`.
+ *
+ * [Every prop of the Input of Nuxt UI](https://ui.nuxt.com/docs/components/input), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Forms/Input',
   component: UInput,
-  parameters: {
-    docs: {
-      description: {
-        component: `A field of one line, such as the name of a cellar or a search.
-
-- **Always inside a \`FormField\`**, which gives it its label, its hint and the error the backend answers.
-- **\`outline\`**, the default, in a form; \`soft\` or \`ghost\` for a search in a toolbar.
-- **The color** draws the ring once the field is focused or \`highlight\`ed: \`error\` comes from the \`FormField\`.
-- **Not for** a choice among known values, which is a \`Select\`.
-
-[Every prop of the Input of Nuxt UI](https://ui.nuxt.com/docs/components/input), with its examples.`,
-      },
-    },
-  },
   args: { placeholder: 'Cave du bas', size: 'md', variant: 'outline' },
   render: (args) => ({
     components: { UFormField, UInput },

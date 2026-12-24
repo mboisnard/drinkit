@@ -36,6 +36,16 @@ function rowsOf(taste: TasteLine[], bipolar: boolean): TasteBarsRow[] {
   });
 }
 
+/**
+ * The taste of a bottle against the taste of the user and the range of the community: a circle for the
+ * bottle, a diamond for the user, a band for the middle half of the community, and always a sentence that compares.
+ *
+ * - **`summary`** is required: without it, nothing renders. It is the comparison a screen reader hears first.
+ * - **A row with `end`** goes from one word to the other, as for a wine or a beer; without it, it is an intensity out
+ *   of 100, as for a whisky. Its `valueText` names the bar.
+ * - **No row**: too few people reviewed it, the summary says so and the slot holds the action.
+ * - **Not for** a characteristic with steps, such as the dosage, which is a `DkScale`, nor a rating.
+ */
 const meta = {
   title: 'DrinkIt/Characteristics and taste/DkTasteBars',
   tags: ['beta'],
@@ -43,16 +53,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '300px' },
-      description: {
-        component: `The taste of a bottle against the taste of the user and the range of the community: a circle for the
-bottle, a diamond for the user, a band for the middle half of the community, and always a sentence that compares.
-
-- **\`summary\`** is required: without it, nothing renders. It is the comparison a screen reader hears first.
-- **A row with \`end\`** goes from one word to the other, as for a wine or a beer; without it, it is an intensity out of
-  100, as for a whisky. Its \`valueText\` names the bar.
-- **No row**: too few people reviewed it, the summary says so and the slot holds the action.
-- **Not for** a characteristic with steps, such as the dosage, which is a \`DkScale\`, nor a rating.`,
-      },
     },
   },
   args: {

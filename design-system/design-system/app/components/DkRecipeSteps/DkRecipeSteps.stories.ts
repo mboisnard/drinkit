@@ -3,6 +3,16 @@ import { expect, userEvent, within } from 'storybook/test';
 import { oldFashionedSteps } from '../../stories/fixture.ts';
 import DkRecipeSteps from './DkRecipeSteps.vue';
 
+/**
+ * The method of a cocktail or a dish: its numbered steps with their durations, listed, or one at a time
+ * while the user makes it.
+ *
+ * - **`mode="guided"`** shows one step, its number large, and moves with Previous and Next, the step in
+ *   `v-model:step`; the `progress` slot writes where the user stands, read aloud as it changes.
+ * - **A duration is a word**, such as 30 s, never an icon alone.
+ * - **It describes a recipe**: no quantity to drink, nothing that urges the user to.
+ * - **Not for** the events of a moment in time, which are a `UTimeline`.
+ */
 const meta = {
   title: 'DrinkIt/Cooking and alerts/DkRecipeSteps',
   tags: ['beta'],
@@ -10,16 +20,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '280px' },
-      description: {
-        component: `The method of a cocktail or a dish: its numbered steps with their durations, listed, or one at a time
-while the user makes it.
-
-- **\`mode="guided"\`** shows one step, its number large, and moves with Previous and Next, the step in
-  \`v-model:step\`; the \`progress\` slot writes where the user stands, read aloud as it changes.
-- **A duration is a word**, such as 30 s, never an icon alone.
-- **It describes a recipe**: no quantity to drink, nothing that urges the user to.
-- **Not for** the events of a moment in time, which are a \`UTimeline\`.`,
-      },
     },
   },
   args: { steps: oldFashionedSteps, label: 'Method', class: 'w-96' },

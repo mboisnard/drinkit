@@ -3,6 +3,18 @@ import { expect, within } from 'storybook/test';
 import { laubadeXoQuotes, pontetCanetQuotes, jmBlanc, laubadeXo, pontetCanet } from '../../stories/fixture.ts';
 import DkValueTrend from './DkValueTrend.vue';
 
+/**
+ * The quote of a bottle over time: a sentence says what to remember, the line proves it, the price
+ * paid drawn as a dashed line across it.
+ * The arrow compares the last reading with the first, never with the price paid: an unchanged quote has its own arrow.
+ *
+ * - **`basis`** names the kind of reading, asking or hammer price, with or without fees and taxes; the slot gives its
+ *   source and date.
+ * - **`summary`** is the text alternative of the line, which is decorative: it carries the word up, down or unchanged.
+ * - **A loss** shows its arrow, its sign and the word of the summary, never its color alone.
+ * - **Under three readings**, no line is drawn: the summary says what is known.
+ * - **Not for** more than one series, nor a value without history, which is a `DkPrice`.
+ */
 const meta = {
   title: 'DrinkIt/Time and value/DkValueTrend',
   tags: ['beta'],
@@ -10,18 +22,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '200px' },
-      description: {
-        component: `The quote of a bottle over time: a sentence says what to remember, the line proves it, the price
-paid drawn as a dashed line across it.
-The arrow compares the last reading with the first, never with the price paid: an unchanged quote has its own arrow.
-
-- **\`basis\`** names the kind of reading, asking or hammer price, with or without fees and taxes; the slot gives its
-  source and date.
-- **\`summary\`** is the text alternative of the line, which is decorative: it carries the word up, down or unchanged.
-- **A loss** shows its arrow, its sign and the word of the summary, never its color alone.
-- **Under three readings**, no line is drawn: the summary says what is known.
-- **Not for** more than one series, nor a value without history, which is a \`DkPrice\`.`,
-      },
     },
   },
   args: {

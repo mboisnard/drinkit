@@ -3,21 +3,21 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/timeline';
 
+/**
+ * The events of an item in time, such as the life of a bottle from its purchase to its tasting.
+ *
+ * - **`default-value`** marks the last event done: the ones before it take the color.
+ * - **Each event** has its date, its title and an icon that says its kind.
+ * - **Not for** steps the user goes through, which a `Stepper` shows.
+ *
+ * [Every prop of the Timeline of Nuxt UI](https://ui.nuxt.com/docs/components/timeline), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Display/Timeline',
   component: UTimeline,
   parameters: {
     docs: {
       story: { height: '330px' },
-      description: {
-        component: `The events of an item in time, such as the life of a bottle from its purchase to its tasting.
-
-- **\`default-value\`** marks the last event done: the ones before it take the color.
-- **Each event** has its date, its title and an icon that says its kind.
-- **Not for** steps the user goes through, which a \`Stepper\` shows.
-
-[Every prop of the Timeline of Nuxt UI](https://ui.nuxt.com/docs/components/timeline), with its examples.`,
-      },
     },
   },
   args: {

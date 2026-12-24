@@ -6,6 +6,16 @@ import DkQuickRead from './DkQuickRead.vue';
 
 const { window } = pontetCanet;
 
+/**
+ * Three answers at the top of a bottle page, before its detail: what it is, whether it suits the user,
+ * and when to open it. A short sentence each, and a line that backs it up.
+ *
+ * - **`answers`** takes `what`, `forYou` and `when`, never a fourth: the type refuses one.
+ * - **`forYou`** is left out until the user has rated a bottle: the line does not show.
+ * - **The `ai` slot** holds the provenance of answers an AI wrote, a `DkAiLabel`.
+ * - **Not for** a list, the aromas or the taste, which are `DkTasteTags` and `DkTasteBars`, nor a judgment of the
+ *   drink: it informs, it never urges.
+ */
 const meta = {
   title: 'DrinkIt/Identity/DkQuickRead',
   tags: ['beta'],
@@ -13,16 +23,6 @@ const meta = {
   parameters: {
     docs: {
       story: { height: '220px' },
-      description: {
-        component: `Three answers at the top of a bottle page, before its detail: what it is, whether it suits the user,
-and when to open it. A short sentence each, and a line that backs it up.
-
-- **\`answers\`** takes \`what\`, \`forYou\` and \`when\`, never a fourth: the type refuses one.
-- **\`forYou\`** is left out until the user has rated a bottle: the line does not show.
-- **The \`ai\` slot** holds the provenance of answers an AI wrote, a \`DkAiLabel\`.
-- **Not for** a list, the aromas or the taste, which are \`DkTasteTags\` and \`DkTasteBars\`, nor a judgment of the
-  drink: it informs, it never urges.`,
-      },
     },
   },
   args: {

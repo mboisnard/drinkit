@@ -4,22 +4,18 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { eachTokenColorShows, showcase } from './showcase.ts';
 import theme from '#build/ui/chip';
 
+/**
+ * A dot or a count on the corner of an element, such as the bottles to drink soon on the cellars icon.
+ *
+ * - **`text`** for a count, kept short; no text for a dot that only says « something new ».
+ * - **The element it marks** says the rest in its `aria-label`, since the dot alone reads nothing.
+ * - **Not for** a status beside a word, which a `Badge` says.
+ *
+ * [Every prop of the Chip of Nuxt UI](https://ui.nuxt.com/docs/components/chip), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Display/Chip',
   component: UChip,
-  parameters: {
-    docs: {
-      description: {
-        component: `A dot or a count on the corner of an element, such as the bottles to drink soon on the cellars icon.
-
-- **\`text\`** for a count, kept short; no text for a dot that only says « something new ».
-- **The element it marks** says the rest in its \`aria-label\`, since the dot alone reads nothing.
-- **Not for** a status beside a word, which a \`Badge\` says.
-
-[Every prop of the Chip of Nuxt UI](https://ui.nuxt.com/docs/components/chip), with its examples.`,
-      },
-    },
-  },
   args: { text: 3, size: '3xl' },
   render: (args) => ({
     components: { UButton, UChip },

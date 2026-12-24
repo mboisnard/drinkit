@@ -2,22 +2,18 @@ import ULink from '@nuxt/ui/components/Link.vue';
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { showcase } from './showcase.ts';
 
+/**
+ * A link inside a text or a list, such as the estate of a bottle.
+ *
+ * - **`to`** for a page of the app, which the router opens; `target="_blank"` only for another site.
+ * - **`raw`** drops its classes, to style a whole card as a link.
+ * - **Not for** an action, which a `Button` holds, even shown as a link with `variant="link"`.
+ *
+ * [Every prop of the Link of Nuxt UI](https://ui.nuxt.com/docs/components/link), with its examples.
+ */
 const meta = {
   title: 'Nuxt UI/Navigation/Link',
   component: ULink,
-  parameters: {
-    docs: {
-      description: {
-        component: `A link inside a text or a list, such as the estate of a bottle.
-
-- **\`to\`** for a page of the app, which the router opens; \`target="_blank"\` only for another site.
-- **\`raw\`** drops its classes, to style a whole card as a link.
-- **Not for** an action, which a \`Button\` holds, even shown as a link with \`variant="link"\`.
-
-[Every prop of the Link of Nuxt UI](https://ui.nuxt.com/docs/components/link), with its examples.`,
-      },
-    },
-  },
   args: { to: '/cellars' },
   render: (args) => ({
     components: { ULink },

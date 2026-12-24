@@ -3,22 +3,18 @@ import { expect, within } from 'storybook/test';
 import { drinkFamilies } from '../../config/vocabulary.ts';
 import DkTypeGlyph from './DkTypeGlyph.vue';
 
+/**
+ * The tile of a drink: the glass of its family, its liquid in the color of the family, and the mark of
+ * its type, such as a champagne among the sparkling wines.
+ *
+ * - **Beside its name**, in a list row, a card or the header of a bottle: it stays decorative.
+ * - **Alone**, as the fallback of a missing photo: `label` names it.
+ * - **Not for** an aroma, a food or a reaction, drawn by their icons, nor for a status, which a color never says alone.
+ */
 const meta = {
   title: 'DrinkIt/Identity/DkTypeGlyph',
   tags: ['beta'],
   component: DkTypeGlyph,
-  parameters: {
-    docs: {
-      description: {
-        component: `The tile of a drink: the glass of its family, its liquid in the color of the family, and the mark of
-its type, such as a champagne among the sparkling wines.
-
-- **Beside its name**, in a list row, a card or the header of a bottle: it stays decorative.
-- **Alone**, as the fallback of a missing photo: \`label\` names it.
-- **Not for** an aroma, a food or a reaction, drawn by their icons, nor for a status, which a color never says alone.`,
-      },
-    },
-  },
   args: { family: 'sparkling', type: 'champagne', label: 'Champagne' },
 } satisfies Meta<typeof DkTypeGlyph>;
 
