@@ -69,7 +69,7 @@ export const CriticQuoted: Story = {
   render: (args) => ({
     components: { DkRating },
     setup: () => ({ args }),
-    template: '<DkRating v-bind="args"><p class="mt-1 text-xs text-muted">96 / 100 · Revue du vin de France, 2019</p></DkRating>',
+    template: '<DkRating v-bind="args"><p class="mt-1 text-xs text-muted">96 / 100 · Example Wine Review, 2019</p></DkRating>',
   }),
 };
 
