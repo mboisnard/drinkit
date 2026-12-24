@@ -6,8 +6,8 @@ import DkAlertCard from './DkAlertCard.vue';
 
 const TEXTS = {
   drinkSoon: { label: 'Le Bourg 2014 is to drink soon', description: 'Its window ends in 2028.' },
-  windowEnd: { label: 'The window of the Bandol rosé 2023 ends this year', description: 'Three bottles left.' },
-  priceUp: { label: 'The quote of Pontet-Canet 2016 went up', description: '214 €, up 81 % since purchase.' },
+  windowEnd: { label: 'The window of the Bandol rosé 2023 ends in 2029', description: 'Three bottles left.' },
+  priceUp: { label: 'The quote of Pontet-Canet 2016 went up', description: '214 €, up 6 % in a year.' },
   lastBottle: { label: 'One bottle of Lagavulin 16 years left', description: 'Add it to your wishlist?' },
 };
 
