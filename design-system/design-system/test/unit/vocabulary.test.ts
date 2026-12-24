@@ -30,6 +30,11 @@ describe('the vocabulary of the design system', () => {
     expect(drinkTypes).toEqual(expect.arrayContaining(['cachaca', 'genever', 'pisco', 'rye', 'vermouth']));
   });
 
+  it('names the main beer families of the BJCP 2021 guidelines', () => {
+    // When & Then
+    expect(drinkTypes).toEqual(expect.arrayContaining(['amber-ale', 'blonde-beer', 'ipa', 'lager', 'sour', 'stout', 'wheat-beer']));
+  });
+
   it('draws each reaction with its icon', () => {
     // When
     const missing = reactions.filter((reaction) => !existsSync(new URL(`../../app/assets/icons/reaction-${reaction}.svg`, import.meta.url)));

@@ -87,6 +87,13 @@
           "hex": "#9dc4d8"
         }
       },
+      "nutty": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8314, 0.6706, 0.4549],
+          "hex": "#d4ab74"
+        }
+      },
       "pepper": {
         "$value": {
           "colorSpace": "srgb",
@@ -113,6 +120,13 @@
           "colorSpace": "srgb",
           "components": [0.9765, 0.5725, 0.3843],
           "hex": "#f99262"
+        }
+      },
+      "stone-fruit": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.6431, 0.4078],
+          "hex": "#ffa468"
         }
       },
       "toasted": {
@@ -208,6 +222,13 @@
           "hex": "#68bde4"
         }
       },
+      "game": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7686, 0.4824, 0.4314],
+          "hex": "#c47b6e"
+        }
+      },
       "poultry": {
         "$value": {
           "colorSpace": "srgb",
@@ -241,6 +262,13 @@
           "colorSpace": "srgb",
           "components": [0.4784, 0.7843, 0.4118],
           "hex": "#7ac869"
+        }
+      },
+      "white-meat": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9294, 0.6471, 0.5843],
+          "hex": "#eda595"
         }
       }
     },

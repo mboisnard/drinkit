@@ -3,15 +3,15 @@
 /** The groups of aromas, each drawn by `i-drinkit-aroma-<group>` */
 export const aromaGroups = [
   'black-fruit', 'caramel-honey', 'chocolate-coffee', 'citrus', 'dairy', 'dried-fruit', 'earthy', 'floral', 'herbaceous',
-  'hops', 'iodine', 'malt', 'mineral', 'pepper', 'red-fruit', 'smoky', 'spices', 'toasted', 'tobacco-leather', 'tropical',
-  'vanilla', 'white-fruit', 'woody', 'yeast',
+  'hops', 'iodine', 'malt', 'mineral', 'nutty', 'pepper', 'red-fruit', 'smoky', 'spices', 'stone-fruit', 'toasted', 'tobacco-leather',
+  'tropical', 'vanilla', 'white-fruit', 'woody', 'yeast',
 ] as const;
 export type AromaGroup = typeof aromaGroups[number];
 
 /** The groups of dishes, each drawn by `i-drinkit-food-<group>` */
 export const foodGroups = [
-  'aperitif', 'charcuterie', 'cheese', 'chocolate', 'dessert', 'fish', 'poultry', 'red-meat', 'seafood', 'spicy',
-  'vegetarian',
+  'aperitif', 'charcuterie', 'cheese', 'chocolate', 'dessert', 'fish', 'game', 'poultry', 'red-meat', 'seafood',
+  'spicy', 'vegetarian', 'white-meat',
 ] as const;
 export type FoodGroup = typeof foodGroups[number];
 
