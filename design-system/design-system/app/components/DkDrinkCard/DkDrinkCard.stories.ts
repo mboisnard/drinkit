@@ -14,6 +14,7 @@ const PHASES: Record<DrinkingWindowPhase, string> = {
   'drink': 'Drink',
   'peak': 'At its peak',
   'drink-soon': 'Drink soon',
+  'past-window': 'To taste',
 };
 const TYPES: Partial<Record<DrinkType, string>> = {
   'red-wine': 'Red wine',
@@ -81,10 +82,10 @@ export const Playground: Story = {
 
 /** The same bottle in each phase of its window: the word and its icon change, never the color alone */
 export const Statuses: Story = {
-  parameters: { docs: { story: { height: '340px' } } },
+  parameters: { docs: { story: { height: '420px' } } },
   render: () => ({
     components: { DkDrinkCard },
-    setup: () => ({ cards: [2024, 2027, 2035, 2043].map((year) => cardOf(pontetCanet, year)) }),
+    setup: () => ({ cards: [2024, 2027, 2035, 2043, 2048].map((year) => cardOf(pontetCanet, year)) }),
     template: `<div class="w-96">
       <DkDrinkCard v-for="card in cards" :key="card.status.phase" v-bind="card">
         <template #trailing>{{ card.quantity }} in cellar</template>

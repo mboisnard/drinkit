@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component: `Where a bottle stands in its drinking window: a timeline of its years, each in the color of its phase,
-keep, drink, peak and drink soon, the year given marked, and the word of its phase.
+keep, drink, peak, drink soon and, past its end, to taste, the year given marked, and the word of its phase.
 
 - **\`label\`** says the whole timeline in a sentence, each phase with its years: the timeline is an image it names.
 - **\`phaseLabel\`** is the word of the phase of \`year\`, \`drinkingWindowPhaseOf\` of \`config/vocabulary\` gives its key.
@@ -42,10 +42,10 @@ export const Playground: Story = {
 
 /** The same bottle in each phase: only the year marked and the word change */
 export const Phases: Story = {
-  parameters: { docs: { story: { height: '420px' } } },
+  parameters: { docs: { story: { height: '520px' } } },
   render: (args) => ({
     components: { DkDrinkingWindow },
-    setup: () => ({ args, years: { 'Keep': 2022, 'Drink': 2027, 'Peak': 2035, 'Drink soon': 2043 } }),
+    setup: () => ({ args, years: { 'Keep': 2022, 'Drink': 2027, 'Peak': 2035, 'Drink soon': 2043, 'To taste': 2048 } }),
     template: `<div class="grid w-80 gap-6">
       <DkDrinkingWindow v-for="(year, phase) in years" :key="phase" v-bind="args" :year :phase-label="phase" />
     </div>`,
@@ -54,11 +54,11 @@ export const Phases: Story = {
 
 /** A bottle forgotten past its window: the timeline stretches to the year marked */
 export const PastItsWindow: Story = {
-  args: { year: 2048, phaseLabel: 'Drink soon' },
+  args: { year: 2048, phaseLabel: 'To taste', label: `${LABEL}, to taste after` },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    await expect(canvas.getByText('Drink soon')).toBeVisible();
+    await expect(canvas.getByText('To taste')).toBeVisible();
     await expect(canvas.getByText('2048')).toBeVisible();
   },
 };

@@ -40,6 +40,7 @@
     'drink': 'bg-(--dk-status-drink)',
     'peak': 'bg-(--dk-status-peak)',
     'drink-soon': 'bg-(--dk-status-drink-soon)',
+    'past-window': 'bg-(--dk-status-past-window)',
   };
 
   // The timeline stretches to the year marked, even before or past the window
