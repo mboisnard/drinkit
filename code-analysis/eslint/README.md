@@ -34,8 +34,7 @@ export default drinkitEslint({ tsconfigRootDir: import.meta.dirname });
 ```
 
 A package adds its own rules with `.append({ files, rules })`. The documentation site passes `translations: false`,
-since its texts are its pages, and `designTokens: false`, since it keeps its own palette until it takes the tokens of
-the design system.
+since its texts are its pages.
 
 ## Presets
 

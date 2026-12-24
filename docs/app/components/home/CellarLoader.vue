@@ -35,7 +35,7 @@
 </template>
 
 <script setup lang="ts">
-  // The loader of the A+ design: the cellar fills up bottle by bottle, stays full, then empties
+  // The cellar fills up bottle by bottle, stays full, then empties
   const slots = [
     { x: 9, y: 36.98, color: 4 }, { x: 19, y: 36.98, color: 5 },
     { x: 29, y: 36.98, color: 1 }, { x: 39, y: 36.98, color: 3 },
@@ -45,12 +45,12 @@
   ];
 
   const colors = [
-    'fill-cognac-500 dark:fill-cognac-400',
-    'fill-rose-700 dark:fill-rose-400',
-    'fill-pink-600 dark:fill-pink-400',
-    'fill-blue-700 dark:fill-blue-400',
-    'fill-lime-700 dark:fill-lime-400',
-    'fill-purple-700 dark:fill-purple-300',
+    'fill-(--drink-whisky)',
+    'fill-(--drink-wine)',
+    'fill-(--drink-rose)',
+    'fill-(--drink-clear-spirits)',
+    'fill-(--drink-beer)',
+    'fill-(--drink-liqueur-bitter)',
   ];
 </script>
 
@@ -66,6 +66,7 @@
     transform-box: fill-box;
     transform-origin: center;
     opacity: 0;
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- the tokens time no loop nor progress */
     animation: pour 3.2s ease-out infinite;
   }
 

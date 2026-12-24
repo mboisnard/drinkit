@@ -44,7 +44,7 @@ export default defineNuxtModule({
     const docs = docsOf(JSON.parse(readFileSync(join(build, 'index.json'), 'utf8')));
     const orders = new Map<string, number>();
 
-    write(join(pages, '.navigation.yml'), 'title: Design system\nicon: i-lucide-palette\nstep: 8\ntile: pink\n');
+    write(join(pages, '.navigation.yml'), 'title: Design system\nicon: i-lucide-palette\nstep: 8\ntile: primary\n');
     for (const entry of docs) {
       const segments = entry.title.split('/');
       let folder = pages;
