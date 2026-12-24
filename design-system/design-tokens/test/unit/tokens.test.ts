@@ -13,6 +13,8 @@ const FAMILIES = [
   'agave', 'alcohol-free', 'asian', 'beer', 'cider-perry', 'clear-spirits', 'cocktail', 'cognac-armagnac',
   'liqueur-bitter', 'rose', 'rum', 'sparkling', 'whisky', 'wine',
 ];
+const TOPICS = ['cognac', 'night', 'olive', 'plum', 'rosewood', 'verdigris'];
+const PAGE_BACKGROUNDS = ['ui.bg', 'ui.bg-muted', 'ui.bg-elevated'];
 // Five times the OKLab distance at which two colors start to look different
 const DISTINCT_COLORS = 0.1;
 // A color of the Nuxt UI theme needs each of them
@@ -118,7 +120,7 @@ describe('the themes', () => {
   it('alias a primitive for each color outside the primitives and the data tokens', () => {
     // When
     const raw = Object.entries(builtTokens())
-      .filter(([id, built]) => built.type === 'color' && !/^(?:color|drink|icon)\./.test(id))
+      .filter(([id, built]) => built.type === 'color' && !/^(?:color|drink|icon|topic)\./.test(id))
       .filter(([, built]) => THEMES.some((theme) => !built[theme].aliasOf));
 
     // Then
@@ -287,6 +289,48 @@ describe('the drink families', () => {
 
     // When
     const colorAlone = families.filter(([, built]) => alike && !built.doNotUseFor?.includes('the only cue'));
+
+    // Then
+    expect(colorAlone.map(([id]) => id)).toEqual([]);
+  });
+});
+
+describe('the topics', () => {
+  it('are six hues, each with a soft tile and an ink', () => {
+    // When
+    const topics = Object.keys(builtTokens()).filter((id) => id.startsWith('topic.'));
+
+    // Then
+    expect(topics.toSorted()).toEqual(TOPICS.flatMap((topic) => [`topic.${topic}.ink`, `topic.${topic}.soft`]));
+  });
+
+  it('each have a dark value of their own', () => {
+    // When
+    const lightInDark = Object.entries(builtTokens())
+      .filter(([id, built]) => id.startsWith('topic.') && built.dark.value === built.light.value);
+
+    // Then
+    expect(lightInDark.map(([id]) => id)).toEqual([]);
+  });
+
+  it('keep each ink readable as a text on its soft tile and on the page backgrounds', () => {
+    // Given
+    const tokens = builtTokens();
+
+    // When
+    const unchecked = TOPICS.filter((topic) => {
+      const { contrast, pairWith } = tokens[`topic.${topic}.ink`];
+      return contrast !== 'text' || [`topic.${topic}.soft`, ...PAGE_BACKGROUNDS].some((bg) => !pairWith?.includes(bg));
+    });
+
+    // Then
+    expect(unchecked).toEqual([]);
+  });
+
+  it('ask for their name or icon beside them', () => {
+    // When
+    const colorAlone = Object.entries(builtTokens())
+      .filter(([id, built]) => id.startsWith('topic.') && !built.doNotUseFor?.includes('the only cue'));
 
     // Then
     expect(colorAlone.map(([id]) => id)).toEqual([]);

@@ -1,0 +1,295 @@
+{
+  "$description": "The data tokens of the topics: six muted hues, one per section or topic, declared here with their light values. topics.dark.tokens.json gives their dark values.",
+  "topic": {
+    "$type": "color",
+    "$description": "The hue of a section or a topic: a datum, never a theme.",
+    "rosewood": {
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The tile, the icon and the eyebrow of a section or a topic; later a tag or a collection.",
+          "doNotUseFor": "A button, a link, a body text, a state or a drink family. Nor the only cue of a meaning: its icon and its label go beside it."
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9725,
+            0.902,
+            0.8941
+          ],
+          "hex": "#f8e6e4"
+        },
+        "$description": "Rosewood, the background of the tile",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "none"
+          }
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5137,
+            0.2,
+            0.2275
+          ],
+          "hex": "#83333a"
+        },
+        "$description": "Rosewood, the icon and the eyebrow",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "text",
+            "pairWith": [
+              "topic.rosewood.soft",
+              "ui.bg",
+              "ui.bg-muted",
+              "ui.bg-elevated"
+            ]
+          }
+        }
+      }
+    },
+    "plum": {
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The tile, the icon and the eyebrow of a section or a topic; later a tag or a collection.",
+          "doNotUseFor": "A button, a link, a body text, a state or a drink family. Nor the only cue of a meaning: its icon and its label go beside it."
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9451,
+            0.9059,
+            0.9529
+          ],
+          "hex": "#f1e7f3"
+        },
+        "$description": "Plum, the background of the tile",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "none"
+          }
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3686,
+            0.2039,
+            0.4
+          ],
+          "hex": "#5e3466"
+        },
+        "$description": "Plum, the icon and the eyebrow",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "text",
+            "pairWith": [
+              "topic.plum.soft",
+              "ui.bg",
+              "ui.bg-muted",
+              "ui.bg-elevated"
+            ]
+          }
+        }
+      }
+    },
+    "cognac": {
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The tile, the icon and the eyebrow of a section or a topic; later a tag or a collection.",
+          "doNotUseFor": "A button, a link, a body text, a state or a drink family. Nor the only cue of a meaning: its icon and its label go beside it."
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9843,
+            0.9216,
+            0.851
+          ],
+          "hex": "#fbebd9"
+        },
+        "$description": "Cognac, the background of the tile",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "none"
+          }
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3843,
+            0.2,
+            0.0824
+          ],
+          "hex": "#623315"
+        },
+        "$description": "Cognac, the icon and the eyebrow",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "text",
+            "pairWith": [
+              "topic.cognac.soft",
+              "ui.bg",
+              "ui.bg-muted",
+              "ui.bg-elevated"
+            ]
+          }
+        }
+      }
+    },
+    "olive": {
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The tile, the icon and the eyebrow of a section or a topic; later a tag or a collection.",
+          "doNotUseFor": "A button, a link, a body text, a state or a drink family. Nor the only cue of a meaning: its icon and its label go beside it."
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9255,
+            0.9373,
+            0.851
+          ],
+          "hex": "#ecefd9"
+        },
+        "$description": "Olive, the background of the tile",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "none"
+          }
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2902,
+            0.3294,
+            0.0941
+          ],
+          "hex": "#4a5418"
+        },
+        "$description": "Olive, the icon and the eyebrow",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "text",
+            "pairWith": [
+              "topic.olive.soft",
+              "ui.bg",
+              "ui.bg-muted",
+              "ui.bg-elevated"
+            ]
+          }
+        }
+      }
+    },
+    "night": {
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The tile, the icon and the eyebrow of a section or a topic; later a tag or a collection.",
+          "doNotUseFor": "A button, a link, a body text, a state or a drink family. Nor the only cue of a meaning: its icon and its label go beside it."
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8784,
+            0.9176,
+            0.9686
+          ],
+          "hex": "#e0eaf7"
+        },
+        "$description": "Night, the background of the tile",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "none"
+          }
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1843,
+            0.2667,
+            0.349
+          ],
+          "hex": "#2f4459"
+        },
+        "$description": "Night, the icon and the eyebrow",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "text",
+            "pairWith": [
+              "topic.night.soft",
+              "ui.bg",
+              "ui.bg-muted",
+              "ui.bg-elevated"
+            ]
+          }
+        }
+      }
+    },
+    "verdigris": {
+      "$extensions": {
+        "com.drinkit": {
+          "useFor": "The tile, the icon and the eyebrow of a section or a topic; later a tag or a collection.",
+          "doNotUseFor": "A button, a link, a body text, a state or a drink family. Nor the only cue of a meaning: its icon and its label go beside it."
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8627,
+            0.9373,
+            0.9216
+          ],
+          "hex": "#dcefeb"
+        },
+        "$description": "Verdigris, the background of the tile",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "none"
+          }
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784,
+            0.3373,
+            0.3059
+          ],
+          "hex": "#14564e"
+        },
+        "$description": "Verdigris, the icon and the eyebrow",
+        "$extensions": {
+          "com.drinkit": {
+            "contrast": "text",
+            "pairWith": [
+              "topic.verdigris.soft",
+              "ui.bg",
+              "ui.bg-muted",
+              "ui.bg-elevated"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
