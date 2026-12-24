@@ -12,8 +12,6 @@ catalogMode: strict
 
 # Supply chain: a release waits 7 days before it can be installed, as Renovate waits for its pull requests
 minimumReleaseAge: 10080
-# TEMPORARY: published 2026-12-06 15:11 UTC, removed once 7 days old, on 2026-12-13
-minimumReleaseAgeExclude: ['@storybook-vue/nuxt@11.0.0']
 
 # A dependency runs its install script only when listed true here
 allowBuilds:

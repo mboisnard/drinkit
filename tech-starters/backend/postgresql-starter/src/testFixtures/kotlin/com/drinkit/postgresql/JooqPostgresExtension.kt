@@ -192,11 +192,4 @@ class JooqPostgresExtension :
         System.setProperty("spring.datasource.username", container.username)
         System.setProperty("spring.datasource.password", container.password)
     }
-
-    /*@DynamicPropertySource
-    fun registerPostgresqlProperties(registry: DynamicPropertyRegistry) {
-        registry.add("spring.datasource.url") { containerJdbcUpdatedName() }
-        registry.add("spring.datasource.username") { container.username }
-        registry.add("spring.datasource.password") { container.password }
-    }*/
 }

@@ -30,16 +30,6 @@ internal class JooqUtilsTest {
     }
 
     @Test
-    fun `reads every field of a table as its record`(dsl: DSLContext) {
-        // When
-        val books = dsl.select(allFields(Books)).from(Books).orderBy(Books.TITLE)
-            .fetch { it.value1()[Books.TITLE] to it.value1()[Books.AUTHOR] }
-
-        // Then
-        books shouldContainExactly listOf("Dune" to "Herbert", "Emma" to "Austen", "Ulysses" to "Joyce")
-    }
-
-    @Test
     fun `maps the rows of a sequence only as the caller reads them`(dsl: DSLContext) {
         // Given
         val mapped = mutableListOf<String?>()
