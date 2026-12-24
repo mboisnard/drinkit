@@ -36,7 +36,7 @@
   import { segmentOf, segmentsOf } from '../../config/scales.ts';
   import type { DkScaleProps } from './types.ts';
 
-  const { kind, value, family, size = 'md' } = defineProps<DkScaleProps>();
+  const { kind, value, step, family, size = 'md' } = defineProps<DkScaleProps>();
 
   defineSlots<{
     /** A line under the gauge, such as the source of the value, or that its thresholds are not confirmed */
@@ -45,7 +45,6 @@
 
   const labelId = useId();
   const valueId = useId();
-  // No segment is filled without a value
-  const current = computed(() => (value === undefined ? -1 : segmentOf(kind, value)));
+  const current = computed(() => segmentOf(kind, value, step));
   const fill = computed(() => (family ? 'bg-(--dk-icon-accent)' : 'bg-primary'));
 </script>

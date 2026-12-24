@@ -45,7 +45,7 @@ records why.
   - `@drinkit/design-system/config/vocabulary`: the drink families, the phases of a drinking window and the states of
     a bottle with their color and icon, the bottle formats in litres, the 14 allergens, the reactions, the kinds of
     alert, the three AI mentions and the fields of a bottle;
-  - `@drinkit/design-system/config/scales`: the steps of each scale, such as the dosage of a sparkling wine.
+  - `@drinkit/design-system/config/scales`: the steps of each scale, the mentions of a label or the thresholds of a measure.
     `verified: false` marks thresholds that no source confirms yet, which a component shows only as an indication.
 
   The app names each word through its `useDesignSystemLabels()`, whose keys `drink.*`, `ai.*`, `reaction.*` and
