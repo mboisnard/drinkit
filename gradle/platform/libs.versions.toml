@@ -7,7 +7,6 @@ squawk = "2.75.0"
 
 # BOM Versions
 aws-sdk-dependencies = "2.60.4"
-cucumber-dependencies = "8.1.0"
 opentelemetry-dependencies = "1.69.0"
 opentelemetry-instrumentation-dependencies = "2.34.0-alpha"
 spring-ai-dependencies = "2.1.0"
@@ -42,7 +41,6 @@ webauthn4j = "0.32.1.RELEASE"
 [libraries]
 # BOM Dependencies
 aws-sdk-dependencies-bom = { module = "software.amazon.awssdk:bom", version.ref = "aws-sdk-dependencies" }
-cucumber-dependencies-bom = { module = "io.cucumber:cucumber-bom", version.ref = "cucumber-dependencies" }
 opentelemetry-dependencies-bom = { module = "io.opentelemetry:opentelemetry-bom", version.ref = "opentelemetry-dependencies" }
 opentelemetry-instrumentation-dependencies-bom = { module = "io.opentelemetry.instrumentation:opentelemetry-instrumentation-bom-alpha", version.ref = "opentelemetry-instrumentation-dependencies" }
 spring-ai-dependencies-bom = { module = "org.springframework.ai:spring-ai-bom", version.ref = "spring-ai-dependencies" }

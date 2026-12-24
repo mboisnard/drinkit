@@ -8,10 +8,6 @@ dependencies {
 
     api(libs.approvaltests)
 
-    api("io.cucumber:cucumber-java")
-    api("io.cucumber:cucumber-junit")
-    api("io.cucumber:cucumber-spring")
-
     api(libs.kotest.assertions.core)
     api(libs.kotlin.faker)
     api(libs.rest.assured)
