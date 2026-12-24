@@ -116,6 +116,14 @@
         },
         "$description": "Mineral"
       },
+      "nutty": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6588, 0.502, 0.2902],
+          "hex": "#a8804a"
+        },
+        "$description": "Nutty"
+      },
       "pepper": {
         "$value": {
           "colorSpace": "srgb",
@@ -147,6 +155,14 @@
           "hex": "#bc5a29"
         },
         "$description": "Spices"
+      },
+      "stone-fruit": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9098, 0.5098, 0.2471],
+          "hex": "#e8823f"
+        },
+        "$description": "Stone fruit"
       },
       "toasted": {
         "$value": {
@@ -262,6 +278,14 @@
         },
         "$description": "Fish"
       },
+      "game": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4902, 0.2392, 0.2],
+          "hex": "#7d3d33"
+        },
+        "$description": "Game"
+      },
       "poultry": {
         "$value": {
           "colorSpace": "srgb",
@@ -301,6 +325,14 @@
           "hex": "#499537"
         },
         "$description": "Vegetarian"
+      },
+      "white-meat": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8314, 0.5373, 0.4784],
+          "hex": "#d4897a"
+        },
+        "$description": "White meat"
       }
     },
     "reaction": {

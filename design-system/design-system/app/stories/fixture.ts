@@ -410,7 +410,7 @@ export const aromaGroupOf: Record<string, AromaGroup> = {
   'lingonberry': 'red-fruit',
   'brioche': 'yeast',
   'lemon': 'citrus',
-  'almond': 'dried-fruit',
+  'almond': 'nutty',
   'quince': 'white-fruit',
   'honey': 'caramel-honey',
   'chalk': 'mineral',
@@ -421,7 +421,7 @@ export const aromaGroupOf: Record<string, AromaGroup> = {
   'vanilla': 'vanilla',
   'hops': 'hops',
   'citrus': 'citrus',
-  'peach': 'white-fruit',
+  'peach': 'stone-fruit',
   'garrigue': 'herbaceous',
 };
 

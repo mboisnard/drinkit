@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import tokens from '@drinkit/design-tokens/tokens.json' with { type: 'json' };
-import { drinkFamilies } from '../../app/config/vocabulary.ts';
+import { drinkFamilies, drinkTypes } from '../../app/config/vocabulary.ts';
 import { iconProblems } from './icon-grid.ts';
 
 const ICONS = new URL('../../app/assets/icons/', import.meta.url);
@@ -53,6 +53,18 @@ describe('the drink icons', () => {
 
     // Then
     expect(problems).toEqual([]);
+  });
+
+  it('give each drink type a drawing of its own', () => {
+    // Given
+    const drawings = drinkTypes.map((type) => [type, icons()[type]?.replace(/(?<=id="|url\(#)m-[\w-]+/g, 'm')] as const);
+
+    // When
+    const alike = [...Map.groupBy(drawings, ([, drawing]) => drawing).values()]
+      .filter((group) => group.length > 1).map((group) => group.map(([name]) => name));
+
+    // Then
+    expect(alike).toEqual([]);
   });
 
   it('give each drink family its glass and its tint', () => {
