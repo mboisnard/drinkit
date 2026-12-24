@@ -54,6 +54,10 @@ default and dense on request. A rating always shows out of 5, so that mine and t
 critic's score out of 100 only as a quoted source. The 14 drink families, Rosé among them, are data tokens that color a
 tile, an icon, a map marker or a chart, never a button or a text, so that a color always means a family.
 
+**Topic colors.** Six muted hues, `topic.*` in the data tokens, each with a soft tile and an ink, color a section or a
+topic: its tile, its icon and its eyebrow, as the sections of the documentation site. A topic color never names a drink
+family, a state or an action, and never goes alone: its icon and its label carry the meaning.
+
 **Semantic tokens only in a component.** A component reads the semantic tokens, never a raw color, a ramp shade such as
 `bg-cognac-600`, or a hand-written duration or curve, since the contrast test of the tokens sees only the semantic
 ones. Two lints refuse the rest, with no new dependency: `@drinkit/stylelint-config` in the CSS and the `<style>`
@@ -142,6 +146,8 @@ that its script carries the nonce and raises no CSP violation, in light and in d
 ## Consequences
 
 - The app, the site and the emails read one source of tokens, and a color changes in one file.
+- A reader sees at a glance which section of the site a page belongs to, but a color no longer means a drink family
+  only: its place, a tile with its icon and label, tells the two apart, and rosewood sits close to wine.
 - An agent reads `tokens.json` and the props of a component instead of writing a token name from memory, and asks the
   Nuxt UI MCP server for the rest.
 - The documentation, the accessibility and the upgrades of Nuxt UI reach every primitive as they are, since nothing
@@ -220,6 +226,10 @@ that its script carries the nonce and raises no CSP violation, in light and in d
   world over, not streets, and it took generated tiles, a handler for range requests, a worker loaded through a blob
   for the Cross-Origin-Embedder-Policy and a style rebuilt at each change of theme. It offered the wine regions of
   France as polygons, and a free pan and zoom.
+- **Status colors for the sections.** Rejected because a success green or an error red means a state. It offered no
+  new token.
+- **Topic colors in the documentation site alone, past the lints.** Rejected because the colors would leave the one
+  source and its contrast test. It offered the old hues with no token to keep.
 - **A CSP that never opens, every service served by the app.** Rejected because it rules out a service that only its
   vendor serves, such as a payment form. It offered a policy no feature can loosen.
 

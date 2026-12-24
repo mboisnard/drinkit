@@ -47,7 +47,7 @@ wins over the default of Nuxt UI whatever the order of the imports.
 |---|---|---|
 | Primitives | `primitives.tokens.json`: the `cognac`, `oak`, `night`, `wine` and status ramps, the radii | the semantic tokens only |
 | Semantic | `semantic.tokens.json`, its dark values in `semantic.dark.tokens.json`: `ui.*`, `dk.*`, motion, curves, shadows | the components |
-| Data | `families.tokens.json`, its dark values in `families.dark.tokens.json`: one color per drink family. `icons.tokens.json`, its dark values in `icons.dark.tokens.json`: one tint per aroma, food and reaction icon. The only colors outside the primitives that alias none, since each is a value of its own | a tile, a drink icon, a map marker, a chart; the liquid of a taste icon |
+| Data | `families.tokens.json`, its dark values in `families.dark.tokens.json`: one color per drink family. `icons.tokens.json`, its dark values in `icons.dark.tokens.json`: one tint per aroma, food and reaction icon. `topics.tokens.json`, its dark values in `topics.dark.tokens.json`: a soft and an ink for each of six topic hues. The only colors outside the primitives that alias none, since each is a value of its own | a tile, a drink icon, a map marker, a chart; the liquid of a taste icon; the tile, icon and eyebrow of a section or topic |
 
 ## Conventions
 
@@ -76,7 +76,7 @@ wins over the default of Nuxt UI whatever the order of the imports.
 - **Motion.** The tokens give the durations and the curves. Under `prefers-reduced-motion`, a transition keeps its
   opacity and drops its transform: no token can drop a transform, so the Nuxt layer of the design system applies that
   rule ([#685](https://github.com/mboisnard/drinkit/issues/685)).
-- **Renames.** Renaming or removing a `ui.*`, `dk.*`, `drink.*` or `icon.*` token breaks the apps, the emails and the agents
+- **Renames.** Renaming or removing a `ui.*`, `dk.*`, `drink.*`, `icon.*` or `topic.*` token breaks the apps, the emails and the agents
   that read it. So a token in use is never renamed in one step: it takes `$deprecated` with the token that replaces it
   as an alias, such as `"$deprecated": "Use {ui.text-muted}"`, which the test checks, and leaves once no code reads it.
 
@@ -87,6 +87,10 @@ AA) or `none` for a background or a hairline, and lists in `pairWith` the backgr
 `pnpm --filter @drinkit/design-tokens test` builds the tokens and fails on each pair under its ratio, in light and in
 dark. Terrazzo's own `a11y/min-contrast` rule reads only the default value of a token, so it cannot check the dark
 theme ([terrazzo#785](https://github.com/terrazzoapp/terrazzo/issues/785)).
+
+A topic color names a section or a topic, on its tile (`topic.<hue>.soft`) and on its icon and eyebrow
+(`topic.<hue>.ink`): `rosewood`, `plum`, `cognac`, `olive`, `night` and `verdigris`. It never colors a button, a link,
+a body text, a state or a drink family, and goes with its icon and its label.
 
 A family color is never the only cue of its family, since several look alike to a color blind reader: its name or its
 icon goes beside it, as WCAG 1.4.1 asks.
