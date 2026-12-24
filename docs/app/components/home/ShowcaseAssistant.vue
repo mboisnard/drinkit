@@ -32,7 +32,16 @@
         v-if="done < asked.steps.length"
         class="flex items-center gap-2 text-xs"
       >
-        <HomeCellarLoader class="size-5" />
+        <img
+          :src="`${brand}/loader.svg`"
+          alt="Loading"
+          class="size-5 dark:hidden"
+        >
+        <img
+          :src="`${brand}/loader-dark.svg`"
+          alt="Loading"
+          class="hidden size-5 dark:block"
+        >
         <Transition
           name="step"
           mode="out-in"
@@ -67,9 +76,12 @@
 
 <script setup lang="ts">
   import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
-  import { HomeCellarLoader, UBadge, UButton, UIcon } from '#components';
+  import { UBadge, UButton, UIcon } from '#components';
+  import { useRuntimeConfig } from '#imports';
 
   const props = defineProps<{ autoplay?: boolean }>();
+
+  const brand = `${useRuntimeConfig().app.baseURL}brand`;
 
   const chats = [
     {
