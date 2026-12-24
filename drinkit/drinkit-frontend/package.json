@@ -19,10 +19,12 @@
   "dependencies": {
     "@drinkit/api-client-starter": "workspace:*",
     "@drinkit/design-system": "workspace:*",
+    "@drinkit/design-tokens": "workspace:*",
     "@drinkit/feature-management-starter": "workspace:*",
     "@drinkit/i18n-starter": "workspace:*",
     "@drinkit/nuxt-starter": "workspace:*",
     "@drinkit/observability-starter": "workspace:*",
+    "@drinkit/pwa-starter": "workspace:*",
     "@drinkit/security-starter": "workspace:*",
     "@drinkit/seo-starter": "workspace:*",
     "@drinkit/sse-starter": "workspace:*",

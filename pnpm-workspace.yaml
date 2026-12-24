@@ -59,6 +59,7 @@ catalog:
   '@types/estree': 1.0.11
   '@types/node': 26.6.11
   '@types/topojson-client': 3.1.5
+  '@vite-pwa/nuxt': 2.0.5
   '@vitest/browser-playwright': 5.1.2
   '@vitest/eslint-plugin': 1.6.28
   '@vue/test-utils': 2.6.0

@@ -20,6 +20,10 @@
           variant="ghost"
           :label="t('layout.passkeys')"
         />
+        <InstallButton
+          :way="way"
+          @install="install"
+        />
         <UFormField
           :label="t('layout.language')"
           orientation="horizontal"
@@ -80,8 +84,10 @@
   import { useColorMode } from '#imports';
   import { useTranslate } from '@drinkit/i18n-starter/translate';
   import { withErrorMessage } from '@drinkit/observability-starter/error-message';
+  import { useInstallation } from '@drinkit/pwa-starter/use-installation';
   import { useCurrentUser } from '@drinkit/security-starter/use-current-user';
   import ConfirmButton from '../components/ConfirmButton.vue';
+  import InstallButton from '../components/InstallButton.vue';
   import ProblemAlert from '../components/ProblemAlert.vue';
   import { useAccountDeletion } from '../composables/useAccountDeletion';
   import { useLanguageChoice } from '../composables/useLanguageChoice';
@@ -93,6 +99,7 @@
   const signOut = withErrorMessage(signOutOfBackend, t('layout.signOutFailed'));
   const { pending, problem, languages, choose } = useLanguageChoice();
   const { pending: deleting, problem: deletionProblem, deleteAccount } = useAccountDeletion();
+  const { way, install } = useInstallation();
   const colorMode = useColorMode();
   const colorModes = computed(() => [
     { value: 'system', name: t('layout.colorModeSystem') },

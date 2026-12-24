@@ -1,4 +1,7 @@
 import { defineNuxtConfig } from 'nuxt/config';
+import tokens from '@drinkit/design-tokens/tokens.json' with { type: 'json' };
+
+const background = tokens.tokens['ui.bg'].light.value;
 
 export default defineNuxtConfig({
   extends: [
@@ -10,6 +13,7 @@ export default defineNuxtConfig({
     '@drinkit/utils-starter',
     '@drinkit/sse-starter',
     '@drinkit/seo-starter',
+    '@drinkit/pwa-starter',
     '@drinkit/design-system',
   ],
   // Every component comes from an import: Nuxt reads this setting per layer, so the app sets its own
@@ -52,6 +56,22 @@ export default defineNuxtConfig({
   i18nCatalog: {
     catalog: '../../translations',
     prefixes: ['home', 'signIn', 'registration', 'cellars', 'passkeys', 'layout', 'error', 'drink', 'ai', 'reaction', 'alert', 'scheduledTasks'],
+  },
+  pwa: {
+    manifest: {
+      id: '/',
+      name: 'DrinkIt',
+      short_name: 'DrinkIt',
+      description: 'Manage your wine and spirit cellars: what you hold, where it lies and when to open it.',
+      start_url: '/cellars',
+      theme_color: background,
+      background_color: background,
+      icons: [
+        { src: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/brand/icon-512.png', sizes: '512x512', type: 'image/png' },
+        { src: '/brand/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    },
   },
   schemaOrg: { identity: 'Organization' },
 });

@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook-vue/nuxt';
 import { expect, waitFor } from 'storybook/test';
+import appIcon from '../assets/brand/icon-512.png?url';
+import maskableIcon from '../assets/brand/icon-maskable-512.png?url';
 import loaderDark from '../assets/brand/loader-dark.svg?url';
 import loader from '../assets/brand/loader.svg?url';
 import logoDark from '../assets/brand/logo-dark.svg?url';
@@ -58,6 +60,18 @@ export const Symbol: Story = {
     </div>`,
   }),
   play: eachImageLoads(4),
+};
+
+/** The icon of the installed app, and the one a phone cuts to its own shape: the mark keeps clear of the edges */
+export const AppIcon: Story = {
+  render: () => ({
+    setup: () => ({ appIcon, maskableIcon }),
+    template: `<div class="flex items-center gap-8">
+      <img :src="appIcon" alt="DrinkIt" class="size-24">
+      <img :src="maskableIcon" alt="DrinkIt, cut to a circle" class="size-24 rounded-full">
+    </div>`,
+  }),
+  play: eachImageLoads(2),
 };
 
 /**
