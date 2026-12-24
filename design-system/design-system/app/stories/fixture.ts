@@ -11,6 +11,8 @@ interface Price {
   paidOn: string;
   /** What one bottle is worth today, unknown for a bottle no market quotes */
   quote?: number;
+  /** The reading of the same kind a year before */
+  previousQuote?: number;
   quotedOn?: string;
   source?: string;
 }
@@ -84,7 +86,7 @@ export const pontetCanet = {
   abv: 13.5,
   quantity: 3,
   window: { from: 2026, peakFrom: 2031, peakTo: 2040, to: 2045 },
-  price: { paid: 118, paidOn: '2019-03-14', quote: 214, quotedOn: '2026-11-02', source: 'Wine-Searcher' },
+  price: { paid: 118, paidOn: '2019-03-14', quote: 214, previousQuote: 201, quotedOn: '2026-11-02', source: 'Example Price Index' },
   rating: { mine: 4.5, community: 4.4, reviews: 2310 },
   characteristics: { abv: 13.5 },
   taste: [
@@ -108,7 +110,7 @@ export const jacquesson746 = {
   abv: 12.5,
   quantity: 2,
   window: { from: 2024, peakFrom: 2026, peakTo: 2030, to: 2034 },
-  price: { paid: 62, paidOn: '2024-12-02', quote: 68, quotedOn: '2026-11-02', source: 'Wine-Searcher' },
+  price: { paid: 62, paidOn: '2024-12-02', quote: 68, quotedOn: '2026-11-02', source: 'Example Price Index' },
   rating: { community: 4.3, reviews: 640 },
   characteristics: { abv: 12.5, dosage: 2 },
   taste: [{ axis: 'acidity', bottle: 72, community: { from: 64, to: 78 } }],
@@ -128,7 +130,7 @@ export const huetLeMont = {
   abv: 13,
   quantity: 4,
   window: { from: 2023, peakFrom: 2027, peakTo: 2035, to: 2040 },
-  price: { paid: 34, paidOn: '2021-06-20', quote: 41, quotedOn: '2026-11-02', source: 'Wine-Searcher' },
+  price: { paid: 34, paidOn: '2021-06-20', quote: 41, quotedOn: '2026-11-02', source: 'Example Price Index' },
   rating: { mine: 4, community: 4.2, reviews: 410 },
   characteristics: { abv: 13 },
   taste: [{ axis: 'acidity', bottle: 80 }, { axis: 'sweetness', bottle: 8 }],
@@ -148,7 +150,7 @@ export const rougeardLeBourg = {
   abv: 13,
   quantity: 1,
   window: { from: 2020, peakFrom: 2022, peakTo: 2026, to: 2028 },
-  price: { paid: 190, paidOn: '2017-10-05', quote: 420, quotedOn: '2026-11-02', source: 'Wine-Searcher' },
+  price: { paid: 190, paidOn: '2017-10-05', quote: 420, quotedOn: '2026-11-02', source: 'Example Price Index' },
   rating: { community: 4.6, reviews: 180 },
   characteristics: { abv: 13 },
   taste: [{ axis: 'body', bottle: 70 }, { axis: 'tannin', bottle: 66 }],
@@ -165,7 +167,7 @@ export const lagavulin16 = {
   format: 'bottle',
   abv: 43,
   quantity: 1,
-  price: { paid: 79, paidOn: '2025-02-11', quote: 85, quotedOn: '2026-11-02', source: 'Whisky Auctioneer' },
+  price: { paid: 79, paidOn: '2025-02-11', quote: 85, quotedOn: '2026-11-02', source: 'Example Auction Index' },
   rating: { mine: 4.5, community: 4.5, reviews: 5120 },
   characteristics: { abv: 43, peat: 35 },
   taste: [
@@ -255,7 +257,7 @@ export const tempierRose = {
   abv: 13.5,
   quantity: 3,
   window: { from: 2024, peakFrom: 2025, peakTo: 2027, to: 2029 },
-  price: { paid: 32, paidOn: '2024-06-15', quote: 29, quotedOn: '2026-11-02', source: 'Wine-Searcher' },
+  price: { paid: 32, paidOn: '2024-06-15', quote: 29, previousQuote: 32, quotedOn: '2026-11-02', source: 'Example Price Index' },
   rating: { community: 4.1, reviews: 300 },
   characteristics: { abv: 13.5 },
   taste: [{ axis: 'acidity', bottle: 62 }],

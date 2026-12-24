@@ -14,6 +14,9 @@ const meta = {
         component: `How to serve a bottle, each advice written before it is drawn: its temperature as a range on the
 scale of serving temperatures, its glass and the air it needs.
 
+- **\`family\`** sets the bounds of the scale, 4 to 20 °C, wider for a drink served warm or from the freezer; a range
+  outside them stretches the scale, it is never clamped.
+
 - **\`temperatureText\`** says the range in words: the gauge is an image named by \`label\` and it.
 - **Without \`temperature\`**, the bottle has no advice: no range is drawn, and \`temperatureText\` says so.
 - **Not for** a setting of a cellar, which the user types in.`,
@@ -50,6 +53,21 @@ export const WithoutDecanting: Story = {
     glass: jacquesson746Serving.glass,
     glassLabel: 'Tulip glass',
     decantLabel: undefined,
+  },
+};
+
+/** A sake served warm, atsukan: the scale of its family reaches 55 °C */
+export const WarmSake: Story = {
+  args: {
+    family: 'asian',
+    temperature: { min: 45, max: 50 },
+    temperatureText: '45 to 50 °C',
+    glass: 'sake',
+    glassLabel: 'Ochoko cup',
+    decantLabel: undefined,
+  },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText('55 °C')).toBeVisible();
   },
 };
 
