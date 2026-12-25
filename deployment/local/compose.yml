@@ -62,7 +62,7 @@ services:
         condition: service_completed_successfully
 
   meilisearch:
-    image: getmeili/meilisearch:v1.60.1@sha256:886ac790377daf1aa13a837c59591bd763c3d4917c22e098fa86d684dfdba9e3
+    image: getmeili/meilisearch:v1.60.2@sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64
     ports:
       - "7700:7700"
     volumes:
@@ -80,7 +80,7 @@ services:
       start_interval: 1s
 
   mailpit:
-    image: axllent/mailpit:v1.35.0@sha256:e8e223dffcee725fc0e54371980e4c640a8994bcc38426a381f71988ef0749ec
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
     ports:
       - "1025:1025"
       - "8025:8025"
@@ -102,7 +102,7 @@ services:
       - no-new-privileges:true
 
   flipt:
-    image: flipt/flipt:v2.14.2@sha256:121830e237c3a0d2b875f73905944d6ff301fdd7881c5abdec5f24f5549537e8
+    image: flipt/flipt:v2.14.3@sha256:bb5979c890d57695423d794cf62947173c087408827baf839f3c9ad7804ede56
     ports:
       - "8082:8080"
     volumes:
