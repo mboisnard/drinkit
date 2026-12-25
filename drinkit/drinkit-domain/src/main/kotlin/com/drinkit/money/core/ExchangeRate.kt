@@ -5,6 +5,7 @@ import com.drinkit.kotlin.SAFE_ROUNDING_MODE
 import java.math.BigDecimal
 
 @CoreDomain
+@ConsistentCopyVisibility
 data class ExchangeRate private constructor(val source: Currency, val target: Currency, val value: BigDecimal) {
     init {
         require(value > BigDecimal.ZERO) { "Exchange rate must be positive" }
