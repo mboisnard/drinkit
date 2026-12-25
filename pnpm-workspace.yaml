@@ -19,6 +19,11 @@ allowBuilds:
   esbuild: true
   vue-demi: false # picks Vue 2 or 3, and defaults to Vue 3 without its script
 
+# No dependency links the agent skills it ships into the project's skill folders: the agents of DrinkIt follow the
+# skills of .claude/skills alone
+skills:
+  dirs: []
+
 # A transitive version replaced until its parent ships the fix: remove the line once it does
 overrides:
   '@hey-api/json-schema-ref-parser>js-yaml': 'catalog:' # 1.4.4 pins js-yaml 4.2.0, which has GHSA-2883-xcg3-v3hh
