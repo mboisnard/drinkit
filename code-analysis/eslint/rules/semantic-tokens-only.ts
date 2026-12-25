@@ -10,7 +10,8 @@ const PALETTES = [
 const COLOR_UTILITY = String.raw`(?:bg|text|border(?:-[xytrblse])?|ring(?:-offset)?|outline|fill|stroke|from|via|to`
   + String.raw`|decoration|divide|placeholder|caret|accent|shadow|inset-shadow|inset-ring|drop-shadow|text-shadow)`;
 const PRIMITIVE = new RegExp(String.raw`^${COLOR_UTILITY}-(?:(?:${PALETTES.join('|')})-\d+|white|black)(?:/\S+)?$`);
-const VARIANTS = /^(?:[\w@/-]*(?:\[[^\]]*\]|\([^)]*\))?[\w-]*:)*/;
+// Its letters after a bracket only, such as has-[>code]/item:, or two runs of letters would backtrack polynomially
+const VARIANTS = /^(?:[\w@/-]*(?:(?:\[[^\]]*\]|\([^)]*\))[\w-]*)?:)*/;
 // An arbitrary value, bg-[#fbfaf8], or an arbitrary property, [background:#fbfaf8]
 const ARBITRARY_VALUE = /^(?:[a-z][\w-]*-[[(]|\[)/;
 const RAW_COLOR = new RegExp(String.raw`[[(](?:[\w-]+:)?(?:#[\da-f]{3,8}\b`
