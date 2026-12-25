@@ -21,6 +21,8 @@ included_rules = [
     "prefer-repack",
     "transaction-nesting",
     "ban-uncommitted-transaction",
+    # Dropping a foreign key locks the table it references too, which the statement does not name
+    "dropping-foreign-key-constraint",
 
     # A statement must succeed when its file runs again after a failure halfway
     "prefer-robust-stmts",
