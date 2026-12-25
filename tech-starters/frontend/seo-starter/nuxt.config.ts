@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/**': { robots: false },
   },
-  nitro: linkCheck ? { prerender: { crawlLinks: true, routes: ['/'] }, output: { dir: LINK_CHECK_OUTPUT } } : {},
+  nitro: linkCheck ? { output: { dir: LINK_CHECK_OUTPUT } } : {},
   hooks: {
     // The checker fails on its errors only, while a broken link is a warning: the visitor is redirected to sign in
     close: async ({ options }) => {
@@ -30,6 +30,7 @@ export default defineNuxtConfig({
     },
   },
   linkChecker: { report: { json: true } },
+  prerender: linkCheck ? { crawlLinks: true, routes: ['/'] } : {},
   // The assets of past builds need a store every deployment shares: in node_modules, parallel builds corrupt it
   skewProtection: { bundleAssets: false },
 });

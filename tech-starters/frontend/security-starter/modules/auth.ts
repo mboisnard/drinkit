@@ -41,7 +41,7 @@ export default defineNuxtModule<AuthOptions>({
 
       withoutLanguagePrefix(pages);
       // Nitro answers a route rule that redirects before any page renders, such as the /sitemap.xml of @nuxtjs/sitemap
-      const pagesOfApp = pages.filter((page) => !nuxt.options.routeRules?.[page.path]?.redirect);
+      const pagesOfApp = pages.filter((page) => !nuxt.options.routeRules[page.path]?.redirect);
       pagesWithoutAuth = withoutAuth(pagesOfApp).map((file) => relative(nuxt.options.rootDir, file));
       await updateTemplates({ filter: (template) => template.filename === CHECK });
     });
