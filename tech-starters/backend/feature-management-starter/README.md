@@ -70,7 +70,9 @@ fun subjectAttributes() = SubjectAttributes { user -> mapOf("plan" to plans.of(u
   `ROLE_ADMIN=true`, and the `SubjectAttributes` of the application, or for the visitor, by id alone. Flipt segments
   target these attributes. Outside a request, the call names its `FlagSubject`.
 - **`POST /ofrep/v1/evaluate/flags`** evaluates the keys the client names in its context, `flags` and `experiments`,
-  comma separated, for the subject of the request, with an ETag. It asks for the CSRF token like any POST.
+  comma separated, for the subject of the request, with an ETag. It asks for the CSRF token like any POST. Each
+  key comes with a reason OFREP knows: Flipt's, with `DEFAULT` as `STATIC`, `SPLIT` for a drawn variant, the reason
+  of its gate for an experiment with none, and `UNKNOWN` for any other, an unknown key or a Flipt down included.
 - **`POST /experiments/{key}/exposures`** records the exposure a client reports, when its variant is the one the
   backend assigns.
 - **Switched off**, the starter answers every flag with its default and every experiment with `control`, and still
@@ -115,4 +117,5 @@ experiments.exposuresOf("checkout-test").single().variant shouldBe "B"
 - [OpenFeature Remote Evaluation Protocol](https://openfeature.dev/specification/appendix-c/), OpenFeature:
   Appendix C, and its [OpenAPI](https://github.com/open-feature/protocol/blob/main/service/openapi.yaml) for the bulk
   evaluation
-- [Resolution reason](https://openfeature.dev/specification/types/#resolution-reason), OpenFeature: `SPLIT`
+- [Resolution reason](https://openfeature.dev/specification/types/#resolution-reason), OpenFeature, and the
+  `reason` of `evaluationSuccess` in the OFREP OpenAPI, the five of them OFREP accepts

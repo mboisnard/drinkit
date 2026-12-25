@@ -1,7 +1,6 @@
 package com.drinkit.featuremanagement.infra.flipt
 
 import com.drinkit.featuremanagement.infra.FeatureManagementProperties
-import dev.openfeature.contrib.providers.flipt.FliptProvider
 import dev.openfeature.contrib.providers.flipt.FliptProviderConfig
 import dev.openfeature.sdk.FeatureProvider
 import io.flipt.api.FliptClient
@@ -16,5 +15,5 @@ internal fun fliptProvider(flipt: FeatureManagementProperties.Flipt): FeaturePro
         .namespace(flipt.namespace)
         .build()
 
-    return FliptProvider(config)
+    return OpenFeatureReasonsFliptProvider(config)
 }

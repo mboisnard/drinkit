@@ -6,6 +6,8 @@ import com.drinkit.featuremanagement.InMemoryFeatureFlags
 import io.kotest.inspectors.forAll
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.post
@@ -45,6 +47,52 @@ internal class OfrepApiTest {
         }
 
         flags.subjectsOf("new-checkout") shouldBe listOf(ada)
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        "TARGETING_MATCH, TARGETING_MATCH",
+        "STATIC, STATIC",
+        "DISABLED, DISABLED",
+        "DEFAULT, STATIC",
+        "ERROR, UNKNOWN",
+        "STALE, UNKNOWN",
+        "A_PROVIDER_OWN_REASON, UNKNOWN",
+    )
+    fun `answers a flag with the reason of its evaluation, in the words OFREP knows`(reason: String, ofrep: String) {
+        // Given
+        flags.configure("new-checkout", enabled = true, reason = reason)
+
+        // When
+        val response = evaluate("""{"context": {"flags": "new-checkout"}}""")
+
+        // Then
+        response.andExpect { jsonPath("$.flags[0].reason") { value(ofrep) } }
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        "false, DISABLED, DISABLED",
+        "false, TARGETING_MATCH, TARGETING_MATCH",
+        "true, DEFAULT, STATIC",
+        "false, ERROR, UNKNOWN",
+    )
+    fun `answers an experiment no variant was drawn for with the reason of its gate`(
+        gateOn: Boolean,
+        gateReason: String,
+        ofrep: String,
+    ) {
+        // Given
+        flags.configure("pairing-test", enabled = gateOn, reason = gateReason)
+
+        // When
+        val response = evaluate("""{"context": {"experiments": "pairing-test"}}""")
+
+        // Then
+        response.andExpect {
+            jsonPath("$.flags[0].value") { value("control") }
+            jsonPath("$.flags[0].reason") { value(ofrep) }
+        }
     }
 
     @Test

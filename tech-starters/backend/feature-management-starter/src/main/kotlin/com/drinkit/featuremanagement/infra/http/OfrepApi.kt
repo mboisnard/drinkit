@@ -1,9 +1,11 @@
 package com.drinkit.featuremanagement.infra.http
 
+import com.drinkit.featuremanagement.Assignment
 import com.drinkit.featuremanagement.Experiments
 import com.drinkit.featuremanagement.FeatureFlags
 import com.drinkit.kotlin.sha256
 import com.fasterxml.jackson.annotation.JsonInclude
+import dev.openfeature.sdk.Reason
 import org.springframework.http.CacheControl
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
@@ -33,15 +35,11 @@ internal class OfrepApi(
         val asked = request.body<OfrepRequest>().context
 
         val evaluated = asked.flagKeys.map {
-            OfrepFlag(it, flags.isEnabled(it))
+            val evaluation = flags.evaluate(it)
+            OfrepFlag(it, evaluation.enabled, ofrepReasonOf(evaluation.reason))
         } + asked.experimentKeys.map {
             val assignment = experiments.assign(it)
-            OfrepFlag(
-                it,
-                assignment.variant,
-                if (assignment.inExperiment) "SPLIT" else "DEFAULT",
-                assignment.variant,
-            )
+            OfrepFlag(it, assignment.variant, reasonOf(assignment), assignment.variant)
         }
         val body = jsonMapper.writeValueAsString(OfrepResponse(evaluated))
         val etag = "\"${body.sha256().take(ETAG_HEX_LENGTH)}\""
@@ -53,6 +51,10 @@ internal class OfrepApi(
 
         return if (notModified) response.build() else response.contentType(MediaType.APPLICATION_JSON).body(body)
     }
+
+    // Without a drawn variant, the gate evaluated again says why: switched off, a targeting rule, or an error
+    private fun reasonOf(assignment: Assignment) =
+        if (assignment.inExperiment) Reason.SPLIT else ofrepReasonOf(flags.evaluate(assignment.experiment).reason)
 
     // The variant is assigned again, so that a forged or outdated report counts nothing
     fun reportExposure(request: ServerRequest): ServerResponse {
@@ -80,12 +82,19 @@ internal data class AskedKeys(val flags: String = "", val experiments: String = 
     }
 }
 
+// The five reasons OFREP lists: it has no DEFAULT, the flag's own value, which no rule chose
+private fun ofrepReasonOf(reason: String): Reason = when (val known = Reason.entries.find { it.name == reason }) {
+    Reason.STATIC, Reason.TARGETING_MATCH, Reason.SPLIT, Reason.DISABLED -> known
+    Reason.DEFAULT -> Reason.STATIC
+    Reason.CACHED, Reason.ERROR, Reason.UNKNOWN, null -> Reason.UNKNOWN
+}
+
 private fun keysOf(keys: String) = keys.split(',').mapNotNull { it.trim().takeIf(String::isNotEmpty) }.toSet()
 
 internal data class OfrepResponse(val flags: List<OfrepFlag>)
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-internal data class OfrepFlag(val key: String, val value: Any, val reason: String? = null, val variant: String? = null)
+internal data class OfrepFlag(val key: String, val value: Any, val reason: Reason, val variant: String? = null)
 
 internal data class ExposureReport(val variant: String) {
     init {
