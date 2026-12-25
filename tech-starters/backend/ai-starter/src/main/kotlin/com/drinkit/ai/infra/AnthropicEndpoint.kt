@@ -5,7 +5,6 @@ import org.springframework.ai.anthropic.AnthropicCacheOptions
 import org.springframework.ai.anthropic.AnthropicCacheStrategy
 import org.springframework.ai.anthropic.AnthropicChatModel
 import org.springframework.ai.anthropic.AnthropicChatOptions
-import org.springframework.ai.anthropic.AnthropicSetup
 import org.springframework.ai.chat.model.ChatModel
 import org.springframework.ai.embedding.EmbeddingModel
 
@@ -13,24 +12,22 @@ import org.springframework.ai.embedding.EmbeddingModel
 private val SYSTEM_PROMPT_CACHE = AnthropicCacheOptions.builder().strategy(AnthropicCacheStrategy.SYSTEM_ONLY).build()
 
 internal class AnthropicEndpoint(
-    endpoint: AiProperties.Endpoint,
+    private val endpoint: AiProperties.Endpoint,
     private val observationRegistry: ObservationRegistry,
 ) : ModelEndpoint {
 
-    private val client = AnthropicSetup.setupSyncClient(
-        endpoint.baseUrl, endpoint.apiKey, endpoint.timeout, endpoint.maxRetries, null, null,
-        observationRegistry, null, null, emptyList(),
-    )
-
-    private val clientAsync = AnthropicSetup.setupAsyncClient(
-        endpoint.baseUrl, endpoint.apiKey, endpoint.timeout, endpoint.maxRetries, null, null,
-        observationRegistry, null, null, emptyList(),
-    )
-
+    // The model builds its own HTTP clients from these options, with the observation registry
     override fun chatModel(model: String): ChatModel = AnthropicChatModel.builder()
-        .anthropicClient(client)
-        .anthropicClientAsync(clientAsync)
-        .options(AnthropicChatOptions.builder().model(model).cacheOptions(SYSTEM_PROMPT_CACHE).build())
+        .options(
+            AnthropicChatOptions.builder()
+                .model(model)
+                .baseUrl(endpoint.baseUrl)
+                .apiKey(endpoint.apiKey)
+                .timeout(endpoint.timeout)
+                .maxRetries(endpoint.maxRetries)
+                .cacheOptions(SYSTEM_PROMPT_CACHE)
+                .build(),
+        )
         .observationRegistry(observationRegistry)
         .build()
 
