@@ -21,7 +21,6 @@ import org.springframework.boot.jooq.autoconfigure.ExceptionTranslatorExecuteLis
 import org.testcontainers.lifecycle.Startables
 import org.testcontainers.postgresql.PostgreSQLContainer
 import org.testcontainers.utility.DockerImageName
-import org.testcontainers.utility.TestcontainersConfiguration
 import java.sql.Connection
 import java.sql.DriverManager
 import java.util.Objects
@@ -62,7 +61,6 @@ class JooqPostgresExtension :
         .createMaterializedViewIfNotExists(true)
 
     override fun beforeAll(extensionContext: ExtensionContext) {
-        setReuseGlobalConfiguration()
         disableJooqNotRelevantLogs()
 
         if (!container.isRunning) {
@@ -100,11 +98,6 @@ class JooqPostgresExtension :
             DSLContext::class.java -> dslContext
             else -> Unit
         }
-
-    private fun setReuseGlobalConfiguration() {
-        TestcontainersConfiguration.getInstance()
-            .updateUserConfig("testcontainers.reuse.enable", "true")
-    }
 
     private fun disableJooqNotRelevantLogs() {
         System.setProperty("org.jooq.no-logo", "true")
