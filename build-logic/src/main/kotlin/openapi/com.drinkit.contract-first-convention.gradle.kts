@@ -42,7 +42,7 @@ openApiGenerate {
             "interfaceOnly" to "true", // Generates the mapped interfaces a controller implements, not the controllers
             "skipDefaultInterface" to "true", // An operation left unimplemented fails the compilation, not answers 501
             "useTags" to "true", // Use the defined tags in the yaml file to create interfaces and class names
-            "useSpringBoot3" to "true", // Jakarta annotations in the generated code
+            "useSpringBoot4" to "true", // Jakarta annotations and Jackson 3 (tools.jackson) in the generated code
             "sourceFolder" to "",
             "enumPropertyNaming" to "UPPERCASE",
         ),
