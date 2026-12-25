@@ -3,10 +3,10 @@
 jdk = "25"
 
 # Tool Versions
-squawk = "2.75.0"
+squawk = "2.77.0"
 
 # BOM Versions
-aws-sdk-dependencies = "2.61.3"
+aws-sdk-dependencies = "2.61.7"
 opentelemetry-dependencies = "1.69.1"
 opentelemetry-instrumentation-dependencies = "2.34.0-alpha"
 spring-ai-dependencies = "2.1.1"
@@ -24,7 +24,7 @@ meilisearch = "0.22.2"
 mjml4j = "1.2.2"
 openfeature-sdk = "1.23.0"
 openfeature-flipt-provider = "0.1.4"
-springdoc-openapi = "3.3.0"
+springdoc-openapi = "3.3.1"
 tika = "4.3.0"
 
 # Test Versions
