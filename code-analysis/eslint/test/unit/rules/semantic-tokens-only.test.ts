@@ -27,6 +27,8 @@ ruleTester.run('semantic-tokens-only', semanticTokensOnly, {
     { code: '<template><UButton title="bg-white text-black" /></template>', filename },
     { code: '<template><div style="color: var(--ui-text-muted)" :style="{ width: \'50%\' }" /></template>', filename },
     { code: 'export default { tokens: { muted: "#6d6861" } };', filename: '/design-system/design-tokens/terrazzo.config.ts' },
+    // A long run of dashes once took seconds to strip of its variants, a polynomial backtracking
+    { code: inTemplate('-'.repeat(50_000)), filename },
   ],
   invalid: [
     refused('bg-cognac-600 text-oak-25 border-night-500', 'bg-cognac-600', 'text-oak-25', 'border-night-500'),
