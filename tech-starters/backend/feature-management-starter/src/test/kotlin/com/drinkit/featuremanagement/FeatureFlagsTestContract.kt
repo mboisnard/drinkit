@@ -44,4 +44,25 @@ internal abstract class FeatureFlagsTestContract {
         // Then
         enabled shouldBe true
     }
+
+    @Test
+    fun `gives the value of a flag with the reason its provider resolved it for`() {
+        // Given
+        givenFlag("dark-mode", enabled = true)
+
+        // When
+        val evaluation = featureFlags.evaluate("dark-mode")
+
+        // Then
+        evaluation shouldBe FlagEvaluation(enabled = true, reason = "STATIC")
+    }
+
+    @Test
+    fun `gives the default of a flag it does not know, with the reason of an error`() {
+        // When
+        val evaluation = featureFlags.evaluate("unknown", default = true)
+
+        // Then
+        evaluation shouldBe FlagEvaluation(enabled = true, reason = "ERROR")
+    }
 }

@@ -71,7 +71,7 @@ test('a variant shown to a user in the experiment reports one exposure of that v
 
 test('a user outside the experiment reports no exposure', async () => {
   // Given
-  backend.flags = [{ key: 'checkout-test', value: 'control', variant: 'control', reason: 'DEFAULT' }];
+  backend.flags = [{ key: 'checkout-test', value: 'control', variant: 'control', reason: 'DISABLED' }];
   await useNuxtApp().callHook('drinkit:signed-in');
 
   // When

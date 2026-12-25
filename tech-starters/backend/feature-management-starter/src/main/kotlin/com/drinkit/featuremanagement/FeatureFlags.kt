@@ -14,4 +14,9 @@ interface FeatureFlags {
 
     fun isDisabled(flag: String, subject: FlagSubject, default: Boolean = false): Boolean =
         !isEnabled(flag, subject, default)
+
+    fun evaluate(flag: String, default: Boolean = false): FlagEvaluation
 }
+
+@TechStarterTool
+data class FlagEvaluation(val enabled: Boolean, val reason: String)

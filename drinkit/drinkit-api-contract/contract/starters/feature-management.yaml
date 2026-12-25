@@ -13,7 +13,7 @@ paths:
         Served by the feature management starter, not by a controller, after the bulk evaluation of OFREP 0.4.0, so that
         the OFREP provider of an OpenFeature client reads it. The context names the keys the client asks for, and any
         other field of it is ignored: the backend evaluates for the signed-in user, or for the visitor of the security
-        starter. An experiment the user was drawn into answers the reason SPLIT. It asks for the CSRF token like any POST.
+        starter. Each key comes with the reason of its value. It asks for the CSRF token like any POST.
       security: []
       parameters:
         - name: If-None-Match
@@ -112,6 +112,7 @@ components:
       required:
         - key
         - value
+        - reason
       properties:
         key:
           $ref: '#/components/schemas/FeatureKey'
@@ -119,8 +120,11 @@ components:
           description: A boolean for a flag, the name of a variant for an experiment
         reason:
           type: string
-          maxLength: 32
-          description: For an experiment, SPLIT when the user was drawn into it, which then calls for an exposure
+          enum: [STATIC, TARGETING_MATCH, SPLIT, DISABLED, UNKNOWN]
+          description: >-
+            Why the value is the one given, as OFREP lists it. SPLIT, for an experiment the user was drawn into, then calls
+            for an exposure. An experiment with no drawn variant answers the reason of its gate. UNKNOWN covers a reason
+            OFREP does not list, an unknown key or Flipt down included.
           example: SPLIT
         variant:
           type: string
