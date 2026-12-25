@@ -33,7 +33,7 @@ services:
   # Applies the changelogs of deployment/updater, then its demo data, each time compose starts. Local only: a
   # deployment runs the default changelog, never the demo one, whose admin anyone reading the local emails can sign in as
   updater:
-    image: ghcr.io/mboisnard/drinkit-updater:latest@sha256:ebf5743ed61f6fe8559318e21af8eaaca35087e652e1ac413585d2b1aa610686
+    image: ghcr.io/mboisnard/drinkit-updater:latest@sha256:ecb1670fab3e611c99cdffb11f53d435114ee44a8499353cf3a0b8b6290ac38e
     depends_on:
       postgresql:
         condition: service_healthy
