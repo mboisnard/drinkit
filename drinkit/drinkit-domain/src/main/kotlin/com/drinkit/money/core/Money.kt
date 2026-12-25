@@ -6,6 +6,7 @@ import com.drinkit.kotlin.addUnless
 import java.math.BigDecimal
 
 @CoreDomain
+@ConsistentCopyVisibility
 data class Money private constructor(val amount: BigDecimal, val currency: Currency) {
     companion object {
         // Cents as scale

@@ -9,7 +9,7 @@ import com.drinkit.identifier.IdFactory
 interface CurrentVisitor {
     fun id(): VisitorId
 
-    /** The client's address, read through the proxies that `server.forward-headers-strategy` trusts. */
+    /** The client's address, read through the proxies that `server.request.header.forwarded.strategy` trusts. */
     fun ipAddress(): IpAddress
 }
 

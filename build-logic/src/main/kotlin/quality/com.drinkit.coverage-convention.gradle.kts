@@ -5,7 +5,7 @@ plugins {
 // The root project merges the coverage of every module into one report. Applied to the root before any module is
 // configured, so its `kover` configuration exists when a module adds itself, as detekt's SARIF merge does
 if (project != rootProject) {
-    rootProject.dependencies.add("kover", project)
+    rootProject.dependencies.add("kover", rootProject.dependencies.project(path))
 }
 
 kover {
