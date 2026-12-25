@@ -10,6 +10,9 @@ tasks.withType<Test>().configureEach {
     useJUnitPlatform()
     systemProperty("user.timezone", "UTC")
 
+    // The containers of the test fixtures outlive the run, which Testcontainers allows only with this switch
+    environment("TESTCONTAINERS_REUSE_ENABLE", "true")
+
     // A failure prints its whole message in the console, such as the id and the fix of a broken rule
     testLogging {
         events(TestLogEvent.FAILED)

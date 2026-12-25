@@ -11,7 +11,6 @@ import org.junit.jupiter.api.extension.ParameterContext
 import org.junit.jupiter.api.extension.ParameterResolver
 import org.testcontainers.lifecycle.Startables
 import org.testcontainers.utility.DockerImageName
-import org.testcontainers.utility.TestcontainersConfiguration
 
 // Keep in sync with deployment/local/compose.yml
 private const val MEILISEARCH_IMAGE_NAME = "getmeili/meilisearch:v1.60.2"
@@ -30,8 +29,6 @@ class MeilisearchExtension :
         .withReuse(true)
 
     override fun beforeAll(extensionContext: ExtensionContext) {
-        setReuseGlobalConfiguration()
-
         if (!container.isRunning) {
             Startables.deepStart(container).join()
         }
@@ -51,11 +48,6 @@ class MeilisearchExtension :
             Client::class.java -> client
             else -> MeilisearchServer(container.endpoint, MASTER_KEY)
         }
-
-    private fun setReuseGlobalConfiguration() {
-        TestcontainersConfiguration.getInstance()
-            .updateUserConfig("testcontainers.reuse.enable", "true")
-    }
 
     // The engine lists its indexes a page at a time
     private fun allIndexes(): List<String> = generateSequence(0) { it + INDEXES_PAGE }

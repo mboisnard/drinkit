@@ -9,7 +9,6 @@ import org.junit.jupiter.api.extension.ParameterResolver
 import org.testcontainers.containers.GenericContainer
 import org.testcontainers.lifecycle.Startables
 import org.testcontainers.utility.DockerImageName
-import org.testcontainers.utility.TestcontainersConfiguration
 
 // Not the community module ch.martinelli.oss:testcontainers-mailpit: it brings Jackson 2 and an auto-configuration
 private const val MAILPIT_IMAGE_NAME = "axllent/mailpit:v1.35.1"
@@ -30,8 +29,6 @@ class MailpitExtension :
         .withReuse(true)
 
     override fun beforeAll(extensionContext: ExtensionContext) {
-        setReuseGlobalConfiguration()
-
         if (!container.isRunning) {
             Startables.deepStart(container).join()
         }
@@ -50,9 +47,4 @@ class MailpitExtension :
         parameterContext.parameter.type == Mailpit::class.java
 
     override fun resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext): Any = mailpit
-
-    private fun setReuseGlobalConfiguration() {
-        TestcontainersConfiguration.getInstance()
-            .updateUserConfig("testcontainers.reuse.enable", "true")
-    }
 }
