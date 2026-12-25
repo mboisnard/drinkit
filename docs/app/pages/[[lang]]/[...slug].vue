@@ -153,7 +153,7 @@
   ]);
 
   if (!page.value) {
-    throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true });
+    throw createError({ status: 404, statusText: 'Page not found', fatal: true });
   }
 
   // A page that embeds a wide frame, such as a Storybook page, takes the column of the table of contents

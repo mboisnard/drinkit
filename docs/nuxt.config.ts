@@ -52,7 +52,6 @@ export default defineNuxtConfig({
     // The logo belongs to the design system, which holds each variant of it
     publicAssets: [{ dir: fileURLToPath(new URL('../design-system/design-system/app/assets/brand', import.meta.url)), baseURL: '/brand' }],
     prerender: {
-      crawlLinks: true,
       failOnError: true,
     },
   },
@@ -112,6 +111,9 @@ export default defineNuxtConfig({
   },
   mcp: {
     enabled: false,
+  },
+  prerender: {
+    crawlLinks: true,
   },
   robots: {
     robotsTxt: false,
