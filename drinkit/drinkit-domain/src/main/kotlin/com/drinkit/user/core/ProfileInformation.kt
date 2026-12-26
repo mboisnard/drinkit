@@ -9,14 +9,13 @@ import com.drinkit.kotlin.addUnless
 import com.drinkit.kotlin.containsNoInvisibleCharacter
 import com.drinkit.kotlin.hasLengthBetween
 import com.drinkit.kotlin.isStrictlyBetween
-import java.time.Clock
 import java.time.LocalDate
 
 data class ProfileInformation(val firstName: FirstName, val lastName: LastName, val birthDate: BirthDate?) {
-    fun validate() = buildList {
+    fun validate(today: LocalDate) = buildList {
         addAll(firstName.validate())
         addAll(lastName.validate())
-        birthDate?.let { addAll(birthDate.validate()) }
+        birthDate?.let { addAll(birthDate.validate(today)) }
     }
 }
 
@@ -49,9 +48,9 @@ data class LastName(val value: String) {
 }
 
 data class BirthDate(val value: LocalDate) {
-    fun validate() = buildList {
+    fun validate(today: LocalDate) = buildList {
         addUnless(
-            value.isStrictlyBetween(MIN_BIRTH_DATE, LocalDate.now(Clock.systemUTC())),
+            value.isStrictlyBetween(MIN_BIRTH_DATE, today),
             "Birthdate should be between $MIN_BIRTH_DATE and now",
         )
     }

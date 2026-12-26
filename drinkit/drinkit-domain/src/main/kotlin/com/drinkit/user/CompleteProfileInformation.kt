@@ -94,7 +94,7 @@ internal object ProfileCompletionDecider {
             return AlreadyCompleted
         }
 
-        val validationErrors = command.profileInformation.validate()
+        val validationErrors = command.profileInformation.validate(today = date.toLocalDate())
         if (validationErrors.isNotEmpty()) {
             return ValidationFailed(validationErrors)
         }

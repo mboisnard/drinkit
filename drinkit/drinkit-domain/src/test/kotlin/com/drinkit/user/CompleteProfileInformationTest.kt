@@ -22,6 +22,7 @@ import io.kotest.matchers.types.shouldBeInstanceOf
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import java.time.LocalDate
+import java.time.OffsetDateTime
 
 internal class CompleteProfileInformationTest {
 
@@ -158,6 +159,28 @@ internal class CompleteProfileInformationTest {
             // Then
             decision.shouldBeInstanceOf<ValidationFailed>()
             decision.errors shouldHaveSize 3
+        }
+
+        @Test
+        fun `a birth date is before the day of the decision`() {
+            // Given
+            val userDecision = userFixtures.givenAUserHistory().toUserDecision()
+            val decisionDate = OffsetDateTime.parse("2000-06-15T10:00:00Z")
+            val bornThatDay = CompleteProfileInformationCommand(
+                author = userDecision.id.toConnectedAuthor(),
+                profileInformation = VALID_PROFILE_INFORMATION.copy(birthDate = BirthDate(LocalDate.of(2000, 6, 15))),
+            )
+
+            // When
+            val decision = ProfileCompletionDecider.invoke(
+                decision = userDecision,
+                command = bornThatDay,
+                date = decisionDate,
+            )
+
+            // Then
+            decision.shouldBeInstanceOf<ValidationFailed>()
+            decision.errors shouldHaveSize 1
         }
     }
 }

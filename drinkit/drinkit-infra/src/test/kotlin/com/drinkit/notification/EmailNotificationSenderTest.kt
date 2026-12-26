@@ -1,11 +1,14 @@
 package com.drinkit.notification
 
 import com.drinkit.i18n.catalogTranslations
+import com.drinkit.mail.Recipients
 import com.drinkit.mail.SpyEmailSender
 import com.drinkit.mail.mjmlEmailTemplates
 import com.drinkit.notification.core.Notification
 import com.drinkit.notification.core.NotificationContent
 import com.drinkit.notification.core.Recipient
+import com.drinkit.notification.spi.NotificationSender
+import com.drinkit.notification.spi.NotificationSenderTestContract
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
@@ -14,7 +17,7 @@ import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
 import java.util.Locale
 
-internal class EmailNotificationSenderTest {
+internal class EmailNotificationSenderTest : NotificationSenderTestContract() {
 
     private val emailSender = SpyEmailSender()
     private val notifications = EmailNotificationSender(
@@ -22,6 +25,12 @@ internal class EmailNotificationSenderTest {
         catalogTranslations(prefixes = setOf("mail")),
         mjmlEmailTemplates(),
     )
+
+    override fun fetchNotificationSender(): NotificationSender = notifications
+
+    override fun codeSentTo(recipient: Recipient) = emailSender.findLastSentEmail()
+        ?.takeIf { Recipients.Recipient(recipient.value) in it.recipients.values }
+        ?.let { email -> Regex("\\d{6}").find(email.content.text)?.value }
 
     @ParameterizedTest
     @CsvSource(

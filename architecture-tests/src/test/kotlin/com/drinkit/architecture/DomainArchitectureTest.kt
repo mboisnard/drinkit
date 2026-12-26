@@ -149,9 +149,6 @@ internal class DomainArchitectureTest {
             description = "Tests control time and randomness only when they are injected, and every identifier " +
                 "has one format: call now(clock) and the create() of an identifier class, never Clock.system*(), " +
                 "now(), currentTimeMillis(), UUID.randomUUID(), a Uuid generator or Random"
-            suppress {
-                file("*/com/drinkit/user/core/ProfileInformation.kt", FOLLOW_UP)
-            }
             files {
                 that().inModules(DOMAINS)
                 should().notCall("java.util.UUID.randomUUID")
