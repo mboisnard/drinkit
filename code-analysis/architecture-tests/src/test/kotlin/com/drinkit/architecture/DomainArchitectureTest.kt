@@ -92,14 +92,12 @@ internal class DomainArchitectureTest {
         rule("domain.core-depends-on-core-only") {
             description = "Entities and values never use a use case, a command, a decider or a port: move the " +
                 "dependency into the use case, or the type into core"
-            classes {
-                that().inModule(DOMAINS)
-                that().areTopLevel()
-                that().satisfy { it.role() == Role.CORE }
-                should().satisfy { cls, violations ->
-                    cls.referencedDomainClasses()
-                        .filter { it.role() == Role.USE_CASES || it.role() == Role.SPI }
-                        .forEach { violations += "${cls.fqName} uses ${it.fqName}" }
+            files {
+                that().inModules(DOMAINS)
+                that().satisfy { roleOf(it.declaration.packageName) == Role.CORE }
+                should().satisfy { file, violations ->
+                    file.declaration.usedDomainClasses(Role.USE_CASES, Role.SPI)
+                        .forEach { violations += "${file.declaration.name} uses $it" }
                 }
             }
         }.check()
@@ -110,14 +108,12 @@ internal class DomainArchitectureTest {
         rule("domain.spi-depends-on-core-only") {
             description = "A port speaks the core and common types, never those of the use cases that call it: move " +
                 "the type it needs into core"
-            classes {
-                that().inModule(DOMAINS)
-                that().areTopLevel()
-                that().satisfy { it.role() == Role.SPI }
-                should().satisfy { port, violations ->
-                    port.referencedDomainClasses()
-                        .filter { it.role() == Role.USE_CASES }
-                        .forEach { violations += "${port.fqName} uses ${it.fqName}" }
+            files {
+                that().inModules(DOMAINS)
+                that().satisfy { roleOf(it.declaration.packageName) == Role.SPI }
+                should().satisfy { file, violations ->
+                    file.declaration.usedDomainClasses(Role.USE_CASES)
+                        .forEach { violations += "${file.declaration.name} uses $it" }
                 }
             }
         }.check()
@@ -148,7 +144,7 @@ internal class DomainArchitectureTest {
         rule("domain.time-and-ids-from-providers") {
             description = "Tests control time and randomness only when they are injected, and every identifier " +
                 "has one format: call now(clock) and the create() of an identifier class, never Clock.system*(), " +
-                "now(), currentTimeMillis(), UUID.randomUUID(), a Uuid generator or Random"
+                "Clock.System, now(), currentTimeMillis(), UUID.randomUUID(), a Uuid generator or Random"
             files {
                 that().inModules(DOMAINS)
                 should().notCall("java.util.UUID.randomUUID")
@@ -163,6 +159,11 @@ internal class DomainArchitectureTest {
                     file.declaration.usages
                         .filter { it.callsNowWithoutClock() }
                         .forEach { violations += "${file.declaration.name} calls ${it.rawExpression}() with no clock" }
+                }
+                andShould().satisfy { file, violations ->
+                    file.declaration.usages
+                        .filter { it.readsTheSystemClock() }
+                        .forEach { violations += "${file.declaration.name}:${it.line} uses Clock.System" }
                 }
                 andShould().satisfy { file, violations ->
                     file.declaration.usages
