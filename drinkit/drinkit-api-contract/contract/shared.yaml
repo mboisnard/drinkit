@@ -19,7 +19,8 @@ components:
     BadRequest:
       description: |
         The request breaks the contract or a rule of the operation. The body is a problem detail of RFC 9457, as
-        application/problem+json, with the traceId of the request.
+        application/problem+json, with the traceId of the request, and the field and detail of each refused field in
+        errors.
 
     NotFound:
       description: |

@@ -186,7 +186,10 @@ internal class SignInCodeTest(
         }
 
         // Then
-        request.andExpect { status { isBadRequest() } }
+        request.andExpect {
+            status { isBadRequest() }
+            jsonPath("$.errors[0].field") { value("email") }
+        }
     }
 
     @Test

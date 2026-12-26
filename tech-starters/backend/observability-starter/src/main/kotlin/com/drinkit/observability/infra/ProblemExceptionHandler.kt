@@ -9,10 +9,12 @@ import org.springframework.http.ProblemDetail
 import org.springframework.http.ResponseEntity
 import org.springframework.http.converter.HttpMessageNotReadableException
 import org.springframework.web.ErrorResponseException
+import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ControllerAdvice
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.context.request.WebRequest
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler
+import tools.jackson.databind.DatabindException
 
 /**
  * Answers every error of Spring MVC with a problem detail carrying the traceId of the request, and an unexpected
@@ -43,6 +45,17 @@ internal abstract class ProblemExceptionHandler : ResponseEntityExceptionHandler
         return problem(ex, HttpStatus.INTERNAL_SERVER_ERROR, request)
     }
 
+    override fun handleMethodArgumentNotValid(
+        ex: MethodArgumentNotValidException,
+        headers: HttpHeaders,
+        status: HttpStatusCode,
+        request: WebRequest,
+    ): ResponseEntity<Any>? {
+        ex.body.setProperty("errors", ex.bindingResult.fieldErrors.map { RefusedField(it.field, it.defaultMessage) })
+
+        return super.handleMethodArgumentNotValid(ex, headers, status, request)
+    }
+
     override fun handleHttpMessageNotReadable(
         ex: HttpMessageNotReadableException,
         headers: HttpHeaders,
@@ -53,7 +66,10 @@ internal abstract class ProblemExceptionHandler : ResponseEntityExceptionHandler
         val refusal = ex.mostSpecificCause as? ErrorResponseException
         if (refusal != null) return handleErrorResponseException(refusal, headers, refusal.statusCode, request)
 
-        return super.handleHttpMessageNotReadable(ex, headers, status, request)
+        val problem = ProblemDetail.forStatusAndDetail(status, "Failed to read request")
+        RefusedField.of(ex)?.let { problem.setProperty("errors", listOf(it)) }
+
+        return handleExceptionInternal(ex, problem, headers, status, request)
     }
 
     // The body is final here, including the problem Spring builds from an ErrorResponse
@@ -71,4 +87,17 @@ internal abstract class ProblemExceptionHandler : ResponseEntityExceptionHandler
 
     private fun problem(ex: Exception, status: HttpStatus, request: WebRequest) =
         handleExceptionInternal(ex, ProblemDetail.forStatus(status), HttpHeaders(), status, request)
+}
+
+/** A field of a request body the contract refuses, never with the value sent. */
+private data class RefusedField(val field: String, val detail: String?) {
+
+    companion object {
+
+        fun of(unreadable: HttpMessageNotReadableException): RefusedField? =
+            (unreadable.cause as? DatabindException)?.path
+                ?.takeIf { it.isNotEmpty() }
+                ?.joinToString(".") { it.propertyName ?: "${it.index}" }
+                ?.let { RefusedField(it, "is missing or invalid") }
+    }
 }
