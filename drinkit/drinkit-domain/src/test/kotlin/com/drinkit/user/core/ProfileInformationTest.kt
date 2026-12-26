@@ -18,7 +18,7 @@ internal class ProfileInformationTest {
         )
 
         // When
-        val errors = profile.validate()
+        val errors = profile.validate(today = LocalDate.of(2026, 12, 24))
 
         // Then
         errors shouldHaveSize 5

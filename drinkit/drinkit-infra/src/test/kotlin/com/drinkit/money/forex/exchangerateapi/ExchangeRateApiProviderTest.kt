@@ -2,15 +2,20 @@ package com.drinkit.money.forex.exchangerateapi
 
 import com.drinkit.money.core.Currency
 import com.drinkit.money.core.ExchangeRate
+import com.drinkit.money.forex.spi.ExchangeRateProvider
+import com.drinkit.money.forex.spi.ExchangeRateProviderTestContract
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 import java.math.BigDecimal
 
-internal class ExchangeRateApiProviderTest {
+internal class ExchangeRateApiProviderTest : ExchangeRateProviderTestContract() {
 
     private val client = FakeExchangeRateApiClient(validApiKey = "api-key")
+
+    override fun fetchProvider(): ExchangeRateProvider =
+        ExchangeRateApiProvider(ExchangeRateApiProperties(apiKey = "api-key"), client)
 
     @Test
     fun `fetches the rates with the configured API key`() {

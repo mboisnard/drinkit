@@ -24,7 +24,7 @@ class FakeExchangeRateProvider(
             error("Provider failed")
         }
 
-        return ratesToReturn
+        return ratesToReturn.filter { it.source in baseCurrencies }
     }
 
     override fun isAvailable(): Boolean = isAvailable

@@ -56,12 +56,6 @@ internal class TestConventionsArchitectureTest {
         rule("tests.port-has-test-contract") {
             description = "A port's behavior is written once, in an abstract <Port>TestContract of the domain test " +
                 "fixtures: write it, and extend it from the in-memory double's test and the adapter's test"
-            suppress {
-                classFqName("com.drinkit.notification.spi.NotificationSender", FOLLOW_UP)
-                classFqName("com.drinkit.money.forex.spi.ExchangeRateProvider", FOLLOW_UP)
-                classFqName("com.drinkit.cellar.spi.Cellars", FOLLOW_UP)
-                classFqName("com.drinkit.bottle.spi.Bottles", FOLLOW_UP)
-            }
             val doubleTests = classesOf(DOMAINS, SourceSets.tests())
             val adapterTests = classesOf(INFRAS, SourceSets.tests())
             classes {
