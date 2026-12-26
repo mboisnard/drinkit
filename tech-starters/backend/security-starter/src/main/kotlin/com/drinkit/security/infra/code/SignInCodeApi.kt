@@ -45,7 +45,9 @@ internal class SignInCodeApi(
 
         limits.requestFrom(visitor.ipAddress()).orThrow()
         val login = servletRequest.readSignInBody(jsonMapper)?.login(maxEmailLength)
-            ?: throw ErrorResponseException(HttpStatus.BAD_REQUEST)
+            ?: throw ErrorResponseException(HttpStatus.BAD_REQUEST).apply {
+                body.setProperty("errors", listOf(mapOf("field" to "email", "detail" to "is missing or invalid")))
+            }
         limits.requestFor(login).orThrow()
 
         issuer.issue(login)

@@ -14,5 +14,7 @@ dependencies {
 
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc")
     testImplementation("org.springframework.boot:spring-boot-webmvc-test")
+    testImplementation("org.springframework.boot:spring-boot-validation")
+    testImplementation("tools.jackson.module:jackson-module-kotlin")
     testImplementation("io.opentelemetry:opentelemetry-sdk-testing")
 }

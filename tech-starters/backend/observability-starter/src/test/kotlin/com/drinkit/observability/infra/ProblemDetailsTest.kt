@@ -6,7 +6,11 @@ import io.kotest.matchers.string.shouldNotContain
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
+import jakarta.validation.Valid
+import jakarta.validation.constraints.Size
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration
 import org.springframework.boot.test.context.SpringBootTest
@@ -22,8 +26,11 @@ import org.springframework.test.context.TestConstructor
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.ResultActionsDsl
 import org.springframework.test.web.servlet.get
+import org.springframework.test.web.servlet.post
 import org.springframework.web.ErrorResponseException
 import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.filter.OncePerRequestFilter
 import org.springframework.web.servlet.HandlerExceptionResolver
@@ -87,6 +94,30 @@ internal class ProblemDetailsTest(private val mockMvc: MockMvc) {
         response.andReturn().response.contentAsString shouldNotContain SECRET
     }
 
+    @ParameterizedTest
+    @CsvSource(
+        quoteCharacter = '`',
+        value = [
+            """`{"name": "ok", "origin": {"city": "$SUBMITTED"}}`, origin.city, size must be between 1 and 5""",
+            """`{"origin": {"city": "Paris"}}`, name, is missing or invalid""",
+        ],
+    )
+    fun `names the field of a refused body, never its value`(body: String, field: String, detail: String) {
+        // When
+        val response = mockMvc.post("/bottles") {
+            contentType = MediaType.APPLICATION_JSON
+            content = body
+        }
+
+        // Then
+        response.andExpect {
+            status { isBadRequest() }
+            jsonPath("$.errors[0].field") { value(field) }
+            jsonPath("$.errors[0].detail") { value(detail) }
+        }
+        response.andReturn().response.contentAsString shouldNotContain SUBMITTED
+    }
+
     private fun traceIdOf(response: ResultActionsDsl): String =
         JsonPath.read(response.andReturn().response.contentAsString, "$.traceId")
 
@@ -107,9 +138,23 @@ internal class ProblemDetailsTest(private val mockMvc: MockMvc) {
         @GetMapping("/refused")
         fun refused(): String = throw ErrorResponseException(HttpStatus.CONFLICT)
 
+        @PostMapping("/bottles")
+        fun add(
+            @Valid @RequestBody bottle: Bottle,
+        ) = bottle.name
+
         @GetMapping("/failing")
         fun failing(): String = error(SECRET)
     }
+
+    data class Bottle(
+        val name: String,
+        @field:Valid val origin: Origin,
+    )
+
+    data class Origin(
+        @field:Size(min = 1, max = 5) val city: String?,
+    )
 
     class RefusingFilter(private val resolver: HandlerExceptionResolver) : OncePerRequestFilter() {
 
@@ -131,6 +176,7 @@ internal class ProblemDetailsTest(private val mockMvc: MockMvc) {
 
     private companion object {
         val TRACE_ID_FORMAT = Regex("[0-9a-f]{32}")
+        const val SUBMITTED = "submitted-value"
         const val SECRET = "connection string with a password"
     }
 }
