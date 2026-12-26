@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.HttpStatusCode
 import org.springframework.http.ProblemDetail
 import org.springframework.http.ResponseEntity
+import org.springframework.http.converter.HttpMessageNotReadableException
+import org.springframework.web.ErrorResponseException
 import org.springframework.web.bind.annotation.ControllerAdvice
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.context.request.WebRequest
@@ -39,6 +41,19 @@ internal abstract class ProblemExceptionHandler : ResponseEntityExceptionHandler
         logger.error(ex) { "Unexpected failure" }
 
         return problem(ex, HttpStatus.INTERNAL_SERVER_ERROR, request)
+    }
+
+    override fun handleHttpMessageNotReadable(
+        ex: HttpMessageNotReadableException,
+        headers: HttpHeaders,
+        status: HttpStatusCode,
+        request: WebRequest,
+    ): ResponseEntity<Any>? {
+        // Such as the 413 of a body whose size is known only once it is read
+        val refusal = ex.mostSpecificCause as? ErrorResponseException
+        if (refusal != null) return handleErrorResponseException(refusal, headers, refusal.statusCode, request)
+
+        return super.handleHttpMessageNotReadable(ex, headers, status, request)
     }
 
     // The body is final here, including the problem Spring builds from an ErrorResponse

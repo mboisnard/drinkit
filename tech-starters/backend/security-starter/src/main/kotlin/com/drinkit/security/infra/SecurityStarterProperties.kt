@@ -1,6 +1,7 @@
 package com.drinkit.security.infra
 
 import org.springframework.boot.context.properties.ConfigurationProperties
+import org.springframework.util.unit.DataSize
 import java.time.Duration
 
 private const val IDLE_MINUTES = 30L
@@ -11,6 +12,7 @@ private const val CODE_ATTEMPTS = 3
 private const val CODE_ATTEMPTS_HOURS = 1L
 private const val EMAIL_MAX_LENGTH = 320
 private const val VISITOR_DAYS = 30L
+private const val BODY_KILOBYTES = 64L
 
 /**
  * OWASP: ASVS 5.0 V3.3, V7.3.1, V7.3.2, Session Management Cheat Sheet (cookie attributes, timeouts). W3C WebAuthn
@@ -19,6 +21,7 @@ private const val VISITOR_DAYS = 30L
 @ConfigurationProperties(prefix = "starters.security")
 internal data class SecurityStarterProperties(
     val enabled: Boolean = true,
+    val maxBodySize: DataSize = DataSize.ofKilobytes(BODY_KILOBYTES),
     val session: Session = Session(),
     val rememberMe: RememberMe = RememberMe(),
     val code: Code = Code(),
