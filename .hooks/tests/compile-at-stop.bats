@@ -31,6 +31,13 @@ if [ -f "$work/rule-broken" ]; then
     echo "FAILURE: Build failed with an exception."
     exit 1
 fi
+if [ -f "$work/rule-empty" ]; then
+    echo "InfraArchitectureTest > a jOOQ adapter is a jOOQ repository() FAILED"
+    echo "    java.lang.AssertionError: No classes matched the filter criteria in 'that()'. If this is expected, use '.allowEmpty()'"
+    seq 40
+    echo "FAILURE: Build failed with an exception."
+    exit 1
+fi
 if [ -f "$work/kotlin-broken" ]; then
     echo "e: file://\$PWD/src/Cellar.kt:1:7 Unresolved reference 'Bottle'."
     exit 1
@@ -180,6 +187,16 @@ every_typecheck="pnpm admin run --silent typecheck,pnpm front run --silent typec
     assert_output --partial "Rule: starters.no-stereotype"
     assert_output --partial "declare the bean there"
     assert_output --partial "Message: com.drinkit.retryable.RetryProbe is a @Component"
+}
+
+@test "an architecture rule that selects nothing is shown to Claude by the name of its test" {
+    touch "$work/rule-empty"
+    architecture_tests
+    cellar label
+    turn_ends
+    assert_output --partial "An architecture rule is broken"
+    assert_output --partial "a jOOQ adapter is a jOOQ repository"
+    assert_output --partial "No classes matched the filter criteria"
 }
 
 @test "the same state is not checked twice, so it cannot loop" {

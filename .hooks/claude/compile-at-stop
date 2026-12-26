@@ -48,8 +48,10 @@ compile_kotlin() {
     output=$(cd "$root" && ./gradlew "$@" --console=plain 2>&1) && return
     found=$(printf '%s\n' "$output" | grep '^e: ' | head -n 30)
     [ -n "$found" ] && printf 'The Kotlin code no longer compiles:\n%s\n' "$found" && return
-    # A broken rule prints its id, then its reason and fix on the next line, then each violation
-    found=$(printf '%s\n' "$output" | awk '/ Rule: /{print; getline; print; next} /Message: |File: /' |
+    # A broken rule prints its id, then its reason and fix on the next line, then each violation. One that selects
+    # nothing prints no id: the line before names its test
+    found=$(printf '%s\n' "$output" | awk '/ Rule: /{print; getline; print; next} /Message: |File: /
+        /allowEmpty/{print test; print} {test = $0}' |
         sed 's/^ *//; s/^java.lang.AssertionError: //' | head -n 30)
     [ -n "$found" ] && printf 'An architecture rule is broken:\n%s\n' "$found" && return
     printf 'The Kotlin build fails:\n%s\n' "$(printf '%s\n' "$output" | tail -n 30)"
