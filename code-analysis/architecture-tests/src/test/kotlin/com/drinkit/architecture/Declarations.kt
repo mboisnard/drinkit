@@ -2,6 +2,7 @@ package com.drinkit.architecture
 
 import io.github.baole.konture.AnnotationDeclaration
 import io.github.baole.konture.ClassDeclaration
+import io.github.baole.konture.FileDeclaration
 import io.github.baole.konture.FunctionDeclaration
 import io.github.baole.konture.Konture
 import io.github.baole.konture.SourceSetSelector
@@ -13,7 +14,7 @@ import io.github.baole.konture.isEnclosedInClass
 import io.github.baole.konture.scope
 import java.io.File
 
-// Every helper the rules share. A comment starting "Konture lacks" names a gap of Konture 1.0.2 the helper works
+// Every helper the rules share. A comment starting "Konture lacks" names a gap of Konture 1.0.4 the helper works
 // around; the other helpers hold a DrinkIt convention, which no library can know.
 
 private val modules = Konture.projectGraph.getAllModules()
@@ -110,10 +111,21 @@ internal val applicationSchemas: Set<String> by lazy {
 // Konture lacks a link from a class to its module
 internal fun ClassDeclaration.module() = moduleOfFile.getValue(filePath)
 
-// Konture lacks the usages of one class: they hang off its file, imports included, which belong to no class
-internal fun ClassDeclaration.usages(): List<SourceUsage> = file().usages
-    .filter { it.isEnclosedInClass(fqName) }
-    .filter { it.enclosingClass != null || it.enclosingFunction != null || it.enclosingProperty != null }
+// Konture lacks the usages of one class: they hang off its file, and isEnclosedInClass gives the imports and the
+// top-level code of the file to each of its classes
+internal fun ClassDeclaration.usages(): List<SourceUsage> {
+    val file = file()
+
+    return file.usages
+        .filter { it.isEnclosedInClass(fqName) }
+        .filter { it.enclosingClass != null || file.isInAnonymousObject(it) }
+}
+
+// Konture lacks the enclosing class of an anonymous object: like top-level code, its usages have none
+private fun FileDeclaration.isInAnonymousObject(usage: SourceUsage) =
+    (usage.enclosingFunction != null || usage.enclosingProperty != null) &&
+        topLevelFunctions.none { usage.sourceStartOffset in it.sourceStartOffset..it.sourceEndOffset } &&
+        topLevelProperties.none { it.name == usage.enclosingProperty }
 
 // Konture lacks full names in referencedTypes, which mixes them with simple ones: its class references have them
 internal fun ClassDeclaration.referencedTypeNames(): Set<String> =
@@ -127,7 +139,12 @@ internal fun ClassDeclaration.extends(other: ClassDeclaration) =
 // Konture lacks the arguments of a call: it records now() and now(clock) as the same call, so the text tells them apart
 internal fun SourceUsage.callsNowWithoutClock() =
     kind == UsageKind.CALL && targetFqName.matches(Regex("""java\.time\.\w+\.now""")) &&
-        File(filePath).readText().substring(sourceStartOffset, sourceEndOffset) == "now()"
+        text() == "now()"
+
+// Konture lacks the object read through its outer class: Clock.System is recorded as Clock, so the text tells it apart
+internal fun SourceUsage.readsTheSystemClock() = targetFqName == "kotlin.time.Clock" && text().endsWith(".System")
+
+private fun SourceUsage.text() = File(filePath).readText().substring(sourceStartOffset, sourceEndOffset)
 
 internal fun SourceUsage.drawsAUuid() =
     kind == UsageKind.CALL && targetFqName.matches(Regex("""kotlin\.uuid\.Uuid\.(Companion\.)?(random|generateV\w+)"""))
@@ -141,7 +158,7 @@ internal fun ClassDeclaration.isHttpClient() =
 // at its root, the entities and values in core, the ports in spi. What the contexts share sits in common
 internal enum class Role { USE_CASES, CORE, SPI, COMMON }
 
-internal fun ClassDeclaration.role() = when {
+internal fun roleOf(packageName: String) = when {
     contextOf(packageName).endsWith(".common") -> Role.COMMON
     ".core." in "$packageName." -> Role.CORE
     ".spi." in "$packageName." -> Role.SPI
@@ -150,9 +167,14 @@ internal fun ClassDeclaration.role() = when {
 
 private val domainClasses: Map<String, ClassDeclaration> by lazy { classesOf(DOMAINS).associateBy { it.fqName } }
 
-// The classes of the domain that a class uses: the other names are libraries and starters
-internal fun ClassDeclaration.referencedDomainClasses(): List<ClassDeclaration> =
-    referencedTypeNames().mapNotNull { domainClasses[it] }
+// The classes of the domain with one of these roles that a file uses, top-level code included. Konture lacks the full
+// name of a nested class written through its outer one, CreateCellar.Result: the import or the package gives it
+internal fun FileDeclaration.usedDomainClasses(vararg roles: Role): Set<String> =
+    (imports + usages.map { it.targetFqName }).asSequence()
+        .mapNotNull { domainClasses[it] ?: domainClasses["$packageName.$it"] }
+        .filter { roleOf(it.packageName) in roles }
+        .map { it.fqName }
+        .toSet()
 
 // A port is an interface of the domain in a spi package, or one infra implements; an adapter is a class of infra that
 // implements a port. codebase.package-has-one-owner keeps two applications from sharing a full name

@@ -22,26 +22,25 @@ internal class InfraArchitectureTest {
         rule("infra.uses-domain-through-core-and-spi") {
             description = "The domain drives the adapters, never the reverse: an adapter uses only core, spi and " +
                 "common types. Move the call into the use case, or the type into core"
-            classes {
-                that().inModule(INFRAS)
-                that().areTopLevel()
-                should().satisfy { adapter, violations ->
-                    adapter.referencedDomainClasses()
-                        .filter { it.role() == Role.USE_CASES }
-                        .forEach { violations += "${adapter.fqName} uses ${it.fqName}" }
+            files {
+                that().inModules(INFRAS)
+                should().satisfy { file, violations ->
+                    file.declaration.usedDomainClasses(Role.USE_CASES)
+                        .forEach { violations += "${file.declaration.name} uses $it" }
                 }
             }
         }.check()
     }
 
     @Test
-    fun `every class of infra is internal`() {
+    fun `every class of infra is internal or private`() {
         rule("infra.classes-are-internal") {
-            description = "Infra is reached through the ports only: make the class internal"
+            description = "Infra is reached through the ports only: make the class internal, or private to its file"
             classes {
                 that().inModule(INFRAS)
                 that().areTopLevel()
                 should().beInternal()
+                orShould().bePrivate()
             }
         }.check()
     }
