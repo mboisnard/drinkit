@@ -19,10 +19,18 @@ data class CreateCellarCommand(val name: CellarName, val location: CityLocation,
 @Service
 @Usecase
 class CreateCellar(private val cellars: Cellars) {
+    sealed interface Result {
+        data class CellarCreated(val cellarId: CellarId) : Result
+        object InvalidCellar : Result
+    }
+
     private val logger = KotlinLogging.logger { }
 
     @Transactional
-    fun invoke(command: CreateCellarCommand): CellarId? {
+    fun invoke(command: CreateCellarCommand): Result {
+        val validationErrors = command.name.validate() + command.location.validate()
+        if (validationErrors.isNotEmpty()) return Result.InvalidCellar
+
         val cellarId = CellarId.create()
         logger.debug { "Creating cellar with id $cellarId from command $command" }
 
@@ -36,6 +44,6 @@ class CreateCellar(private val cellars: Cellars) {
             )
         }
 
-        return cellars.create(cellar)
+        return Result.CellarCreated(checkNotNull(cellars.create(cellar)) { "Cellar $cellarId already exists" })
     }
 }

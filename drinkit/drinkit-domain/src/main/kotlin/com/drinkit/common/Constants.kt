@@ -22,6 +22,7 @@ object Constants {
     const val MAX_LONGITUDE = 180.0
 
     const val COUNTRY_CODE_LENGTH = 2
+    const val MAX_PLACE_NAME_LENGTH = 200
 
     const val MAX_CELLAR_NAME_LENGTH = 100
     const val MAX_CELLAR_ROOM_LENGTH = 100
