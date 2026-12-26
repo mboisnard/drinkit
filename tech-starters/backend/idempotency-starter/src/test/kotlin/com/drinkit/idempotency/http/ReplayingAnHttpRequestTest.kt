@@ -31,7 +31,12 @@ import java.util.concurrent.TimeUnit
 @JooqIntegrationTest(schemas = [DrinkitSecurity::class, DrinkitStarters::class])
 @SpringBootTest(
     classes = [IdempotencyTestApplication::class],
-    properties = ["starters.security.passkey.enabled=false", "starters.scheduler.enabled=false"],
+    properties = [
+        "starters.security.passkey.enabled=false",
+        "starters.scheduler.enabled=false",
+        // Above the limit of a keyed request, which these tests check
+        "starters.security.max-body-size=128KB",
+    ],
 )
 @DirtiesContext
 @AutoConfigureMockMvc

@@ -260,6 +260,7 @@ sessionData.getOrPut(PREFERENCES) { preferencesOf(currentUser.get().id) }   // c
 | Property | Default | Environment variable |
 |---|---|---|
 | `starters.security.enabled` | `true`, `false` registers no sign-in, current user nor sessions | `STARTERS_SECURITY_ENABLED` |
+| `starters.security.max-body-size` | `64KB`, a larger request body gets a 413; a `multipart` request has the limits of `spring.servlet.multipart` instead | `STARTERS_SECURITY_MAXBODYSIZE` |
 | `starters.security.session.idle-timeout` | `30m` | `STARTERS_SECURITY_SESSION_IDLETIMEOUT` |
 | `starters.security.session.absolute-timeout` | `8h` | `STARTERS_SECURITY_SESSION_ABSOLUTETIMEOUT` |
 | `starters.security.remember-me.validity` | `30d` after the sign-in | `STARTERS_SECURITY_REMEMBERME_VALIDITY` |
