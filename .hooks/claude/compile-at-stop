@@ -44,7 +44,7 @@ record() {
 
 compile_kotlin() {
     set -- compileTestKotlin
-    [ -f "$root/architecture-tests/build.gradle.kts" ] && set -- "$@" :architecture-tests:test
+    [ -f "$root/code-analysis/architecture-tests/build.gradle.kts" ] && set -- "$@" :architecture-tests:test
     output=$(cd "$root" && ./gradlew "$@" --console=plain 2>&1) && return
     found=$(printf '%s\n' "$output" | grep '^e: ' | head -n 30)
     [ -n "$found" ] && printf 'The Kotlin code no longer compiles:\n%s\n' "$found" && return

@@ -81,7 +81,7 @@ fun includeModulesFrom(folder: File) {
 
 addGradleProject(file("gradle/platform"))
 addGradleProject(file("deployment/updater"))
-addGradleProject(file("architecture-tests"))
+addGradleProject(file("code-analysis/architecture-tests"))
 
 includeModulesFrom(file("tech-starters/backend"))
 includeModulesFrom(file("drinkit"))

@@ -37,7 +37,7 @@ backend-sources: &backend-sources
   - 'drinkit/*/src/*/resources/**'
   - 'drinkit/*/src/generated/**' # the jOOQ classes
   - 'tech-starters/backend/*/src/**'
-  - 'architecture-tests/src/**'
+  - 'code-analysis/architecture-tests/src/**'
 
 backend: &backend
   - *ci
