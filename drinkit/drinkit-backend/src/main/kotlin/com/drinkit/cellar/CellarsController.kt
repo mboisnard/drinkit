@@ -34,13 +34,9 @@ internal class CellarsController(
     override fun createCellar(
         createCellarRequest: CreateCellarRequest,
         idempotencyKey: String?,
-    ): ResponseEntity<CellarId> {
-        val command = createCellarRequest.toCommand()
-
-        val createdCellarId = createCellar.invoke(command)
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-            .body(createdCellarId)
+    ): ResponseEntity<CellarId> = when (val result = createCellar.invoke(createCellarRequest.toCommand())) {
+        is CreateCellar.Result.CellarCreated -> ResponseEntity.status(HttpStatus.CREATED).body(result.cellarId)
+        CreateCellar.Result.InvalidCellar -> throw ResponseStatusException(HttpStatus.BAD_REQUEST)
     }
 
     @Idempotent

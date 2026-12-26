@@ -155,6 +155,7 @@ components:
       properties:
         city:
           type: string
+          maxLength: 200
           example: Paris
         country:
           $ref: '#/components/schemas/Country'
@@ -169,6 +170,7 @@ components:
       properties:
         name:
           type: string
+          maxLength: 200
           example: France
         code:
           type: string
