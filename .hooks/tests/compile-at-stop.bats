@@ -81,8 +81,8 @@ checked() {
 }
 
 architecture_tests() {
-    mkdir -p "$repo/architecture-tests"
-    touch "$repo/architecture-tests/build.gradle.kts"
+    mkdir -p "$repo/code-analysis/architecture-tests"
+    touch "$repo/code-analysis/architecture-tests/build.gradle.kts"
 }
 
 cellar() {
@@ -157,7 +157,7 @@ every_typecheck="pnpm admin run --silent typecheck,pnpm front run --silent typec
 }
 
 @test "an architecture-tests folder holding only its build output is only compiled" {
-    mkdir -p "$repo/architecture-tests/build"
+    mkdir -p "$repo/code-analysis/architecture-tests/build"
     cellar label
     turn_ends
     assert_equal "$(cat "$work/gradle-args")" "compileTestKotlin --console=plain"
