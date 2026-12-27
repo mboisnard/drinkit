@@ -18,6 +18,6 @@ jobs:
 
       # This configuration decides what merges without a review
       - name: Validate the Renovate configuration
-        uses: docker://ghcr.io/renovatebot/renovate:45.55.0@sha256:04203d0da3ab0e6c4d8aad6790275f18a934d1569d7194ede403192509b92756
+        uses: docker://ghcr.io/renovatebot/renovate:45.55.1@sha256:acbe0a0235506277b329523883f935d9aa8f25e90a7331fe0a85441cbb480ea5
         with:
           args: renovate-config-validator --strict --no-global .github/renovate.json
