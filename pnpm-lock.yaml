@@ -235,8 +235,8 @@ catalogs:
       specifier: 2.97.0
       version: 2.97.0
     '@storybook-vue/nuxt':
-      specifier: 11.0.1
-      version: 11.0.1
+      specifier: 11.0.3
+      version: 11.0.3
     '@storybook/addon-a11y':
       specifier: 11.0.7
       version: 11.0.7
@@ -544,7 +544,7 @@ importers:
         version: link:../../code-analysis/stylelint
       '@storybook-vue/nuxt':
         specifier: 'catalog:'
-        version: 11.0.1(6dfc93a3f00bab638f3ef4188435b5c8)
+        version: 11.0.3(d061ac7ca0224e58fdd1c13ad5f32624)
       '@storybook/addon-a11y':
         specifier: 'catalog:'
         version: 11.0.7(storybook@11.0.7(@types/react@19.3.3)(react@19.3.1))
@@ -4251,8 +4251,8 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@storybook-vue/nuxt@11.0.1':
-    resolution: {integrity: sha512-wm5KbZCOxpVGCHf09EXumfm6bBGKh1gdPAQjxr9Zq6ad2XnCmiFATIQ2cmpIKM/CSw3lgV7Ts2xDeIdpLJaP/g==}
+  '@storybook-vue/nuxt@11.0.3':
+    resolution: {integrity: sha512-bjd67KBjNhxnZvm8G9NvLOeftP4RslCVRxjPUk/UThaH1ybM6tCuJoKIPAxJg5ZJQxRTKgFQjQmX/ytd0V2c8A==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@nuxt/schema': ^4.0.0 || ^5.0.0
@@ -15678,7 +15678,7 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook-vue/nuxt@11.0.1(6dfc93a3f00bab638f3ef4188435b5c8)':
+  '@storybook-vue/nuxt@11.0.3(d061ac7ca0224e58fdd1c13ad5f32624)':
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.4)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.68.8)(vite@8.4.0(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))
       '@nuxt/schema': 4.7.1
@@ -15688,7 +15688,7 @@ snapshots:
       '@storybook/vue3': 11.0.2(storybook@11.0.7(@types/react@19.3.3)(react@19.3.1))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
       '@storybook/vue3-vite': 11.0.2(storybook@11.0.7(@types/react@19.3.3)(react@19.3.1))(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       defu: 6.1.7
-      h3: 1.15.11
+      h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))
       knitwork: 1.3.0
       magic-string: 1.4.5
       mlly: 1.8.2
@@ -15711,10 +15711,12 @@ snapshots:
       - '@vue/compiler-sfc'
       - bun-types-no-globals
       - confbox
+      - crossws
       - dotenv
       - esbuild
       - giget
       - jiti
+      - ocache
       - pinia
       - rolldown
       - rollup
