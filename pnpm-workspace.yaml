@@ -64,7 +64,7 @@ catalog:
   '@types/topojson-client': 3.1.5
   '@vite-pwa/nuxt': 2.0.5
   '@vitest/browser-playwright': 5.1.2
-  '@vitest/eslint-plugin': 1.6.28
+  '@vitest/eslint-plugin': 1.6.29
   '@vue/test-utils': 2.6.0
   '@vueuse/core': 15.1.0
   bats: 1.13.0
@@ -82,7 +82,7 @@ catalog:
   happy-dom: 21.0.4
   intl-messageformat: 12.2.1
   js-yaml: 5.6.1
-  msw: 3.0.12
+  msw: 3.0.13
   nitropack: 2.14.0
   nuxt: 4.7.1
   nuxt-security: 2.7.0
