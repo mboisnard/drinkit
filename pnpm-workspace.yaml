@@ -39,7 +39,7 @@ catalog:
   '@hey-api/openapi-ts': 0.99.0
   '@iconify-json/lucide': 1.2.168
   '@nuxt/content': 3.17.0
-  '@nuxt/devtools': 3.4.4
+  '@nuxt/devtools': 3.4.5
   '@nuxt/eslint-config': 1.17.0
   '@nuxt/test-utils': 4.5.0
   '@nuxt/ui': 4.13.3
