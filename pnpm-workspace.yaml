@@ -53,7 +53,7 @@ catalog:
   '@storybook/addon-mcp': 11.0.7
   '@storybook/addon-vitest': 11.0.7
   '@stylistic/stylelint-config': 6.1.0
-  '@takumi-rs/core': 2.23.2
+  '@takumi-rs/core': 2.24.0
   '@terrazzo/cli': 2.11.0
   '@terrazzo/plugin-css': 2.11.0
   '@terrazzo/plugin-tailwind': 2.11.0
