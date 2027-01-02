@@ -47,7 +47,7 @@ catalog:
   '@nuxtjs/seo': 6.2.1
   '@playwright/test': 1.66.1
   '@redocly/openapi-core': 2.97.0
-  '@storybook-vue/nuxt': 11.0.1
+  '@storybook-vue/nuxt': 11.0.3
   '@storybook/addon-a11y': 11.0.7
   '@storybook/addon-docs': 11.0.7
   '@storybook/addon-mcp': 11.0.7
